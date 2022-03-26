@@ -1,0 +1,522 @@
+package org.gitnex.tea4j.v2.apis;
+
+import java.util.List;
+import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.CreateHookOption;
+import org.gitnex.tea4j.v2.models.CreateLabelOption;
+import org.gitnex.tea4j.v2.models.CreateOrgOption;
+import org.gitnex.tea4j.v2.models.CreateRepoOption;
+import org.gitnex.tea4j.v2.models.CreateTeamOption;
+import org.gitnex.tea4j.v2.models.EditHookOption;
+import org.gitnex.tea4j.v2.models.EditLabelOption;
+import org.gitnex.tea4j.v2.models.EditOrgOption;
+import org.gitnex.tea4j.v2.models.EditTeamOption;
+import org.gitnex.tea4j.v2.models.Hook;
+import org.gitnex.tea4j.v2.models.InlineResponse200;
+import org.gitnex.tea4j.v2.models.Label;
+import org.gitnex.tea4j.v2.models.Organization;
+import org.gitnex.tea4j.v2.models.OrganizationPermissions;
+import org.gitnex.tea4j.v2.models.Repository;
+import org.gitnex.tea4j.v2.models.Team;
+import org.gitnex.tea4j.v2.models.User;
+import retrofit2.Call;
+import retrofit2.http.*;
+
+public interface OrganizationApi {
+  /**
+   * Create a repository in an organization
+   *
+   * @param org name of organization (required)
+   * @param body (optional)
+   * @return Call&lt;Repository&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/repos")
+  Call<Repository> createOrgRepo(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateRepoOption body);
+
+  /**
+   * Create a repository in an organization
+   *
+   * @param org name of organization (required)
+   * @param body (optional)
+   * @return Call&lt;Repository&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("org/{org}/repos")
+  Call<Repository> createOrgRepoDeprecated(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateRepoOption body);
+
+  /**
+   * Add a team member
+   *
+   * @param id id of the team (required)
+   * @param username username of the user to add (required)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("teams/{id}/members/{username}")
+  Call<Void> orgAddTeamMember(
+      @retrofit2.http.Path("id") Long id, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Add a repository to a team
+   *
+   * @param id id of the team (required)
+   * @param org organization that owns the repo to add (required)
+   * @param repo name of the repo to add (required)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("teams/{id}/repos/{org}/{repo}")
+  Call<Void> orgAddTeamRepository(
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * Conceal a user&#x27;s membership
+   *
+   * @param org name of the organization (required)
+   * @param username username of the user (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/public_members/{username}")
+  Call<Void> orgConcealMember(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Create an organization
+   *
+   * @param body (required)
+   * @return Call&lt;Organization&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs")
+  Call<Organization> orgCreate(@retrofit2.http.Body CreateOrgOption body);
+
+  /**
+   * Create a hook
+   *
+   * @param body (required)
+   * @param org name of the organization (required)
+   * @return Call&lt;Hook&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/hooks/")
+  Call<Hook> orgCreateHook(
+      @retrofit2.http.Body CreateHookOption body, @retrofit2.http.Path("org") String org);
+
+  /**
+   * Create a label for an organization
+   *
+   * @param org name of the organization (required)
+   * @param body (optional)
+   * @return Call&lt;Label&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/labels")
+  Call<Label> orgCreateLabel(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateLabelOption body);
+
+  /**
+   * Create a team
+   *
+   * @param org name of the organization (required)
+   * @param body (optional)
+   * @return Call&lt;Team&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/teams")
+  Call<Team> orgCreateTeam(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateTeamOption body);
+
+  /**
+   * Delete an organization
+   *
+   * @param org organization that is to be deleted (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}")
+  Call<Void> orgDelete(@retrofit2.http.Path("org") String org);
+
+  /**
+   * Delete a hook
+   *
+   * @param org name of the organization (required)
+   * @param id id of the hook to delete (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/hooks/{id}")
+  Call<Void> orgDeleteHook(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("id") Long id);
+
+  /**
+   * Delete a label
+   *
+   * @param org name of the organization (required)
+   * @param id id of the label to delete (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/labels/{id}")
+  Call<Void> orgDeleteLabel(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("id") Long id);
+
+  /**
+   * Remove a member from an organization
+   *
+   * @param org name of the organization (required)
+   * @param username username of the user (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/members/{username}")
+  Call<Void> orgDeleteMember(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Delete a team
+   *
+   * @param id id of the team to delete (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("teams/{id}")
+  Call<Void> orgDeleteTeam(@retrofit2.http.Path("id") Long id);
+
+  /**
+   * Edit an organization
+   *
+   * @param body (required)
+   * @param org name of the organization to edit (required)
+   * @return Call&lt;Organization&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("orgs/{org}")
+  Call<Organization> orgEdit(
+      @retrofit2.http.Body EditOrgOption body, @retrofit2.http.Path("org") String org);
+
+  /**
+   * Update a hook
+   *
+   * @param org name of the organization (required)
+   * @param id id of the hook to update (required)
+   * @param body (optional)
+   * @return Call&lt;Hook&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("orgs/{org}/hooks/{id}")
+  Call<Hook> orgEditHook(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Body EditHookOption body);
+
+  /**
+   * Update a label
+   *
+   * @param org name of the organization (required)
+   * @param id id of the label to edit (required)
+   * @param body (optional)
+   * @return Call&lt;Label&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("orgs/{org}/labels/{id}")
+  Call<Label> orgEditLabel(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Body EditLabelOption body);
+
+  /**
+   * Edit a team
+   *
+   * @param id id of the team to edit (required)
+   * @param body (optional)
+   * @return Call&lt;Team&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("teams/{id}")
+  Call<Team> orgEditTeam(
+      @retrofit2.http.Path("id") Integer id, @retrofit2.http.Body EditTeamOption body);
+
+  /**
+   * Get an organization
+   *
+   * @param org name of the organization to get (required)
+   * @return Call&lt;Organization&gt;
+   */
+  @GET("orgs/{org}")
+  Call<Organization> orgGet(@retrofit2.http.Path("org") String org);
+
+  /**
+   * Get list of organizations
+   *
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Organization&gt;&gt;
+   */
+  @GET("orgs")
+  Call<List<Organization>> orgGetAll(
+      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Get a hook
+   *
+   * @param org name of the organization (required)
+   * @param id id of the hook to get (required)
+   * @return Call&lt;Hook&gt;
+   */
+  @GET("orgs/{org}/hooks/{id}")
+  Call<Hook> orgGetHook(@retrofit2.http.Path("org") String org, @retrofit2.http.Path("id") Long id);
+
+  /**
+   * Get a single label
+   *
+   * @param org name of the organization (required)
+   * @param id id of the label to get (required)
+   * @return Call&lt;Label&gt;
+   */
+  @GET("orgs/{org}/labels/{id}")
+  Call<Label> orgGetLabel(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("id") Long id);
+
+  /**
+   * Get a team
+   *
+   * @param id id of the team to get (required)
+   * @return Call&lt;Team&gt;
+   */
+  @GET("teams/{id}")
+  Call<Team> orgGetTeam(@retrofit2.http.Path("id") Long id);
+
+  /**
+   * Get user permissions in organization
+   *
+   * @param username username of user (required)
+   * @param org name of the organization (required)
+   * @return Call&lt;OrganizationPermissions&gt;
+   */
+  @GET("users/{username}/orgs/{org}/permissions")
+  Call<OrganizationPermissions> orgGetUserPermissions(
+      @retrofit2.http.Path("username") String username, @retrofit2.http.Path("org") String org);
+
+  /**
+   * Check if a user is a member of an organization
+   *
+   * @param org name of the organization (required)
+   * @param username username of the user (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("orgs/{org}/members/{username}")
+  Call<Void> orgIsMember(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Check if a user is a public member of an organization
+   *
+   * @param org name of the organization (required)
+   * @param username username of the user (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("orgs/{org}/public_members/{username}")
+  Call<Void> orgIsPublicMember(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * List the current user&#x27;s organizations
+   *
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Organization&gt;&gt;
+   */
+  @GET("user/orgs")
+  Call<List<Organization>> orgListCurrentUserOrgs(
+      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an organization&#x27;s webhooks
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Hook&gt;&gt;
+   */
+  @GET("orgs/{org}/hooks")
+  Call<List<Hook>> orgListHooks(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an organization&#x27;s labels
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Label&gt;&gt;
+   */
+  @GET("orgs/{org}/labels")
+  Call<List<Label>> orgListLabels(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an organization&#x27;s members
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;User&gt;&gt;
+   */
+  @GET("orgs/{org}/members")
+  Call<List<User>> orgListMembers(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an organization&#x27;s public members
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;User&gt;&gt;
+   */
+  @GET("orgs/{org}/public_members")
+  Call<List<User>> orgListPublicMembers(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an organization&#x27;s repos
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Repository&gt;&gt;
+   */
+  @GET("orgs/{org}/repos")
+  Call<List<Repository>> orgListRepos(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List a particular member of team
+   *
+   * @param id id of the team (required)
+   * @param username username of the member to list (required)
+   * @return Call&lt;User&gt;
+   */
+  @GET("teams/{id}/members/{username}")
+  Call<User> orgListTeamMember(
+      @retrofit2.http.Path("id") Long id, @retrofit2.http.Path("username") String username);
+
+  /**
+   * List a team&#x27;s members
+   *
+   * @param id id of the team (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;User&gt;&gt;
+   */
+  @GET("teams/{id}/members")
+  Call<List<User>> orgListTeamMembers(
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List a team&#x27;s repos
+   *
+   * @param id id of the team (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Repository&gt;&gt;
+   */
+  @GET("teams/{id}/repos")
+  Call<List<Repository>> orgListTeamRepos(
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an organization&#x27;s teams
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Team&gt;&gt;
+   */
+  @GET("orgs/{org}/teams")
+  Call<List<Team>> orgListTeams(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List a user&#x27;s organizations
+   *
+   * @param username username of user (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Organization&gt;&gt;
+   */
+  @GET("users/{username}/orgs")
+  Call<List<Organization>> orgListUserOrgs(
+      @retrofit2.http.Path("username") String username,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Publicize a user&#x27;s membership
+   *
+   * @param org name of the organization (required)
+   * @param username username of the user (required)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("orgs/{org}/public_members/{username}")
+  Call<Void> orgPublicizeMember(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Remove a team member
+   *
+   * @param id id of the team (required)
+   * @param username username of the user to remove (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("teams/{id}/members/{username}")
+  Call<Void> orgRemoveTeamMember(
+      @retrofit2.http.Path("id") Long id, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Remove a repository from a team This does not delete the repository, it only removes the
+   * repository from the team.
+   *
+   * @param id id of the team (required)
+   * @param org organization that owns the repo to remove (required)
+   * @param repo name of the repo to remove (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("teams/{id}/repos/{org}/{repo}")
+  Call<Void> orgRemoveTeamRepository(
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * Search for teams within an organization
+   *
+   * @param org name of the organization (required)
+   * @param q keywords to search (optional)
+   * @param includeDesc include search within team description (defaults to true) (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;InlineResponse200&gt;
+   */
+  @GET("orgs/{org}/teams/search")
+  Call<InlineResponse200> teamSearch(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("q") String q,
+      @retrofit2.http.Query("include_desc") Boolean includeDesc,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+}

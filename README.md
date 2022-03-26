@@ -1,6 +1,7 @@
-![Build status](https://ci.codeberg.org/api/badges/gitnex/tea4j-autodeploy/status.svg?branch=main)
+[![Jitpack](https://jitpack.io/v/org.codeberg.gitnex/tea4j-autodeploy.svg)](https://jitpack.io/#org.codeberg.gitnex/tea4j-autodeploy)
+[![Build status](https://ci.codeberg.org/api/badges/gitnex/tea4j-autodeploy/status.svg?branch=main)](https://ci.codeberg.org/gitnex/tea4j-autodeploy)
 ![Java version](https://img.shields.io/badge/java-8+-informational)
-![License](https://img.shields.io/badge/license-GPLv3-green)
+[![License](https://img.shields.io/badge/license-GPLv3-green)](https://www.gnu.org/licenses/gpl-3.0.html)
 
 <p align="center">
     <img src="assets/tea4j-autodeploy-logo.png" alt="Logo" width="250px">

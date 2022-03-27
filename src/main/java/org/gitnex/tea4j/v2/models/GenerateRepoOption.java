@@ -25,6 +25,9 @@ public class GenerateRepoOption implements Serializable {
   @SerializedName("avatar")
   private Boolean avatar = null;
 
+  @SerializedName("default_branch")
+  private String defaultBranch = null;
+
   @SerializedName("description")
   private String description = null;
 
@@ -69,6 +72,25 @@ public class GenerateRepoOption implements Serializable {
 
   public void setAvatar(Boolean avatar) {
     this.avatar = avatar;
+  }
+
+  public GenerateRepoOption defaultBranch(String defaultBranch) {
+    this.defaultBranch = defaultBranch;
+    return this;
+  }
+
+  /**
+   * Default branch of the new repository
+   *
+   * @return defaultBranch
+   */
+  @Schema(description = "Default branch of the new repository")
+  public String getDefaultBranch() {
+    return defaultBranch;
+  }
+
+  public void setDefaultBranch(String defaultBranch) {
+    this.defaultBranch = defaultBranch;
   }
 
   public GenerateRepoOption description(String description) {
@@ -254,6 +276,7 @@ public class GenerateRepoOption implements Serializable {
     }
     GenerateRepoOption generateRepoOption = (GenerateRepoOption) o;
     return Objects.equals(this.avatar, generateRepoOption.avatar)
+        && Objects.equals(this.defaultBranch, generateRepoOption.defaultBranch)
         && Objects.equals(this.description, generateRepoOption.description)
         && Objects.equals(this.gitContent, generateRepoOption.gitContent)
         && Objects.equals(this.gitHooks, generateRepoOption.gitHooks)
@@ -268,7 +291,17 @@ public class GenerateRepoOption implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
-        avatar, description, gitContent, gitHooks, labels, name, owner, _private, topics, webhooks);
+        avatar,
+        defaultBranch,
+        description,
+        gitContent,
+        gitHooks,
+        labels,
+        name,
+        owner,
+        _private,
+        topics,
+        webhooks);
   }
 
   @Override
@@ -277,6 +310,7 @@ public class GenerateRepoOption implements Serializable {
     sb.append("class GenerateRepoOption {\n");
 
     sb.append("    avatar: ").append(toIndentedString(avatar)).append("\n");
+    sb.append("    defaultBranch: ").append(toIndentedString(defaultBranch)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    gitContent: ").append(toIndentedString(gitContent)).append("\n");
     sb.append("    gitHooks: ").append(toIndentedString(gitHooks)).append("\n");

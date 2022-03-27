@@ -80,3 +80,4 @@ pipeline:
         fi
     when:
       branch: main
+      event: [ push, tag ]

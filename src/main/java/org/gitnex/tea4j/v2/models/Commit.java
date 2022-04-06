@@ -48,6 +48,9 @@ public class Commit implements Serializable {
   @SerializedName("sha")
   private String sha = null;
 
+  @SerializedName("stats")
+  private CommitStats stats = null;
+
   @SerializedName("url")
   private String url = null;
 
@@ -219,6 +222,25 @@ public class Commit implements Serializable {
     this.sha = sha;
   }
 
+  public Commit stats(CommitStats stats) {
+    this.stats = stats;
+    return this;
+  }
+
+  /**
+   * Get stats
+   *
+   * @return stats
+   */
+  @Schema(description = "")
+  public CommitStats getStats() {
+    return stats;
+  }
+
+  public void setStats(CommitStats stats) {
+    this.stats = stats;
+  }
+
   public Commit url(String url) {
     this.url = url;
     return this;
@@ -255,12 +277,14 @@ public class Commit implements Serializable {
         && Objects.equals(this.htmlUrl, commit.htmlUrl)
         && Objects.equals(this.parents, commit.parents)
         && Objects.equals(this.sha, commit.sha)
+        && Objects.equals(this.stats, commit.stats)
         && Objects.equals(this.url, commit.url);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(author, commit, committer, created, files, htmlUrl, parents, sha, url);
+    return Objects.hash(
+        author, commit, committer, created, files, htmlUrl, parents, sha, stats, url);
   }
 
   @Override
@@ -276,6 +300,7 @@ public class Commit implements Serializable {
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    parents: ").append(toIndentedString(parents)).append("\n");
     sb.append("    sha: ").append(toIndentedString(sha)).append("\n");
+    sb.append("    stats: ").append(toIndentedString(stats)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("}");
     return sb.toString();

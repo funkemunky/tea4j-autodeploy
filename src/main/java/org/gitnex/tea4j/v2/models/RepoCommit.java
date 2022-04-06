@@ -36,6 +36,9 @@ public class RepoCommit implements Serializable {
   @SerializedName("url")
   private String url = null;
 
+  @SerializedName("verification")
+  private PayloadCommitVerification verification = null;
+
   public RepoCommit author(CommitUser author) {
     this.author = author;
     return this;
@@ -131,6 +134,25 @@ public class RepoCommit implements Serializable {
     this.url = url;
   }
 
+  public RepoCommit verification(PayloadCommitVerification verification) {
+    this.verification = verification;
+    return this;
+  }
+
+  /**
+   * Get verification
+   *
+   * @return verification
+   */
+  @Schema(description = "")
+  public PayloadCommitVerification getVerification() {
+    return verification;
+  }
+
+  public void setVerification(PayloadCommitVerification verification) {
+    this.verification = verification;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -144,12 +166,13 @@ public class RepoCommit implements Serializable {
         && Objects.equals(this.committer, repoCommit.committer)
         && Objects.equals(this.message, repoCommit.message)
         && Objects.equals(this.tree, repoCommit.tree)
-        && Objects.equals(this.url, repoCommit.url);
+        && Objects.equals(this.url, repoCommit.url)
+        && Objects.equals(this.verification, repoCommit.verification);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(author, committer, message, tree, url);
+    return Objects.hash(author, committer, message, tree, url, verification);
   }
 
   @Override
@@ -162,6 +185,7 @@ public class RepoCommit implements Serializable {
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    tree: ").append(toIndentedString(tree)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    verification: ").append(toIndentedString(verification)).append("\n");
     sb.append("}");
     return sb.toString();
   }

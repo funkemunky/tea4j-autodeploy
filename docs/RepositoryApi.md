@@ -6188,7 +6188,7 @@ Name | Type | Description  | Notes
 
 <a name="repoGetEditorConfig"></a>
 # **repoGetEditorConfig**
-> Void repoGetEditorConfig(owner, repo, filepath)
+> Void repoGetEditorConfig(owner, repo, filepath, ref)
 
 Get the EditorConfig definitions of a file in a repository
 
@@ -6247,8 +6247,9 @@ RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 String filepath = "filepath_example"; // String | filepath of file to get
+String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
 try {
-    Void result = apiInstance.repoGetEditorConfig(owner, repo, filepath);
+    Void result = apiInstance.repoGetEditorConfig(owner, repo, filepath, ref);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetEditorConfig");
@@ -6263,6 +6264,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **filepath** | **String**| filepath of file to get |
+ **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch (usually master) | [optional]
 
 ### Return type
 
@@ -10551,7 +10553,7 @@ Name | Type | Description  | Notes
 
 <a name="repoTestHook"></a>
 # **repoTestHook**
-> Void repoTestHook(owner, repo, id)
+> Void repoTestHook(owner, repo, id, ref)
 
 Test a push webhook
 
@@ -10610,8 +10612,9 @@ RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 Long id = 789L; // Long | id of the hook to test
+String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
 try {
-    Void result = apiInstance.repoTestHook(owner, repo, id);
+    Void result = apiInstance.repoTestHook(owner, repo, id, ref);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoTestHook");
@@ -10626,6 +10629,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **id** | **Long**| id of the hook to test |
+ **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch (usually master) | [optional]
 
 ### Return type
 

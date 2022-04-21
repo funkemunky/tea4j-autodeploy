@@ -1084,13 +1084,16 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param filepath filepath of file to get (required)
+   * @param ref The name of the commit/branch/tag. Default the repository’s default branch (usually
+   *     master) (optional)
    * @return Call&lt;Void&gt;
    */
   @GET("repos/{owner}/{repo}/editorconfig/{filepath}")
   Call<Void> repoGetEditorConfig(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
-      @retrofit2.http.Path("filepath") String filepath);
+      @retrofit2.http.Path("filepath") String filepath,
+      @retrofit2.http.Query("ref") String ref);
 
   /**
    * Get a Git hook
@@ -1833,13 +1836,16 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param id id of the hook to test (required)
+   * @param ref The name of the commit/branch/tag. Default the repository’s default branch (usually
+   *     master) (optional)
    * @return Call&lt;Void&gt;
    */
   @POST("repos/{owner}/{repo}/hooks/{id}/tests")
   Call<Void> repoTestHook(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
-      @retrofit2.http.Path("id") Long id);
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Query("ref") String ref);
 
   /**
    * List a repo&#x27;s tracked times

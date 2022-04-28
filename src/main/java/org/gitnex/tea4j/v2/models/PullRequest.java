@@ -25,6 +25,9 @@ import java.util.Objects;
 public class PullRequest implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("allow_maintainer_edit")
+  private Boolean allowMaintainerEdit = null;
+
   @SerializedName("assignee")
   private User assignee = null;
 
@@ -108,6 +111,25 @@ public class PullRequest implements Serializable {
 
   @SerializedName("user")
   private User user = null;
+
+  public PullRequest allowMaintainerEdit(Boolean allowMaintainerEdit) {
+    this.allowMaintainerEdit = allowMaintainerEdit;
+    return this;
+  }
+
+  /**
+   * Get allowMaintainerEdit
+   *
+   * @return allowMaintainerEdit
+   */
+  @Schema(description = "")
+  public Boolean isAllowMaintainerEdit() {
+    return allowMaintainerEdit;
+  }
+
+  public void setAllowMaintainerEdit(Boolean allowMaintainerEdit) {
+    this.allowMaintainerEdit = allowMaintainerEdit;
+  }
 
   public PullRequest assignee(User assignee) {
     this.assignee = assignee;
@@ -666,7 +688,8 @@ public class PullRequest implements Serializable {
       return false;
     }
     PullRequest pullRequest = (PullRequest) o;
-    return Objects.equals(this.assignee, pullRequest.assignee)
+    return Objects.equals(this.allowMaintainerEdit, pullRequest.allowMaintainerEdit)
+        && Objects.equals(this.assignee, pullRequest.assignee)
         && Objects.equals(this.assignees, pullRequest.assignees)
         && Objects.equals(this.base, pullRequest.base)
         && Objects.equals(this.body, pullRequest.body)
@@ -699,6 +722,7 @@ public class PullRequest implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
+        allowMaintainerEdit,
         assignee,
         assignees,
         base,
@@ -734,6 +758,9 @@ public class PullRequest implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class PullRequest {\n");
 
+    sb.append("    allowMaintainerEdit: ")
+        .append(toIndentedString(allowMaintainerEdit))
+        .append("\n");
     sb.append("    assignee: ").append(toIndentedString(assignee)).append("\n");
     sb.append("    assignees: ").append(toIndentedString(assignees)).append("\n");
     sb.append("    base: ").append(toIndentedString(base)).append("\n");

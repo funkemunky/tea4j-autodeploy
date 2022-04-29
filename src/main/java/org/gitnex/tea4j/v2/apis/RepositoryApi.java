@@ -54,6 +54,7 @@ import org.gitnex.tea4j.v2.models.PullReviewComment;
 import org.gitnex.tea4j.v2.models.PullReviewRequestOptions;
 import org.gitnex.tea4j.v2.models.Reference;
 import org.gitnex.tea4j.v2.models.Release;
+import org.gitnex.tea4j.v2.models.RepoCollaboratorPermission;
 import org.gitnex.tea4j.v2.models.RepoTopicOptions;
 import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.SearchResults;
@@ -1297,6 +1298,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("tag") String tag);
+
+  /**
+   * Get repository permissions for a user
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param collaborator username of the collaborator (required)
+   * @return Call&lt;RepoCollaboratorPermission&gt;
+   */
+  @GET("repos/{owner}/{repo}/collaborators/{collaborator}/permission")
+  Call<RepoCollaboratorPermission> repoGetRepoPermissions(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("collaborator") String collaborator);
 
   /**
    * Return all users that can be requested to review in this repo

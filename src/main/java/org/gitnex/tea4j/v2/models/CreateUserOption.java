@@ -37,6 +37,9 @@ public class CreateUserOption implements Serializable {
   @SerializedName("password")
   private String password = null;
 
+  @SerializedName("restricted")
+  private Boolean restricted = null;
+
   @SerializedName("send_notify")
   private Boolean sendNotify = null;
 
@@ -144,6 +147,25 @@ public class CreateUserOption implements Serializable {
     this.password = password;
   }
 
+  public CreateUserOption restricted(Boolean restricted) {
+    this.restricted = restricted;
+    return this;
+  }
+
+  /**
+   * Get restricted
+   *
+   * @return restricted
+   */
+  @Schema(description = "")
+  public Boolean isRestricted() {
+    return restricted;
+  }
+
+  public void setRestricted(Boolean restricted) {
+    this.restricted = restricted;
+  }
+
   public CreateUserOption sendNotify(Boolean sendNotify) {
     this.sendNotify = sendNotify;
     return this;
@@ -234,6 +256,7 @@ public class CreateUserOption implements Serializable {
         && Objects.equals(this.loginName, createUserOption.loginName)
         && Objects.equals(this.mustChangePassword, createUserOption.mustChangePassword)
         && Objects.equals(this.password, createUserOption.password)
+        && Objects.equals(this.restricted, createUserOption.restricted)
         && Objects.equals(this.sendNotify, createUserOption.sendNotify)
         && Objects.equals(this.sourceId, createUserOption.sourceId)
         && Objects.equals(this.username, createUserOption.username)
@@ -248,6 +271,7 @@ public class CreateUserOption implements Serializable {
         loginName,
         mustChangePassword,
         password,
+        restricted,
         sendNotify,
         sourceId,
         username,
@@ -264,6 +288,7 @@ public class CreateUserOption implements Serializable {
     sb.append("    loginName: ").append(toIndentedString(loginName)).append("\n");
     sb.append("    mustChangePassword: ").append(toIndentedString(mustChangePassword)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
+    sb.append("    restricted: ").append(toIndentedString(restricted)).append("\n");
     sb.append("    sendNotify: ").append(toIndentedString(sendNotify)).append("\n");
     sb.append("    sourceId: ").append(toIndentedString(sourceId)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");

@@ -424,6 +424,20 @@ public interface OrganizationApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * List a particular repo of team
+   *
+   * @param id id of the team (required)
+   * @param org organization that owns the repo to list (required)
+   * @param repo name of the repo to list (required)
+   * @return Call&lt;Repository&gt;
+   */
+  @GET("teams/{id}/repos/{org}/{repo}")
+  Call<Repository> orgListTeamRepo(
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("repo") String repo);
+
+  /**
    * List a team&#x27;s repos
    *
    * @param id id of the team (required)

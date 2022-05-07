@@ -264,6 +264,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo);
 
   /**
+   * Cancel the scheduled auto merge for the given pull request
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the pull request to merge (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/pulls/{index}/merge")
+  Call<Void> repoCancelScheduledAutoMerge(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index);
+
+  /**
    * Check if a user is a collaborator of a repository
    *
    * @param owner owner of the repo (required)

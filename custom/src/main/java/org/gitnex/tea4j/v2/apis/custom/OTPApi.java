@@ -33,11 +33,4 @@ public interface OTPApi {
       @Header("X-Gitea-OTP") int otp,
       @Path("username") String username,
       @Body CreateAccessTokenOption body);
-
-  @GET("repos/{owner}/{repo}/contents/{filepath}")
-  Call<List<ContentsResponse>> repoGetContentsList(
-      @Path("owner") String owner,
-      @Path("repo") String repo,
-      @Path("filepath") String filepath,
-      @Query("ref") String ref);
 }

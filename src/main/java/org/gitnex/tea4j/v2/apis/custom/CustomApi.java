@@ -11,7 +11,7 @@ public interface CustomApi {
   Call<List<ContentsResponse>> repoGetContentsList(
       @Path("owner") String owner,
       @Path("repo") String repo,
-      @Path("filepath") String filepath,
+      @Path(value = "filepath", encoded = false) String filepath,
       @Query("ref") String ref);
 
   /**

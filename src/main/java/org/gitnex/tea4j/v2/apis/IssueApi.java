@@ -579,7 +579,7 @@ public interface IssueApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param state Milestone state, Recognised values are open, closed and all. Defaults to
+   * @param state Milestone state, Recognized values are open, closed and all. Defaults to
    *     \&quot;open\&quot; (optional)
    * @param name filter by milestone name (optional)
    * @param page page number of results to return (1-based) (optional)

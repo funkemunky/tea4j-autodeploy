@@ -115,6 +115,7 @@ public interface CustomApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("filepath") String filepath,
       @retrofit2.http.Query("ref") String ref);
+
   /**
    * Get a file or it&#x27;s LFS object from a repository
    *

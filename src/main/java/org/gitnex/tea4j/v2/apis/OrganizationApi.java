@@ -101,7 +101,7 @@ public interface OrganizationApi {
    * @return Call&lt;Hook&gt;
    */
   @Headers({"Content-Type:application/json"})
-  @POST("orgs/{org}/hooks/")
+  @POST("orgs/{org}/hooks")
   Call<Hook> orgCreateHook(
       @retrofit2.http.Body CreateHookOption body, @retrofit2.http.Path("org") String org);
 

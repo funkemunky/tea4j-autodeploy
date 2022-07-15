@@ -65,6 +65,9 @@ public class User implements Serializable {
   @SerializedName("login")
   private String login = null;
 
+  @SerializedName("login_name")
+  private String loginName = "empty";
+
   @SerializedName("prohibit_login")
   private Boolean prohibitLogin = null;
 
@@ -346,6 +349,25 @@ public class User implements Serializable {
     this.login = login;
   }
 
+  public User loginName(String loginName) {
+    this.loginName = loginName;
+    return this;
+  }
+
+  /**
+   * the user&#x27;s authentication sign-in name.
+   *
+   * @return loginName
+   */
+  @Schema(description = "the user's authentication sign-in name.")
+  public String getLoginName() {
+    return loginName;
+  }
+
+  public void setLoginName(String loginName) {
+    this.loginName = loginName;
+  }
+
   public User prohibitLogin(Boolean prohibitLogin) {
     this.prohibitLogin = prohibitLogin;
     return this;
@@ -464,6 +486,7 @@ public class User implements Serializable {
         && Objects.equals(this.lastLogin, user.lastLogin)
         && Objects.equals(this.location, user.location)
         && Objects.equals(this.login, user.login)
+        && Objects.equals(this.loginName, user.loginName)
         && Objects.equals(this.prohibitLogin, user.prohibitLogin)
         && Objects.equals(this.restricted, user.restricted)
         && Objects.equals(this.starredReposCount, user.starredReposCount)
@@ -488,6 +511,7 @@ public class User implements Serializable {
         lastLogin,
         location,
         login,
+        loginName,
         prohibitLogin,
         restricted,
         starredReposCount,
@@ -514,6 +538,7 @@ public class User implements Serializable {
     sb.append("    lastLogin: ").append(toIndentedString(lastLogin)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");
     sb.append("    login: ").append(toIndentedString(login)).append("\n");
+    sb.append("    loginName: ").append(toIndentedString(loginName)).append("\n");
     sb.append("    prohibitLogin: ").append(toIndentedString(prohibitLogin)).append("\n");
     sb.append("    restricted: ").append(toIndentedString(restricted)).append("\n");
     sb.append("    starredReposCount: ").append(toIndentedString(starredReposCount)).append("\n");

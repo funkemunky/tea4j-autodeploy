@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **lastLogin** | [**Date**](Date.md) |  |  [optional]
 **location** | **String** | the user&#x27;s location |  [optional]
 **login** | **String** | the user&#x27;s username |  [optional]
+**loginName** | **String** | the user&#x27;s authentication sign-in name. |  [optional]
 **prohibitLogin** | **Boolean** | Is user login prohibited |  [optional]
 **restricted** | **Boolean** | Is user restricted |  [optional]
 **starredReposCount** | **Long** |  |  [optional]

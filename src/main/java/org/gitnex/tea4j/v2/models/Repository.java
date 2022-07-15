@@ -32,6 +32,9 @@ public class Repository implements Serializable {
   @SerializedName("allow_rebase_explicit")
   private Boolean allowRebaseExplicit = null;
 
+  @SerializedName("allow_rebase_update")
+  private Boolean allowRebaseUpdate = null;
+
   @SerializedName("allow_squash_merge")
   private Boolean allowSquashMerge = null;
 
@@ -49,6 +52,9 @@ public class Repository implements Serializable {
 
   @SerializedName("default_branch")
   private String defaultBranch = null;
+
+  @SerializedName("default_delete_branch_after_merge")
+  private Boolean defaultDeleteBranchAfterMerge = null;
 
   @SerializedName("default_merge_style")
   private String defaultMergeStyle = null;
@@ -224,6 +230,25 @@ public class Repository implements Serializable {
     this.allowRebaseExplicit = allowRebaseExplicit;
   }
 
+  public Repository allowRebaseUpdate(Boolean allowRebaseUpdate) {
+    this.allowRebaseUpdate = allowRebaseUpdate;
+    return this;
+  }
+
+  /**
+   * Get allowRebaseUpdate
+   *
+   * @return allowRebaseUpdate
+   */
+  @Schema(description = "")
+  public Boolean isAllowRebaseUpdate() {
+    return allowRebaseUpdate;
+  }
+
+  public void setAllowRebaseUpdate(Boolean allowRebaseUpdate) {
+    this.allowRebaseUpdate = allowRebaseUpdate;
+  }
+
   public Repository allowSquashMerge(Boolean allowSquashMerge) {
     this.allowSquashMerge = allowSquashMerge;
     return this;
@@ -336,6 +361,25 @@ public class Repository implements Serializable {
 
   public void setDefaultBranch(String defaultBranch) {
     this.defaultBranch = defaultBranch;
+  }
+
+  public Repository defaultDeleteBranchAfterMerge(Boolean defaultDeleteBranchAfterMerge) {
+    this.defaultDeleteBranchAfterMerge = defaultDeleteBranchAfterMerge;
+    return this;
+  }
+
+  /**
+   * Get defaultDeleteBranchAfterMerge
+   *
+   * @return defaultDeleteBranchAfterMerge
+   */
+  @Schema(description = "")
+  public Boolean isDefaultDeleteBranchAfterMerge() {
+    return defaultDeleteBranchAfterMerge;
+  }
+
+  public void setDefaultDeleteBranchAfterMerge(Boolean defaultDeleteBranchAfterMerge) {
+    this.defaultDeleteBranchAfterMerge = defaultDeleteBranchAfterMerge;
   }
 
   public Repository defaultMergeStyle(String defaultMergeStyle) {
@@ -1091,12 +1135,15 @@ public class Repository implements Serializable {
     return Objects.equals(this.allowMergeCommits, repository.allowMergeCommits)
         && Objects.equals(this.allowRebase, repository.allowRebase)
         && Objects.equals(this.allowRebaseExplicit, repository.allowRebaseExplicit)
+        && Objects.equals(this.allowRebaseUpdate, repository.allowRebaseUpdate)
         && Objects.equals(this.allowSquashMerge, repository.allowSquashMerge)
         && Objects.equals(this.archived, repository.archived)
         && Objects.equals(this.avatarUrl, repository.avatarUrl)
         && Objects.equals(this.cloneUrl, repository.cloneUrl)
         && Objects.equals(this.createdAt, repository.createdAt)
         && Objects.equals(this.defaultBranch, repository.defaultBranch)
+        && Objects.equals(
+            this.defaultDeleteBranchAfterMerge, repository.defaultDeleteBranchAfterMerge)
         && Objects.equals(this.defaultMergeStyle, repository.defaultMergeStyle)
         && Objects.equals(this.description, repository.description)
         && Objects.equals(this.empty, repository.empty)
@@ -1144,12 +1191,14 @@ public class Repository implements Serializable {
         allowMergeCommits,
         allowRebase,
         allowRebaseExplicit,
+        allowRebaseUpdate,
         allowSquashMerge,
         archived,
         avatarUrl,
         cloneUrl,
         createdAt,
         defaultBranch,
+        defaultDeleteBranchAfterMerge,
         defaultMergeStyle,
         description,
         empty,
@@ -1201,12 +1250,16 @@ public class Repository implements Serializable {
     sb.append("    allowRebaseExplicit: ")
         .append(toIndentedString(allowRebaseExplicit))
         .append("\n");
+    sb.append("    allowRebaseUpdate: ").append(toIndentedString(allowRebaseUpdate)).append("\n");
     sb.append("    allowSquashMerge: ").append(toIndentedString(allowSquashMerge)).append("\n");
     sb.append("    archived: ").append(toIndentedString(archived)).append("\n");
     sb.append("    avatarUrl: ").append(toIndentedString(avatarUrl)).append("\n");
     sb.append("    cloneUrl: ").append(toIndentedString(cloneUrl)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    defaultBranch: ").append(toIndentedString(defaultBranch)).append("\n");
+    sb.append("    defaultDeleteBranchAfterMerge: ")
+        .append(toIndentedString(defaultDeleteBranchAfterMerge))
+        .append("\n");
     sb.append("    defaultMergeStyle: ").append(toIndentedString(defaultMergeStyle)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    empty: ").append(toIndentedString(empty)).append("\n");

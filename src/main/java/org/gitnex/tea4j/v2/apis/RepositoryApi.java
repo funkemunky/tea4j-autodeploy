@@ -22,6 +22,7 @@ import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateKeyOption;
 import org.gitnex.tea4j.v2.models.CreatePullRequestOption;
 import org.gitnex.tea4j.v2.models.CreatePullReviewOptions;
+import org.gitnex.tea4j.v2.models.CreatePushMirrorOption;
 import org.gitnex.tea4j.v2.models.CreateReleaseOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateStatusOption;
@@ -52,6 +53,7 @@ import org.gitnex.tea4j.v2.models.PullRequest;
 import org.gitnex.tea4j.v2.models.PullReview;
 import org.gitnex.tea4j.v2.models.PullReviewComment;
 import org.gitnex.tea4j.v2.models.PullReviewRequestOptions;
+import org.gitnex.tea4j.v2.models.PushMirror;
 import org.gitnex.tea4j.v2.models.Reference;
 import org.gitnex.tea4j.v2.models.Release;
 import org.gitnex.tea4j.v2.models.RepoCollaboratorPermission;
@@ -219,6 +221,21 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("collaborator") String collaborator,
       @retrofit2.http.Body AddCollaboratorOption body);
+
+  /**
+   * add a push mirror to the repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param body (optional)
+   * @return Call&lt;PushMirror&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/push_mirrors")
+  Call<PushMirror> repoAddPushMirror(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Body CreatePushMirrorOption body);
 
   /**
    * Add a team to a repository
@@ -656,6 +673,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index);
+
+  /**
+   * deletes a push mirror from a repository by remoteName
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param name remote name of the pushMirror (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/push_mirrors/{name}")
+  Call<Void> repoDeletePushMirror(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("name") String name);
 
   /**
    * Delete a release
@@ -1253,6 +1284,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("id") Long id);
 
   /**
+   * Get push mirror of the repository by remoteName
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param name remote name of push mirror (required)
+   * @return Call&lt;PushMirror&gt;
+   */
+  @GET("repos/{owner}/{repo}/push_mirrors/{name}")
+  Call<PushMirror> repoGetPushMirrorByRemoteName(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("name") String name);
+
+  /**
    * Get a file from a repository
    *
    * @param owner owner of the repo (required)
@@ -1587,6 +1632,22 @@ public interface RepositoryApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * Get all push mirrors of the repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;PushMirror&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/push_mirrors")
+  Call<List<PushMirror>> repoListPushMirrors(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List release&#x27;s attachments
    *
    * @param owner owner of the repo (required)
@@ -1793,6 +1854,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index);
+
+  /**
+   * Sync all push mirrored repository
+   *
+   * @param owner owner of the repo to sync (required)
+   * @param repo name of the repo to sync (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("repos/{owner}/{repo}/push_mirrors-sync")
+  Call<Void> repoPushMirrorSync(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
    * Search for repositories

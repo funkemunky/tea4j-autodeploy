@@ -46,6 +46,9 @@ public class ContentsResponse implements Serializable {
   @SerializedName("html_url")
   private String htmlUrl = null;
 
+  @SerializedName("last_commit_sha")
+  private String lastCommitSha = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -182,6 +185,25 @@ public class ContentsResponse implements Serializable {
 
   public void setHtmlUrl(String htmlUrl) {
     this.htmlUrl = htmlUrl;
+  }
+
+  public ContentsResponse lastCommitSha(String lastCommitSha) {
+    this.lastCommitSha = lastCommitSha;
+    return this;
+  }
+
+  /**
+   * Get lastCommitSha
+   *
+   * @return lastCommitSha
+   */
+  @Schema(description = "")
+  public String getLastCommitSha() {
+    return lastCommitSha;
+  }
+
+  public void setLastCommitSha(String lastCommitSha) {
+    this.lastCommitSha = lastCommitSha;
   }
 
   public ContentsResponse name(String name) {
@@ -354,6 +376,7 @@ public class ContentsResponse implements Serializable {
         && Objects.equals(this.encoding, contentsResponse.encoding)
         && Objects.equals(this.gitUrl, contentsResponse.gitUrl)
         && Objects.equals(this.htmlUrl, contentsResponse.htmlUrl)
+        && Objects.equals(this.lastCommitSha, contentsResponse.lastCommitSha)
         && Objects.equals(this.name, contentsResponse.name)
         && Objects.equals(this.path, contentsResponse.path)
         && Objects.equals(this.sha, contentsResponse.sha)
@@ -373,6 +396,7 @@ public class ContentsResponse implements Serializable {
         encoding,
         gitUrl,
         htmlUrl,
+        lastCommitSha,
         name,
         path,
         sha,
@@ -394,6 +418,7 @@ public class ContentsResponse implements Serializable {
     sb.append("    encoding: ").append(toIndentedString(encoding)).append("\n");
     sb.append("    gitUrl: ").append(toIndentedString(gitUrl)).append("\n");
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
+    sb.append("    lastCommitSha: ").append(toIndentedString(lastCommitSha)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    sha: ").append(toIndentedString(sha)).append("\n");

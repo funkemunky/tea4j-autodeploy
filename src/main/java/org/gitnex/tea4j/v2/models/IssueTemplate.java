@@ -27,6 +27,9 @@ public class IssueTemplate implements Serializable {
   @SerializedName("about")
   private String about = null;
 
+  @SerializedName("body")
+  private List<IssueFormField> body = null;
+
   @SerializedName("content")
   private String content = null;
 
@@ -62,6 +65,33 @@ public class IssueTemplate implements Serializable {
 
   public void setAbout(String about) {
     this.about = about;
+  }
+
+  public IssueTemplate body(List<IssueFormField> body) {
+    this.body = body;
+    return this;
+  }
+
+  public IssueTemplate addBodyItem(IssueFormField bodyItem) {
+    if (this.body == null) {
+      this.body = new ArrayList<>();
+    }
+    this.body.add(bodyItem);
+    return this;
+  }
+
+  /**
+   * Get body
+   *
+   * @return body
+   */
+  @Schema(description = "")
+  public List<IssueFormField> getBody() {
+    return body;
+  }
+
+  public void setBody(List<IssueFormField> body) {
+    this.body = body;
   }
 
   public IssueTemplate content(String content) {
@@ -196,6 +226,7 @@ public class IssueTemplate implements Serializable {
     }
     IssueTemplate issueTemplate = (IssueTemplate) o;
     return Objects.equals(this.about, issueTemplate.about)
+        && Objects.equals(this.body, issueTemplate.body)
         && Objects.equals(this.content, issueTemplate.content)
         && Objects.equals(this.fileName, issueTemplate.fileName)
         && Objects.equals(this.labels, issueTemplate.labels)
@@ -206,7 +237,7 @@ public class IssueTemplate implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(about, content, fileName, labels, name, ref, title);
+    return Objects.hash(about, body, content, fileName, labels, name, ref, title);
   }
 
   @Override
@@ -215,6 +246,7 @@ public class IssueTemplate implements Serializable {
     sb.append("class IssueTemplate {\n");
 
     sb.append("    about: ").append(toIndentedString(about)).append("\n");
+    sb.append("    body: ").append(toIndentedString(body)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    fileName: ").append(toIndentedString(fileName)).append("\n");
     sb.append("    labels: ").append(toIndentedString(labels)).append("\n");

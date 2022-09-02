@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **about** | **String** |  |  [optional]
+**body** | [**List&lt;IssueFormField&gt;**](IssueFormField.md) |  |  [optional]
 **content** | **String** |  |  [optional]
 **fileName** | **String** |  |  [optional]
 **labels** | **List&lt;String&gt;** |  |  [optional]

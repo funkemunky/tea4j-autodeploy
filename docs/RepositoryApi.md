@@ -11350,7 +11350,7 @@ RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 Long id = 789L; // Long | id of the hook to test
-String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
+String ref = "ref_example"; // String | The name of the commit/branch/tag, indicates which commit will be loaded to the webhook payload.
 try {
     Void result = apiInstance.repoTestHook(owner, repo, id, ref);
     System.out.println(result);
@@ -11367,7 +11367,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **id** | **Long**| id of the hook to test |
- **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch (usually master) | [optional]
+ **ref** | **String**| The name of the commit/branch/tag, indicates which commit will be loaded to the webhook payload. | [optional]
 
 ### Return type
 

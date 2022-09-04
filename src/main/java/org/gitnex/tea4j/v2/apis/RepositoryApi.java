@@ -1954,8 +1954,8 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param id id of the hook to test (required)
-   * @param ref The name of the commit/branch/tag. Default the repository’s default branch (usually
-   *     master) (optional)
+   * @param ref The name of the commit/branch/tag, indicates which commit will be loaded to the
+   *     webhook payload. (optional)
    * @return Call&lt;Void&gt;
    */
   @POST("repos/{owner}/{repo}/hooks/{id}/tests")

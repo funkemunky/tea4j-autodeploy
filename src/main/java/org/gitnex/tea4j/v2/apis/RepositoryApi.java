@@ -10,6 +10,7 @@ import org.gitnex.tea4j.v2.models.AnnotatedTag;
 import org.gitnex.tea4j.v2.models.Attachment;
 import org.gitnex.tea4j.v2.models.Branch;
 import org.gitnex.tea4j.v2.models.BranchProtection;
+import org.gitnex.tea4j.v2.models.ChangedFile;
 import org.gitnex.tea4j.v2.models.CombinedStatus;
 import org.gitnex.tea4j.v2.models.Commit;
 import org.gitnex.tea4j.v2.models.CommitStatus;
@@ -1248,6 +1249,28 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Get changed files for a pull request
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the pull request to get (required)
+   * @param skipTo skip to given file (optional)
+   * @param whitespace whitespace behavior (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;ChangedFile&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/pulls/{index}/files")
+  Call<List<ChangedFile>> repoGetPullRequestFiles(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Query("skip-to") String skipTo,
+      @retrofit2.http.Query("whitespace") String whitespace,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

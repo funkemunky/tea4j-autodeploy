@@ -107,14 +107,12 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to allow mark pr as merged manually, or &#x60;false&#x60; to prevent
-   * it. &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;.
+   * it.
    *
    * @return allowManualMerge
    */
   @Schema(
-      description =
-          "either `true` to allow mark pr as merged manually, or `false` to prevent it."
-              + " `has_pull_requests` must be `true`.")
+      description = "either `true` to allow mark pr as merged manually, or `false` to prevent it.")
   public Boolean isAllowManualMerge() {
     return allowManualMerge;
   }
@@ -131,14 +129,13 @@ public class EditRepoOption implements Serializable {
   /**
    * either &#x60;true&#x60; to allow merging pull requests with a merge commit, or
    * &#x60;false&#x60; to prevent merging pull requests with merge commits.
-   * &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;.
    *
    * @return allowMergeCommits
    */
   @Schema(
       description =
           "either `true` to allow merging pull requests with a merge commit, or `false` to prevent"
-              + " merging pull requests with merge commits. `has_pull_requests` must be `true`.")
+              + " merging pull requests with merge commits.")
   public Boolean isAllowMergeCommits() {
     return allowMergeCommits;
   }
@@ -154,14 +151,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to allow rebase-merging pull requests, or &#x60;false&#x60; to prevent
-   * rebase-merging. &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;.
+   * rebase-merging.
    *
    * @return allowRebase
    */
   @Schema(
       description =
           "either `true` to allow rebase-merging pull requests, or `false` to prevent"
-              + " rebase-merging. `has_pull_requests` must be `true`.")
+              + " rebase-merging.")
   public Boolean isAllowRebase() {
     return allowRebase;
   }
@@ -177,15 +174,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to allow rebase with explicit merge commits (--no-ff), or
-   * &#x60;false&#x60; to prevent rebase with explicit merge commits. &#x60;has_pull_requests&#x60;
-   * must be &#x60;true&#x60;.
+   * &#x60;false&#x60; to prevent rebase with explicit merge commits.
    *
    * @return allowRebaseExplicit
    */
   @Schema(
       description =
           "either `true` to allow rebase with explicit merge commits (--no-ff), or `false` to"
-              + " prevent rebase with explicit merge commits. `has_pull_requests` must be `true`.")
+              + " prevent rebase with explicit merge commits.")
   public Boolean isAllowRebaseExplicit() {
     return allowRebaseExplicit;
   }
@@ -201,14 +197,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to allow updating pull request branch by rebase, or &#x60;false&#x60;
-   * to prevent it. &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;.
+   * to prevent it.
    *
    * @return allowRebaseUpdate
    */
   @Schema(
       description =
-          "either `true` to allow updating pull request branch by rebase, or `false` to prevent it."
-              + " `has_pull_requests` must be `true`.")
+          "either `true` to allow updating pull request branch by rebase, or `false` to prevent"
+              + " it.")
   public Boolean isAllowRebaseUpdate() {
     return allowRebaseUpdate;
   }
@@ -224,14 +220,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to allow squash-merging pull requests, or &#x60;false&#x60; to prevent
-   * squash-merging. &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;.
+   * squash-merging.
    *
    * @return allowSquashMerge
    */
   @Schema(
       description =
           "either `true` to allow squash-merging pull requests, or `false` to prevent"
-              + " squash-merging. `has_pull_requests` must be `true`.")
+              + " squash-merging.")
   public Boolean isAllowSquashMerge() {
     return allowSquashMerge;
   }
@@ -266,16 +262,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to enable AutodetectManualMerge, or &#x60;false&#x60; to prevent it.
-   * &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;, Note: In some special cases,
-   * misjudgments can occur.
+   * Note: In some special cases, misjudgments can occur.
    *
    * @return autodetectManualMerge
    */
   @Schema(
       description =
-          "either `true` to enable AutodetectManualMerge, or `false` to prevent it."
-              + " `has_pull_requests` must be `true`, Note: In some special cases, misjudgments can"
-              + " occur.")
+          "either `true` to enable AutodetectManualMerge, or `false` to prevent it. Note: In some"
+              + " special cases, misjudgments can occur.")
   public Boolean isAutodetectManualMerge() {
     return autodetectManualMerge;
   }
@@ -329,15 +323,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * set to a merge style to be used by this repository: \&quot;merge\&quot;, \&quot;rebase\&quot;,
-   * \&quot;rebase-merge\&quot;, or \&quot;squash\&quot;. &#x60;has_pull_requests&#x60; must be
-   * &#x60;true&#x60;.
+   * \&quot;rebase-merge\&quot;, or \&quot;squash\&quot;.
    *
    * @return defaultMergeStyle
    */
   @Schema(
       description =
           "set to a merge style to be used by this repository: \"merge\", \"rebase\","
-              + " \"rebase-merge\", or \"squash\". `has_pull_requests` must be `true`.")
+              + " \"rebase-merge\", or \"squash\".")
   public String getDefaultMergeStyle() {
     return defaultMergeStyle;
   }
@@ -511,14 +504,13 @@ public class EditRepoOption implements Serializable {
 
   /**
    * either &#x60;true&#x60; to ignore whitespace for conflicts, or &#x60;false&#x60; to not ignore
-   * whitespace. &#x60;has_pull_requests&#x60; must be &#x60;true&#x60;.
+   * whitespace.
    *
    * @return ignoreWhitespaceConflicts
    */
   @Schema(
       description =
-          "either `true` to ignore whitespace for conflicts, or `false` to not ignore whitespace."
-              + " `has_pull_requests` must be `true`.")
+          "either `true` to ignore whitespace for conflicts, or `false` to not ignore whitespace.")
   public Boolean isIgnoreWhitespaceConflicts() {
     return ignoreWhitespaceConflicts;
   }

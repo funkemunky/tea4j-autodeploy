@@ -37,6 +37,9 @@ public class Organization implements Serializable {
   @SerializedName("location")
   private String location = null;
 
+  @SerializedName("name")
+  private String name = null;
+
   @SerializedName("repo_admin_change_team_access")
   private Boolean repoAdminChangeTeamAccess = null;
 
@@ -144,6 +147,25 @@ public class Organization implements Serializable {
     this.location = location;
   }
 
+  public Organization name(String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * Get name
+   *
+   * @return name
+   */
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
   public Organization repoAdminChangeTeamAccess(Boolean repoAdminChangeTeamAccess) {
     this.repoAdminChangeTeamAccess = repoAdminChangeTeamAccess;
     return this;
@@ -169,11 +191,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get username
+   * deprecated
    *
    * @return username
    */
-  @Schema(description = "")
+  @Schema(description = "deprecated")
   public String getUsername() {
     return username;
   }
@@ -234,6 +256,7 @@ public class Organization implements Serializable {
         && Objects.equals(this.fullName, organization.fullName)
         && Objects.equals(this.id, organization.id)
         && Objects.equals(this.location, organization.location)
+        && Objects.equals(this.name, organization.name)
         && Objects.equals(this.repoAdminChangeTeamAccess, organization.repoAdminChangeTeamAccess)
         && Objects.equals(this.username, organization.username)
         && Objects.equals(this.visibility, organization.visibility)
@@ -248,6 +271,7 @@ public class Organization implements Serializable {
         fullName,
         id,
         location,
+        name,
         repoAdminChangeTeamAccess,
         username,
         visibility,
@@ -264,6 +288,7 @@ public class Organization implements Serializable {
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    repoAdminChangeTeamAccess: ")
         .append(toIndentedString(repoAdminChangeTeamAccess))
         .append("\n");

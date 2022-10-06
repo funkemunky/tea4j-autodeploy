@@ -998,6 +998,8 @@ public interface RepositoryApi {
    * @param repo name of the repo (required)
    * @param sha SHA or branch to start listing commits from (usually &#x27;master&#x27;) (optional)
    * @param path filepath of a file/dir (optional)
+   * @param stat include diff stats for every commit (disable for speedup, default &#x27;true&#x27;)
+   *     (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (ignored if used with &#x27;path&#x27;) (optional)
    * @return Call&lt;List&lt;Commit&gt;&gt;
@@ -1008,6 +1010,7 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Query("sha") String sha,
       @retrofit2.http.Query("path") String path,
+      @retrofit2.http.Query("stat") Boolean stat,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

@@ -5645,7 +5645,7 @@ Name | Type | Description  | Notes
 
 <a name="repoGetAllCommits"></a>
 # **repoGetAllCommits**
-> List&lt;Commit&gt; repoGetAllCommits(owner, repo, sha, path, page, limit)
+> List&lt;Commit&gt; repoGetAllCommits(owner, repo, sha, path, stat, page, limit)
 
 Get a list of all commits from a repository
 
@@ -5705,10 +5705,11 @@ String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 String sha = "sha_example"; // String | SHA or branch to start listing commits from (usually 'master')
 String path = "path_example"; // String | filepath of a file/dir
+Boolean stat = true; // Boolean | include diff stats for every commit (disable for speedup, default 'true')
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results (ignored if used with 'path')
 try {
-    List<Commit> result = apiInstance.repoGetAllCommits(owner, repo, sha, path, page, limit);
+    List<Commit> result = apiInstance.repoGetAllCommits(owner, repo, sha, path, stat, page, limit);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetAllCommits");
@@ -5724,6 +5725,7 @@ Name | Type | Description  | Notes
  **repo** | **String**| name of the repo |
  **sha** | **String**| SHA or branch to start listing commits from (usually &#x27;master&#x27;) | [optional]
  **path** | **String**| filepath of a file/dir | [optional]
+ **stat** | **Boolean**| include diff stats for every commit (disable for speedup, default &#x27;true&#x27;) | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results (ignored if used with &#x27;path&#x27;) | [optional]
 

@@ -25,6 +25,9 @@ public class ExternalTracker implements Serializable {
   @SerializedName("external_tracker_format")
   private String externalTrackerFormat = null;
 
+  @SerializedName("external_tracker_regexp_pattern")
+  private String externalTrackerRegexpPattern = null;
+
   @SerializedName("external_tracker_style")
   private String externalTrackerStyle = null;
 
@@ -54,17 +57,39 @@ public class ExternalTracker implements Serializable {
     this.externalTrackerFormat = externalTrackerFormat;
   }
 
+  public ExternalTracker externalTrackerRegexpPattern(String externalTrackerRegexpPattern) {
+    this.externalTrackerRegexpPattern = externalTrackerRegexpPattern;
+    return this;
+  }
+
+  /**
+   * External Issue Tracker issue regular expression
+   *
+   * @return externalTrackerRegexpPattern
+   */
+  @Schema(description = "External Issue Tracker issue regular expression")
+  public String getExternalTrackerRegexpPattern() {
+    return externalTrackerRegexpPattern;
+  }
+
+  public void setExternalTrackerRegexpPattern(String externalTrackerRegexpPattern) {
+    this.externalTrackerRegexpPattern = externalTrackerRegexpPattern;
+  }
+
   public ExternalTracker externalTrackerStyle(String externalTrackerStyle) {
     this.externalTrackerStyle = externalTrackerStyle;
     return this;
   }
 
   /**
-   * External Issue Tracker Number Format, either &#x60;numeric&#x60; or &#x60;alphanumeric&#x60;
+   * External Issue Tracker Number Format, either &#x60;numeric&#x60;, &#x60;alphanumeric&#x60;, or
+   * &#x60;regexp&#x60;
    *
    * @return externalTrackerStyle
    */
-  @Schema(description = "External Issue Tracker Number Format, either `numeric` or `alphanumeric`")
+  @Schema(
+      description =
+          "External Issue Tracker Number Format, either `numeric`, `alphanumeric`, or `regexp`")
   public String getExternalTrackerStyle() {
     return externalTrackerStyle;
   }
@@ -102,13 +127,19 @@ public class ExternalTracker implements Serializable {
     }
     ExternalTracker externalTracker = (ExternalTracker) o;
     return Objects.equals(this.externalTrackerFormat, externalTracker.externalTrackerFormat)
+        && Objects.equals(
+            this.externalTrackerRegexpPattern, externalTracker.externalTrackerRegexpPattern)
         && Objects.equals(this.externalTrackerStyle, externalTracker.externalTrackerStyle)
         && Objects.equals(this.externalTrackerUrl, externalTracker.externalTrackerUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(externalTrackerFormat, externalTrackerStyle, externalTrackerUrl);
+    return Objects.hash(
+        externalTrackerFormat,
+        externalTrackerRegexpPattern,
+        externalTrackerStyle,
+        externalTrackerUrl);
   }
 
   @Override
@@ -118,6 +149,9 @@ public class ExternalTracker implements Serializable {
 
     sb.append("    externalTrackerFormat: ")
         .append(toIndentedString(externalTrackerFormat))
+        .append("\n");
+    sb.append("    externalTrackerRegexpPattern: ")
+        .append(toIndentedString(externalTrackerRegexpPattern))
         .append("\n");
     sb.append("    externalTrackerStyle: ")
         .append(toIndentedString(externalTrackerStyle))

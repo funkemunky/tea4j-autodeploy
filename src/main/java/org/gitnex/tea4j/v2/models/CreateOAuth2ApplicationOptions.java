@@ -25,11 +25,33 @@ import java.util.Objects;
 public class CreateOAuth2ApplicationOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("confidential_client")
+  private Boolean confidentialClient = null;
+
   @SerializedName("name")
   private String name = null;
 
   @SerializedName("redirect_uris")
   private List<String> redirectUris = null;
+
+  public CreateOAuth2ApplicationOptions confidentialClient(Boolean confidentialClient) {
+    this.confidentialClient = confidentialClient;
+    return this;
+  }
+
+  /**
+   * Get confidentialClient
+   *
+   * @return confidentialClient
+   */
+  @Schema(description = "")
+  public Boolean isConfidentialClient() {
+    return confidentialClient;
+  }
+
+  public void setConfidentialClient(Boolean confidentialClient) {
+    this.confidentialClient = confidentialClient;
+  }
 
   public CreateOAuth2ApplicationOptions name(String name) {
     this.name = name;
@@ -87,13 +109,15 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
     }
     CreateOAuth2ApplicationOptions createOAuth2ApplicationOptions =
         (CreateOAuth2ApplicationOptions) o;
-    return Objects.equals(this.name, createOAuth2ApplicationOptions.name)
+    return Objects.equals(
+            this.confidentialClient, createOAuth2ApplicationOptions.confidentialClient)
+        && Objects.equals(this.name, createOAuth2ApplicationOptions.name)
         && Objects.equals(this.redirectUris, createOAuth2ApplicationOptions.redirectUris);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, redirectUris);
+    return Objects.hash(confidentialClient, name, redirectUris);
   }
 
   @Override
@@ -101,6 +125,7 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateOAuth2ApplicationOptions {\n");
 
+    sb.append("    confidentialClient: ").append(toIndentedString(confidentialClient)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    redirectUris: ").append(toIndentedString(redirectUris)).append("\n");
     sb.append("}");

@@ -30,6 +30,9 @@ public class OAuth2Application implements Serializable {
   @SerializedName("client_secret")
   private String clientSecret = null;
 
+  @SerializedName("confidential_client")
+  private Boolean confidentialClient = null;
+
   @SerializedName("created")
   private Date created = null;
 
@@ -78,6 +81,25 @@ public class OAuth2Application implements Serializable {
 
   public void setClientSecret(String clientSecret) {
     this.clientSecret = clientSecret;
+  }
+
+  public OAuth2Application confidentialClient(Boolean confidentialClient) {
+    this.confidentialClient = confidentialClient;
+    return this;
+  }
+
+  /**
+   * Get confidentialClient
+   *
+   * @return confidentialClient
+   */
+  @Schema(description = "")
+  public Boolean isConfidentialClient() {
+    return confidentialClient;
+  }
+
+  public void setConfidentialClient(Boolean confidentialClient) {
+    this.confidentialClient = confidentialClient;
   }
 
   public OAuth2Application created(Date created) {
@@ -175,6 +197,7 @@ public class OAuth2Application implements Serializable {
     OAuth2Application oauth2Application = (OAuth2Application) o;
     return Objects.equals(this.clientId, oauth2Application.clientId)
         && Objects.equals(this.clientSecret, oauth2Application.clientSecret)
+        && Objects.equals(this.confidentialClient, oauth2Application.confidentialClient)
         && Objects.equals(this.created, oauth2Application.created)
         && Objects.equals(this.id, oauth2Application.id)
         && Objects.equals(this.name, oauth2Application.name)
@@ -183,7 +206,8 @@ public class OAuth2Application implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, clientSecret, created, id, name, redirectUris);
+    return Objects.hash(
+        clientId, clientSecret, confidentialClient, created, id, name, redirectUris);
   }
 
   @Override
@@ -193,6 +217,7 @@ public class OAuth2Application implements Serializable {
 
     sb.append("    clientId: ").append(toIndentedString(clientId)).append("\n");
     sb.append("    clientSecret: ").append(toIndentedString(clientSecret)).append("\n");
+    sb.append("    confidentialClient: ").append(toIndentedString(confidentialClient)).append("\n");
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");

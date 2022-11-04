@@ -30,6 +30,9 @@ public class Hook implements Serializable {
   @SerializedName("active")
   private Boolean active = null;
 
+  @SerializedName("authorization_header")
+  private String authorizationHeader = null;
+
   @SerializedName("config")
   private Map<String, String> config = null;
 
@@ -65,6 +68,25 @@ public class Hook implements Serializable {
 
   public void setActive(Boolean active) {
     this.active = active;
+  }
+
+  public Hook authorizationHeader(String authorizationHeader) {
+    this.authorizationHeader = authorizationHeader;
+    return this;
+  }
+
+  /**
+   * Get authorizationHeader
+   *
+   * @return authorizationHeader
+   */
+  @Schema(description = "")
+  public String getAuthorizationHeader() {
+    return authorizationHeader;
+  }
+
+  public void setAuthorizationHeader(String authorizationHeader) {
+    this.authorizationHeader = authorizationHeader;
   }
 
   public Hook config(Map<String, String> config) {
@@ -207,6 +229,7 @@ public class Hook implements Serializable {
     }
     Hook hook = (Hook) o;
     return Objects.equals(this.active, hook.active)
+        && Objects.equals(this.authorizationHeader, hook.authorizationHeader)
         && Objects.equals(this.config, hook.config)
         && Objects.equals(this.createdAt, hook.createdAt)
         && Objects.equals(this.events, hook.events)
@@ -217,7 +240,8 @@ public class Hook implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(active, config, createdAt, events, id, type, updatedAt);
+    return Objects.hash(
+        active, authorizationHeader, config, createdAt, events, id, type, updatedAt);
   }
 
   @Override
@@ -226,6 +250,9 @@ public class Hook implements Serializable {
     sb.append("class Hook {\n");
 
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
+    sb.append("    authorizationHeader: ")
+        .append(toIndentedString(authorizationHeader))
+        .append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    events: ").append(toIndentedString(events)).append("\n");

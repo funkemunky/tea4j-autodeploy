@@ -29,6 +29,9 @@ public class EditHookOption implements Serializable {
   @SerializedName("active")
   private Boolean active = null;
 
+  @SerializedName("authorization_header")
+  private String authorizationHeader = null;
+
   @SerializedName("branch_filter")
   private String branchFilter = null;
 
@@ -55,6 +58,25 @@ public class EditHookOption implements Serializable {
 
   public void setActive(Boolean active) {
     this.active = active;
+  }
+
+  public EditHookOption authorizationHeader(String authorizationHeader) {
+    this.authorizationHeader = authorizationHeader;
+    return this;
+  }
+
+  /**
+   * Get authorizationHeader
+   *
+   * @return authorizationHeader
+   */
+  @Schema(description = "")
+  public String getAuthorizationHeader() {
+    return authorizationHeader;
+  }
+
+  public void setAuthorizationHeader(String authorizationHeader) {
+    this.authorizationHeader = authorizationHeader;
   }
 
   public EditHookOption branchFilter(String branchFilter) {
@@ -140,6 +162,7 @@ public class EditHookOption implements Serializable {
     }
     EditHookOption editHookOption = (EditHookOption) o;
     return Objects.equals(this.active, editHookOption.active)
+        && Objects.equals(this.authorizationHeader, editHookOption.authorizationHeader)
         && Objects.equals(this.branchFilter, editHookOption.branchFilter)
         && Objects.equals(this.config, editHookOption.config)
         && Objects.equals(this.events, editHookOption.events);
@@ -147,7 +170,7 @@ public class EditHookOption implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(active, branchFilter, config, events);
+    return Objects.hash(active, authorizationHeader, branchFilter, config, events);
   }
 
   @Override
@@ -156,6 +179,9 @@ public class EditHookOption implements Serializable {
     sb.append("class EditHookOption {\n");
 
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
+    sb.append("    authorizationHeader: ")
+        .append(toIndentedString(authorizationHeader))
+        .append("\n");
     sb.append("    branchFilter: ").append(toIndentedString(branchFilter)).append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    events: ").append(toIndentedString(events)).append("\n");

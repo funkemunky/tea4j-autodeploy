@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **active** | **Boolean** |  |  [optional]
+**authorizationHeader** | **String** |  |  [optional]
 **config** | **Map&lt;String, String&gt;** |  |  [optional]
 **createdAt** | [**Date**](Date.md) |  |  [optional]
 **events** | **List&lt;String&gt;** |  |  [optional]

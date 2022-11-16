@@ -15,4 +15,5 @@ Name | Type | Description | Notes
 **state** | **String** |  |  [optional]
 **submittedAt** | [**Date**](Date.md) |  |  [optional]
 **team** | [**Team**](Team.md) |  |  [optional]
+**updatedAt** | [**Date**](Date.md) |  |  [optional]
 **user** | [**User**](User.md) |  |  [optional]

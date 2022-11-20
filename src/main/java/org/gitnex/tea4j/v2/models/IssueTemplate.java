@@ -37,7 +37,7 @@ public class IssueTemplate implements Serializable {
   private String fileName = null;
 
   @SerializedName("labels")
-  private List<String> labels = null;
+  private IssueTemplateLabels labels = null;
 
   @SerializedName("name")
   private String name = null;
@@ -132,16 +132,8 @@ public class IssueTemplate implements Serializable {
     this.fileName = fileName;
   }
 
-  public IssueTemplate labels(List<String> labels) {
+  public IssueTemplate labels(IssueTemplateLabels labels) {
     this.labels = labels;
-    return this;
-  }
-
-  public IssueTemplate addLabelsItem(String labelsItem) {
-    if (this.labels == null) {
-      this.labels = new ArrayList<>();
-    }
-    this.labels.add(labelsItem);
     return this;
   }
 
@@ -151,11 +143,11 @@ public class IssueTemplate implements Serializable {
    * @return labels
    */
   @Schema(description = "")
-  public List<String> getLabels() {
+  public IssueTemplateLabels getLabels() {
     return labels;
   }
 
-  public void setLabels(List<String> labels) {
+  public void setLabels(IssueTemplateLabels labels) {
     this.labels = labels;
   }
 

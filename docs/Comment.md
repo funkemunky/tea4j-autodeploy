@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**assets** | [**List&lt;Attachment&gt;**](Attachment.md) |  |  [optional]
 **body** | **String** |  |  [optional]
 **createdAt** | [**Date**](Date.md) |  |  [optional]
 **htmlUrl** | **String** |  |  [optional]

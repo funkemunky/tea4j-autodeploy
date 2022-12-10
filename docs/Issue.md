@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**assets** | [**List&lt;Attachment&gt;**](Attachment.md) |  |  [optional]
 **assignee** | [**User**](User.md) |  |  [optional]
 **assignees** | [**List&lt;User&gt;**](User.md) |  |  [optional]
 **body** | **String** |  |  [optional]

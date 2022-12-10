@@ -2,13 +2,16 @@ package org.gitnex.tea4j.v2.apis;
 
 import java.util.Date;
 import java.util.List;
+import okhttp3.RequestBody;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.AddTimeOption;
+import org.gitnex.tea4j.v2.models.Attachment;
 import org.gitnex.tea4j.v2.models.Comment;
 import org.gitnex.tea4j.v2.models.CreateIssueCommentOption;
 import org.gitnex.tea4j.v2.models.CreateIssueOption;
 import org.gitnex.tea4j.v2.models.CreateLabelOption;
 import org.gitnex.tea4j.v2.models.CreateMilestoneOption;
+import org.gitnex.tea4j.v2.models.EditAttachmentOptions;
 import org.gitnex.tea4j.v2.models.EditDeadlineOption;
 import org.gitnex.tea4j.v2.models.EditIssueCommentOption;
 import org.gitnex.tea4j.v2.models.EditIssueOption;
@@ -141,6 +144,44 @@ public interface IssueApi {
       @retrofit2.http.Body CreateIssueOption body);
 
   /**
+   * Create an issue attachment
+   *
+   * @param attachment (required)
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param name name of the attachment (optional)
+   * @return Call&lt;Attachment&gt;
+   */
+  @retrofit2.http.Multipart
+  @POST("repos/{owner}/{repo}/issues/{index}/assets")
+  Call<Attachment> issueCreateIssueAttachment(
+      @retrofit2.http.Part("attachment\"; filename=\"attachment") RequestBody attachment,
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Query("name") String name);
+
+  /**
+   * Create a comment attachment
+   *
+   * @param attachment (required)
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the comment (required)
+   * @param name name of the attachment (optional)
+   * @return Call&lt;Attachment&gt;
+   */
+  @retrofit2.http.Multipart
+  @POST("repos/{owner}/{repo}/issues/comments/{id}/assets")
+  Call<Attachment> issueCreateIssueCommentAttachment(
+      @retrofit2.http.Part("attachment\"; filename=\"attachment") RequestBody attachment,
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Query("name") String name);
+
+  /**
    * Create a label
    *
    * @param owner owner of the repo (required)
@@ -230,6 +271,38 @@ public interface IssueApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("id") Long id,
       @retrofit2.http.Body EditReactionOption body);
+
+  /**
+   * Delete an issue attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param attachmentId id of the attachment to delete (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}")
+  Call<Void> issueDeleteIssueAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Path("attachment_id") Long attachmentId);
+
+  /**
+   * Delete a comment attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the comment (required)
+   * @param attachmentId id of the attachment to delete (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}")
+  Call<Void> issueDeleteIssueCommentAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Path("attachment_id") Long attachmentId);
 
   /**
    * Remove a reaction from an issue
@@ -377,6 +450,44 @@ public interface IssueApi {
       @retrofit2.http.Body EditIssueOption body);
 
   /**
+   * Edit an issue attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param attachmentId id of the attachment to edit (required)
+   * @param body (optional)
+   * @return Call&lt;Attachment&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}")
+  Call<Attachment> issueEditIssueAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Path("attachment_id") Long attachmentId,
+      @retrofit2.http.Body EditAttachmentOptions body);
+
+  /**
+   * Edit a comment attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the comment (required)
+   * @param attachmentId id of the attachment to edit (required)
+   * @param body (optional)
+   * @return Call&lt;Attachment&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}")
+  Call<Attachment> issueEditIssueCommentAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Path("attachment_id") Long attachmentId,
+      @retrofit2.http.Body EditAttachmentOptions body);
+
+  /**
    * Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date
    * will be taken into account, and time of day ignored.
    *
@@ -515,6 +626,38 @@ public interface IssueApi {
       @retrofit2.http.Path("index") Long index);
 
   /**
+   * Get an issue attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param attachmentId id of the attachment to get (required)
+   * @return Call&lt;Attachment&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}")
+  Call<Attachment> issueGetIssueAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Path("attachment_id") Long attachmentId);
+
+  /**
+   * Get a comment attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the comment (required)
+   * @param attachmentId id of the attachment to get (required)
+   * @return Call&lt;Attachment&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}")
+  Call<Attachment> issueGetIssueCommentAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Path("attachment_id") Long attachmentId);
+
+  /**
    * Get a list reactions of an issue
    *
    * @param owner owner of the repo (required)
@@ -616,6 +759,34 @@ public interface IssueApi {
       @retrofit2.http.Query("before") Date before,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List issue&#x27;s attachments
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @return Call&lt;List&lt;Attachment&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/{index}/assets")
+  Call<List<Attachment>> issueListIssueAttachments(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index);
+
+  /**
+   * List comment&#x27;s attachments
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the comment (required)
+   * @return Call&lt;List&lt;Attachment&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/comments/{id}/assets")
+  Call<List<Attachment>> issueListIssueCommentAttachments(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id);
 
   /**
    * List a repository&#x27;s issues

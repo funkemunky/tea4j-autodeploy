@@ -25,6 +25,9 @@ import java.util.Objects;
 public class Issue implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("assets")
+  private List<Attachment> assets = null;
+
   @SerializedName("assignee")
   private User assignee = null;
 
@@ -93,6 +96,33 @@ public class Issue implements Serializable {
 
   @SerializedName("user")
   private User user = null;
+
+  public Issue assets(List<Attachment> assets) {
+    this.assets = assets;
+    return this;
+  }
+
+  public Issue addAssetsItem(Attachment assetsItem) {
+    if (this.assets == null) {
+      this.assets = new ArrayList<>();
+    }
+    this.assets.add(assetsItem);
+    return this;
+  }
+
+  /**
+   * Get assets
+   *
+   * @return assets
+   */
+  @Schema(description = "")
+  public List<Attachment> getAssets() {
+    return assets;
+  }
+
+  public void setAssets(List<Attachment> assets) {
+    this.assets = assets;
+  }
 
   public Issue assignee(User assignee) {
     this.assignee = assignee;
@@ -556,7 +586,8 @@ public class Issue implements Serializable {
       return false;
     }
     Issue issue = (Issue) o;
-    return Objects.equals(this.assignee, issue.assignee)
+    return Objects.equals(this.assets, issue.assets)
+        && Objects.equals(this.assignee, issue.assignee)
         && Objects.equals(this.assignees, issue.assignees)
         && Objects.equals(this.body, issue.body)
         && Objects.equals(this.closedAt, issue.closedAt)
@@ -584,6 +615,7 @@ public class Issue implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
+        assets,
         assignee,
         assignees,
         body,
@@ -614,6 +646,7 @@ public class Issue implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class Issue {\n");
 
+    sb.append("    assets: ").append(toIndentedString(assets)).append("\n");
     sb.append("    assignee: ").append(toIndentedString(assignee)).append("\n");
     sb.append("    assignees: ").append(toIndentedString(assignees)).append("\n");
     sb.append("    body: ").append(toIndentedString(body)).append("\n");

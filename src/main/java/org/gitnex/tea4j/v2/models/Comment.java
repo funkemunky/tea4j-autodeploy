@@ -15,13 +15,18 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Objects;
 
 /** Comment represents a comment on a commit or issue */
 @Schema(description = "Comment represents a comment on a commit or issue")
 public class Comment implements Serializable {
   private static final long serialVersionUID = 1L;
+
+  @SerializedName("assets")
+  private List<Attachment> assets = null;
 
   @SerializedName("body")
   private String body = null;
@@ -52,6 +57,33 @@ public class Comment implements Serializable {
 
   @SerializedName("user")
   private User user = null;
+
+  public Comment assets(List<Attachment> assets) {
+    this.assets = assets;
+    return this;
+  }
+
+  public Comment addAssetsItem(Attachment assetsItem) {
+    if (this.assets == null) {
+      this.assets = new ArrayList<>();
+    }
+    this.assets.add(assetsItem);
+    return this;
+  }
+
+  /**
+   * Get assets
+   *
+   * @return assets
+   */
+  @Schema(description = "")
+  public List<Attachment> getAssets() {
+    return assets;
+  }
+
+  public void setAssets(List<Attachment> assets) {
+    this.assets = assets;
+  }
 
   public Comment body(String body) {
     this.body = body;
@@ -252,7 +284,8 @@ public class Comment implements Serializable {
       return false;
     }
     Comment comment = (Comment) o;
-    return Objects.equals(this.body, comment.body)
+    return Objects.equals(this.assets, comment.assets)
+        && Objects.equals(this.body, comment.body)
         && Objects.equals(this.createdAt, comment.createdAt)
         && Objects.equals(this.htmlUrl, comment.htmlUrl)
         && Objects.equals(this.id, comment.id)
@@ -267,6 +300,7 @@ public class Comment implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
+        assets,
         body,
         createdAt,
         htmlUrl,
@@ -284,6 +318,7 @@ public class Comment implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class Comment {\n");
 
+    sb.append("    assets: ").append(toIndentedString(assets)).append("\n");
     sb.append("    body: ").append(toIndentedString(body)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");

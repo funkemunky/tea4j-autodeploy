@@ -43,6 +43,9 @@ public class PushMirror implements Serializable {
   @SerializedName("repo_name")
   private String repoName = null;
 
+  @SerializedName("sync_on_commit")
+  private Boolean syncOnCommit = null;
+
   public PushMirror created(String created) {
     this.created = created;
     return this;
@@ -176,6 +179,25 @@ public class PushMirror implements Serializable {
     this.repoName = repoName;
   }
 
+  public PushMirror syncOnCommit(Boolean syncOnCommit) {
+    this.syncOnCommit = syncOnCommit;
+    return this;
+  }
+
+  /**
+   * Get syncOnCommit
+   *
+   * @return syncOnCommit
+   */
+  @Schema(description = "")
+  public Boolean isSyncOnCommit() {
+    return syncOnCommit;
+  }
+
+  public void setSyncOnCommit(Boolean syncOnCommit) {
+    this.syncOnCommit = syncOnCommit;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -191,13 +213,21 @@ public class PushMirror implements Serializable {
         && Objects.equals(this.lastUpdate, pushMirror.lastUpdate)
         && Objects.equals(this.remoteAddress, pushMirror.remoteAddress)
         && Objects.equals(this.remoteName, pushMirror.remoteName)
-        && Objects.equals(this.repoName, pushMirror.repoName);
+        && Objects.equals(this.repoName, pushMirror.repoName)
+        && Objects.equals(this.syncOnCommit, pushMirror.syncOnCommit);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        created, interval, lastError, lastUpdate, remoteAddress, remoteName, repoName);
+        created,
+        interval,
+        lastError,
+        lastUpdate,
+        remoteAddress,
+        remoteName,
+        repoName,
+        syncOnCommit);
   }
 
   @Override
@@ -212,6 +242,7 @@ public class PushMirror implements Serializable {
     sb.append("    remoteAddress: ").append(toIndentedString(remoteAddress)).append("\n");
     sb.append("    remoteName: ").append(toIndentedString(remoteName)).append("\n");
     sb.append("    repoName: ").append(toIndentedString(repoName)).append("\n");
+    sb.append("    syncOnCommit: ").append(toIndentedString(syncOnCommit)).append("\n");
     sb.append("}");
     return sb.toString();
   }

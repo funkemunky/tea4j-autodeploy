@@ -33,6 +33,9 @@ public class CreatePushMirrorOption implements Serializable {
   @SerializedName("remote_username")
   private String remoteUsername = null;
 
+  @SerializedName("sync_on_commit")
+  private Boolean syncOnCommit = null;
+
   public CreatePushMirrorOption interval(String interval) {
     this.interval = interval;
     return this;
@@ -109,6 +112,25 @@ public class CreatePushMirrorOption implements Serializable {
     this.remoteUsername = remoteUsername;
   }
 
+  public CreatePushMirrorOption syncOnCommit(Boolean syncOnCommit) {
+    this.syncOnCommit = syncOnCommit;
+    return this;
+  }
+
+  /**
+   * Get syncOnCommit
+   *
+   * @return syncOnCommit
+   */
+  @Schema(description = "")
+  public Boolean isSyncOnCommit() {
+    return syncOnCommit;
+  }
+
+  public void setSyncOnCommit(Boolean syncOnCommit) {
+    this.syncOnCommit = syncOnCommit;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -121,12 +143,13 @@ public class CreatePushMirrorOption implements Serializable {
     return Objects.equals(this.interval, createPushMirrorOption.interval)
         && Objects.equals(this.remoteAddress, createPushMirrorOption.remoteAddress)
         && Objects.equals(this.remotePassword, createPushMirrorOption.remotePassword)
-        && Objects.equals(this.remoteUsername, createPushMirrorOption.remoteUsername);
+        && Objects.equals(this.remoteUsername, createPushMirrorOption.remoteUsername)
+        && Objects.equals(this.syncOnCommit, createPushMirrorOption.syncOnCommit);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(interval, remoteAddress, remotePassword, remoteUsername);
+    return Objects.hash(interval, remoteAddress, remotePassword, remoteUsername, syncOnCommit);
   }
 
   @Override
@@ -138,6 +161,7 @@ public class CreatePushMirrorOption implements Serializable {
     sb.append("    remoteAddress: ").append(toIndentedString(remoteAddress)).append("\n");
     sb.append("    remotePassword: ").append(toIndentedString(remotePassword)).append("\n");
     sb.append("    remoteUsername: ").append(toIndentedString(remoteUsername)).append("\n");
+    sb.append("    syncOnCommit: ").append(toIndentedString(syncOnCommit)).append("\n");
     sb.append("}");
     return sb.toString();
   }

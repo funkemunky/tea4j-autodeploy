@@ -1210,6 +1210,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
+   * Gets the most recent non-prerelease, non-draft release of a repository, sorted by created_at
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;Release&gt;
+   */
+  @GET("repos/{owner}/{repo}/releases/latest")
+  Call<Release> repoGetLatestRelease(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
    * Get a note corresponding to a single commit from a repository
    *
    * @param owner owner of the repo (required)

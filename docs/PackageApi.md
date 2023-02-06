@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the packages |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
- **type** | **String**| package type filter | [optional] [enum: composer, conan, conda, container, generic, helm, maven, npm, nuget, pub, pypi, rubygems, vagrant]
+ **type** | **String**| package type filter | [optional] [enum: cargo, composer, conan, conda, container, generic, helm, maven, npm, nuget, pub, pypi, rubygems, vagrant]
  **q** | **String**| name filter | [optional]
 
 ### Return type

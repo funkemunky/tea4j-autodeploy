@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **internalTracker** | [**InternalTracker**](InternalTracker.md) |  |  [optional]
 **language** | **String** |  |  [optional]
 **languagesUrl** | **String** |  |  [optional]
+**link** | **String** |  |  [optional]
 **mirror** | **Boolean** |  |  [optional]
 **mirrorInterval** | **String** |  |  [optional]
 **mirrorUpdated** | [**Date**](Date.md) |  |  [optional]

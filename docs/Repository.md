@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **avatarUrl** | **String** |  |  [optional]
 **cloneUrl** | **String** |  |  [optional]
 **createdAt** | [**Date**](Date.md) |  |  [optional]
+**defaultAllowMaintainerEdit** | **Boolean** |  |  [optional]
 **defaultBranch** | **String** |  |  [optional]
 **defaultDeleteBranchAfterMerge** | **Boolean** |  |  [optional]
 **defaultMergeStyle** | **String** |  |  [optional]

@@ -50,6 +50,9 @@ public class Repository implements Serializable {
   @SerializedName("created_at")
   private Date createdAt = null;
 
+  @SerializedName("default_allow_maintainer_edit")
+  private Boolean defaultAllowMaintainerEdit = null;
+
   @SerializedName("default_branch")
   private String defaultBranch = null;
 
@@ -345,6 +348,25 @@ public class Repository implements Serializable {
 
   public void setCreatedAt(Date createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public Repository defaultAllowMaintainerEdit(Boolean defaultAllowMaintainerEdit) {
+    this.defaultAllowMaintainerEdit = defaultAllowMaintainerEdit;
+    return this;
+  }
+
+  /**
+   * Get defaultAllowMaintainerEdit
+   *
+   * @return defaultAllowMaintainerEdit
+   */
+  @Schema(description = "")
+  public Boolean isDefaultAllowMaintainerEdit() {
+    return defaultAllowMaintainerEdit;
+  }
+
+  public void setDefaultAllowMaintainerEdit(Boolean defaultAllowMaintainerEdit) {
+    this.defaultAllowMaintainerEdit = defaultAllowMaintainerEdit;
   }
 
   public Repository defaultBranch(String defaultBranch) {
@@ -1163,6 +1185,7 @@ public class Repository implements Serializable {
         && Objects.equals(this.avatarUrl, repository.avatarUrl)
         && Objects.equals(this.cloneUrl, repository.cloneUrl)
         && Objects.equals(this.createdAt, repository.createdAt)
+        && Objects.equals(this.defaultAllowMaintainerEdit, repository.defaultAllowMaintainerEdit)
         && Objects.equals(this.defaultBranch, repository.defaultBranch)
         && Objects.equals(
             this.defaultDeleteBranchAfterMerge, repository.defaultDeleteBranchAfterMerge)
@@ -1220,6 +1243,7 @@ public class Repository implements Serializable {
         avatarUrl,
         cloneUrl,
         createdAt,
+        defaultAllowMaintainerEdit,
         defaultBranch,
         defaultDeleteBranchAfterMerge,
         defaultMergeStyle,
@@ -1280,6 +1304,9 @@ public class Repository implements Serializable {
     sb.append("    avatarUrl: ").append(toIndentedString(avatarUrl)).append("\n");
     sb.append("    cloneUrl: ").append(toIndentedString(cloneUrl)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    defaultAllowMaintainerEdit: ")
+        .append(toIndentedString(defaultAllowMaintainerEdit))
+        .append("\n");
     sb.append("    defaultBranch: ").append(toIndentedString(defaultBranch)).append("\n");
     sb.append("    defaultDeleteBranchAfterMerge: ")
         .append(toIndentedString(defaultDeleteBranchAfterMerge))

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **allowSquashMerge** | **Boolean** | either &#x60;true&#x60; to allow squash-merging pull requests, or &#x60;false&#x60; to prevent squash-merging. |  [optional]
 **archived** | **Boolean** | set to &#x60;true&#x60; to archive this repository. |  [optional]
 **autodetectManualMerge** | **Boolean** | either &#x60;true&#x60; to enable AutodetectManualMerge, or &#x60;false&#x60; to prevent it. Note: In some special cases, misjudgments can occur. |  [optional]
+**defaultAllowMaintainerEdit** | **Boolean** | set to &#x60;true&#x60; to allow edits from maintainers by default |  [optional]
 **defaultBranch** | **String** | sets the default branch for this repository. |  [optional]
 **defaultDeleteBranchAfterMerge** | **Boolean** | set to &#x60;true&#x60; to delete pr branch after merge by default |  [optional]
 **defaultMergeStyle** | **String** | set to a merge style to be used by this repository: \&quot;merge\&quot;, \&quot;rebase\&quot;, \&quot;rebase-merge\&quot;, or \&quot;squash\&quot;. |  [optional]

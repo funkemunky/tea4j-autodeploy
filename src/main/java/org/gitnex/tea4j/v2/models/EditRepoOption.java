@@ -46,6 +46,9 @@ public class EditRepoOption implements Serializable {
   @SerializedName("autodetect_manual_merge")
   private Boolean autodetectManualMerge = null;
 
+  @SerializedName("default_allow_maintainer_edit")
+  private Boolean defaultAllowMaintainerEdit = null;
+
   @SerializedName("default_branch")
   private String defaultBranch = null;
 
@@ -276,6 +279,25 @@ public class EditRepoOption implements Serializable {
 
   public void setAutodetectManualMerge(Boolean autodetectManualMerge) {
     this.autodetectManualMerge = autodetectManualMerge;
+  }
+
+  public EditRepoOption defaultAllowMaintainerEdit(Boolean defaultAllowMaintainerEdit) {
+    this.defaultAllowMaintainerEdit = defaultAllowMaintainerEdit;
+    return this;
+  }
+
+  /**
+   * set to &#x60;true&#x60; to allow edits from maintainers by default
+   *
+   * @return defaultAllowMaintainerEdit
+   */
+  @Schema(description = "set to `true` to allow edits from maintainers by default")
+  public Boolean isDefaultAllowMaintainerEdit() {
+    return defaultAllowMaintainerEdit;
+  }
+
+  public void setDefaultAllowMaintainerEdit(Boolean defaultAllowMaintainerEdit) {
+    this.defaultAllowMaintainerEdit = defaultAllowMaintainerEdit;
   }
 
   public EditRepoOption defaultBranch(String defaultBranch) {
@@ -660,6 +682,8 @@ public class EditRepoOption implements Serializable {
         && Objects.equals(this.allowSquashMerge, editRepoOption.allowSquashMerge)
         && Objects.equals(this.archived, editRepoOption.archived)
         && Objects.equals(this.autodetectManualMerge, editRepoOption.autodetectManualMerge)
+        && Objects.equals(
+            this.defaultAllowMaintainerEdit, editRepoOption.defaultAllowMaintainerEdit)
         && Objects.equals(this.defaultBranch, editRepoOption.defaultBranch)
         && Objects.equals(
             this.defaultDeleteBranchAfterMerge, editRepoOption.defaultDeleteBranchAfterMerge)
@@ -692,6 +716,7 @@ public class EditRepoOption implements Serializable {
         allowSquashMerge,
         archived,
         autodetectManualMerge,
+        defaultAllowMaintainerEdit,
         defaultBranch,
         defaultDeleteBranchAfterMerge,
         defaultMergeStyle,
@@ -728,6 +753,9 @@ public class EditRepoOption implements Serializable {
     sb.append("    archived: ").append(toIndentedString(archived)).append("\n");
     sb.append("    autodetectManualMerge: ")
         .append(toIndentedString(autodetectManualMerge))
+        .append("\n");
+    sb.append("    defaultAllowMaintainerEdit: ")
+        .append(toIndentedString(defaultAllowMaintainerEdit))
         .append("\n");
     sb.append("    defaultBranch: ").append(toIndentedString(defaultBranch)).append("\n");
     sb.append("    defaultDeleteBranchAfterMerge: ")

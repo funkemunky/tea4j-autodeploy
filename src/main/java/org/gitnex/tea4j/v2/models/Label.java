@@ -28,6 +28,9 @@ public class Label implements Serializable {
   @SerializedName("description")
   private String description = null;
 
+  @SerializedName("exclusive")
+  private Boolean exclusive = null;
+
   @SerializedName("id")
   private Long id = null;
 
@@ -73,6 +76,25 @@ public class Label implements Serializable {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public Label exclusive(Boolean exclusive) {
+    this.exclusive = exclusive;
+    return this;
+  }
+
+  /**
+   * Get exclusive
+   *
+   * @return exclusive
+   */
+  @Schema(example = "false", description = "")
+  public Boolean isExclusive() {
+    return exclusive;
+  }
+
+  public void setExclusive(Boolean exclusive) {
+    this.exclusive = exclusive;
   }
 
   public Label id(Long id) {
@@ -143,6 +165,7 @@ public class Label implements Serializable {
     Label label = (Label) o;
     return Objects.equals(this.color, label.color)
         && Objects.equals(this.description, label.description)
+        && Objects.equals(this.exclusive, label.exclusive)
         && Objects.equals(this.id, label.id)
         && Objects.equals(this.name, label.name)
         && Objects.equals(this.url, label.url);
@@ -150,7 +173,7 @@ public class Label implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, description, id, name, url);
+    return Objects.hash(color, description, exclusive, id, name, url);
   }
 
   @Override
@@ -160,6 +183,7 @@ public class Label implements Serializable {
 
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    exclusive: ").append(toIndentedString(exclusive)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");

@@ -28,6 +28,9 @@ public class EditLabelOption implements Serializable {
   @SerializedName("description")
   private String description = null;
 
+  @SerializedName("exclusive")
+  private Boolean exclusive = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -41,7 +44,7 @@ public class EditLabelOption implements Serializable {
    *
    * @return color
    */
-  @Schema(description = "")
+  @Schema(example = "#00aabb", description = "")
   public String getColor() {
     return color;
   }
@@ -67,6 +70,25 @@ public class EditLabelOption implements Serializable {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public EditLabelOption exclusive(Boolean exclusive) {
+    this.exclusive = exclusive;
+    return this;
+  }
+
+  /**
+   * Get exclusive
+   *
+   * @return exclusive
+   */
+  @Schema(example = "false", description = "")
+  public Boolean isExclusive() {
+    return exclusive;
+  }
+
+  public void setExclusive(Boolean exclusive) {
+    this.exclusive = exclusive;
   }
 
   public EditLabelOption name(String name) {
@@ -99,12 +121,13 @@ public class EditLabelOption implements Serializable {
     EditLabelOption editLabelOption = (EditLabelOption) o;
     return Objects.equals(this.color, editLabelOption.color)
         && Objects.equals(this.description, editLabelOption.description)
+        && Objects.equals(this.exclusive, editLabelOption.exclusive)
         && Objects.equals(this.name, editLabelOption.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, description, name);
+    return Objects.hash(color, description, exclusive, name);
   }
 
   @Override
@@ -114,6 +137,7 @@ public class EditLabelOption implements Serializable {
 
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    exclusive: ").append(toIndentedString(exclusive)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();

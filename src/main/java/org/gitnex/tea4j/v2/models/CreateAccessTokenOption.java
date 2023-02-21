@@ -15,6 +15,8 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /** CreateAccessTokenOption options when create access token */
@@ -24,6 +26,9 @@ public class CreateAccessTokenOption implements Serializable {
 
   @SerializedName("name")
   private String name = null;
+
+  @SerializedName("scopes")
+  private List<String> scopes = null;
 
   public CreateAccessTokenOption name(String name) {
     this.name = name;
@@ -35,13 +40,40 @@ public class CreateAccessTokenOption implements Serializable {
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(required = true, description = "")
   public String getName() {
     return name;
   }
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public CreateAccessTokenOption scopes(List<String> scopes) {
+    this.scopes = scopes;
+    return this;
+  }
+
+  public CreateAccessTokenOption addScopesItem(String scopesItem) {
+    if (this.scopes == null) {
+      this.scopes = new ArrayList<>();
+    }
+    this.scopes.add(scopesItem);
+    return this;
+  }
+
+  /**
+   * Get scopes
+   *
+   * @return scopes
+   */
+  @Schema(description = "")
+  public List<String> getScopes() {
+    return scopes;
+  }
+
+  public void setScopes(List<String> scopes) {
+    this.scopes = scopes;
   }
 
   @Override
@@ -53,12 +85,13 @@ public class CreateAccessTokenOption implements Serializable {
       return false;
     }
     CreateAccessTokenOption createAccessTokenOption = (CreateAccessTokenOption) o;
-    return Objects.equals(this.name, createAccessTokenOption.name);
+    return Objects.equals(this.name, createAccessTokenOption.name)
+        && Objects.equals(this.scopes, createAccessTokenOption.scopes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    return Objects.hash(name, scopes);
   }
 
   @Override
@@ -67,6 +100,7 @@ public class CreateAccessTokenOption implements Serializable {
     sb.append("class CreateAccessTokenOption {\n");
 
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    scopes: ").append(toIndentedString(scopes)).append("\n");
     sb.append("}");
     return sb.toString();
   }

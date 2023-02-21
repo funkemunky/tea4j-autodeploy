@@ -15,6 +15,8 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /** AccessToken */
@@ -26,6 +28,9 @@ public class AccessToken implements Serializable {
 
   @SerializedName("name")
   private String name = null;
+
+  @SerializedName("scopes")
+  private List<String> scopes = null;
 
   @SerializedName("sha1")
   private String sha1 = null;
@@ -69,6 +74,33 @@ public class AccessToken implements Serializable {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public AccessToken scopes(List<String> scopes) {
+    this.scopes = scopes;
+    return this;
+  }
+
+  public AccessToken addScopesItem(String scopesItem) {
+    if (this.scopes == null) {
+      this.scopes = new ArrayList<>();
+    }
+    this.scopes.add(scopesItem);
+    return this;
+  }
+
+  /**
+   * Get scopes
+   *
+   * @return scopes
+   */
+  @Schema(description = "")
+  public List<String> getScopes() {
+    return scopes;
+  }
+
+  public void setScopes(List<String> scopes) {
+    this.scopes = scopes;
   }
 
   public AccessToken sha1(String sha1) {
@@ -120,13 +152,14 @@ public class AccessToken implements Serializable {
     AccessToken accessToken = (AccessToken) o;
     return Objects.equals(this.id, accessToken.id)
         && Objects.equals(this.name, accessToken.name)
+        && Objects.equals(this.scopes, accessToken.scopes)
         && Objects.equals(this.sha1, accessToken.sha1)
         && Objects.equals(this.tokenLastEight, accessToken.tokenLastEight);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, sha1, tokenLastEight);
+    return Objects.hash(id, name, scopes, sha1, tokenLastEight);
   }
 
   @Override
@@ -136,6 +169,7 @@ public class AccessToken implements Serializable {
 
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    scopes: ").append(toIndentedString(scopes)).append("\n");
     sb.append("    sha1: ").append(toIndentedString(sha1)).append("\n");
     sb.append("    tokenLastEight: ").append(toIndentedString(tokenLastEight)).append("\n");
     sb.append("}");

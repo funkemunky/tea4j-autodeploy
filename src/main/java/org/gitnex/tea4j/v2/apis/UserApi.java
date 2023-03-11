@@ -7,12 +7,15 @@ import org.gitnex.tea4j.v2.models.AccessToken;
 import org.gitnex.tea4j.v2.models.CreateAccessTokenOption;
 import org.gitnex.tea4j.v2.models.CreateEmailOption;
 import org.gitnex.tea4j.v2.models.CreateGPGKeyOption;
+import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateKeyOption;
 import org.gitnex.tea4j.v2.models.CreateOAuth2ApplicationOptions;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.DeleteEmailOption;
+import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.Email;
 import org.gitnex.tea4j.v2.models.GPGKey;
+import org.gitnex.tea4j.v2.models.Hook;
 import org.gitnex.tea4j.v2.models.InlineResponse2001;
 import org.gitnex.tea4j.v2.models.OAuth2Application;
 import org.gitnex.tea4j.v2.models.PublicKey;
@@ -85,6 +88,16 @@ public interface UserApi {
   Call<Void> userCheckFollowing(
       @retrofit2.http.Path("username") String username,
       @retrofit2.http.Path("target") String target);
+
+  /**
+   * Create a hook
+   *
+   * @param body (required)
+   * @return Call&lt;Hook&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("user/hooks")
+  Call<Hook> userCreateHook(@retrofit2.http.Body CreateHookOption body);
 
   /**
    * creates a new OAuth2 application
@@ -346,6 +359,15 @@ public interface UserApi {
   Call<Void> userDeleteEmail(@retrofit2.http.Body DeleteEmailOption body);
 
   /**
+   * Delete a hook
+   *
+   * @param id id of the hook to delete (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("user/hooks/{id}")
+  Call<Void> userDeleteHook(@retrofit2.http.Path("id") Long id);
+
+  /**
    * delete an OAuth2 Application
    *
    * @param id token to be deleted (required)
@@ -353,6 +375,18 @@ public interface UserApi {
    */
   @DELETE("user/applications/oauth2/{id}")
   Call<Void> userDeleteOAuth2Application(@retrofit2.http.Path("id") Long id);
+
+  /**
+   * Update a hook
+   *
+   * @param id id of the hook to update (required)
+   * @param body (optional)
+   * @return Call&lt;Hook&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("user/hooks/{id}")
+  Call<Hook> userEditHook(
+      @retrofit2.http.Path("id") Long id, @retrofit2.http.Body EditHookOption body);
 
   /**
    * Get a user
@@ -379,6 +413,15 @@ public interface UserApi {
    */
   @GET("users/{username}/heatmap")
   Call<List<UserHeatmapData>> userGetHeatmapData(@retrofit2.http.Path("username") String username);
+
+  /**
+   * Get a hook
+   *
+   * @param id id of the hook to get (required)
+   * @return Call&lt;Hook&gt;
+   */
+  @GET("user/hooks/{id}")
+  Call<Hook> userGetHook(@retrofit2.http.Path("id") Long id);
 
   /**
    * get an OAuth2 Application
@@ -474,6 +517,17 @@ public interface UserApi {
       @retrofit2.http.Path("username") String username,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List the authenticated user&#x27;s webhooks
+   *
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Hook&gt;&gt;
+   */
+  @GET("user/hooks")
+  Call<List<Hook>> userListHooks(
+      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * List the given user&#x27;s public keys

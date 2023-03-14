@@ -130,10 +130,13 @@ public interface AdminApi {
    * Delete a user
    *
    * @param username username of user to delete (required)
+   * @param purge purge the user from the system completely (optional)
    * @return Call&lt;Void&gt;
    */
   @DELETE("admin/users/{username}")
-  Call<Void> adminDeleteUser(@retrofit2.http.Path("username") String username);
+  Call<Void> adminDeleteUser(
+      @retrofit2.http.Path("username") String username,
+      @retrofit2.http.Query("purge") Boolean purge);
 
   /**
    * Delete a user&#x27;s public key

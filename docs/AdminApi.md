@@ -908,7 +908,7 @@ Name | Type | Description  | Notes
 
 <a name="adminDeleteUser"></a>
 # **adminDeleteUser**
-> Void adminDeleteUser(username)
+> Void adminDeleteUser(username, purge)
 
 Delete a user
 
@@ -965,8 +965,9 @@ Token.setApiKey("YOUR API KEY");
 
 AdminApi apiInstance = new AdminApi();
 String username = "username_example"; // String | username of user to delete
+Boolean purge = true; // Boolean | purge the user from the system completely
 try {
-    Void result = apiInstance.adminDeleteUser(username);
+    Void result = apiInstance.adminDeleteUser(username, purge);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling AdminApi#adminDeleteUser");
@@ -979,6 +980,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **String**| username of user to delete |
+ **purge** | **Boolean**| purge the user from the system completely | [optional]
 
 ### Return type
 

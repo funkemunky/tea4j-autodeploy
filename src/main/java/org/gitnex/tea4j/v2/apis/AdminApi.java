@@ -10,9 +10,11 @@ import org.gitnex.tea4j.v2.models.CreateUserOption;
 import org.gitnex.tea4j.v2.models.Cron;
 import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.EditUserOption;
+import org.gitnex.tea4j.v2.models.Email;
 import org.gitnex.tea4j.v2.models.Hook;
 import org.gitnex.tea4j.v2.models.Organization;
 import org.gitnex.tea4j.v2.models.PublicKey;
+import org.gitnex.tea4j.v2.models.RenameUserOption;
 import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.User;
 import retrofit2.Call;
@@ -174,6 +176,17 @@ public interface AdminApi {
       @retrofit2.http.Path("username") String username, @retrofit2.http.Body EditUserOption body);
 
   /**
+   * List all emails
+   *
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Email&gt;&gt;
+   */
+  @GET("admin/emails")
+  Call<List<Email>> adminGetAllEmails(
+      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List all organizations
    *
    * @param page page number of results to return (1-based) (optional)
@@ -214,6 +227,32 @@ public interface AdminApi {
   @GET("admin/hooks")
   Call<List<Hook>> adminListHooks(
       @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Rename a user
+   *
+   * @param body (required)
+   * @param username existing username of user (required)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("admin/users/{username}/rename")
+  Call<Void> adminRenameUser(
+      @retrofit2.http.Body RenameUserOption body, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Search all emails
+   *
+   * @param q keyword (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Email&gt;&gt;
+   */
+  @GET("admin/emails/search")
+  Call<List<Email>> adminSearchEmails(
+      @retrofit2.http.Query("q") String q,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * List unadopted repositories

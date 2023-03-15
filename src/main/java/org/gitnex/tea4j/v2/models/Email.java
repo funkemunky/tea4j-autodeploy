@@ -28,6 +28,12 @@ public class Email implements Serializable {
   @SerializedName("primary")
   private Boolean primary = null;
 
+  @SerializedName("user_id")
+  private Long userId = null;
+
+  @SerializedName("username")
+  private String username = null;
+
   @SerializedName("verified")
   private Boolean verified = null;
 
@@ -69,6 +75,44 @@ public class Email implements Serializable {
     this.primary = primary;
   }
 
+  public Email userId(Long userId) {
+    this.userId = userId;
+    return this;
+  }
+
+  /**
+   * Get userId
+   *
+   * @return userId
+   */
+  @Schema(description = "")
+  public Long getUserId() {
+    return userId;
+  }
+
+  public void setUserId(Long userId) {
+    this.userId = userId;
+  }
+
+  public Email username(String username) {
+    this.username = username;
+    return this;
+  }
+
+  /**
+   * Get username
+   *
+   * @return username
+   */
+  @Schema(description = "")
+  public String getUsername() {
+    return username;
+  }
+
+  public void setUsername(String username) {
+    this.username = username;
+  }
+
   public Email verified(Boolean verified) {
     this.verified = verified;
     return this;
@@ -99,12 +143,14 @@ public class Email implements Serializable {
     Email email = (Email) o;
     return Objects.equals(this.email, email.email)
         && Objects.equals(this.primary, email.primary)
+        && Objects.equals(this.userId, email.userId)
+        && Objects.equals(this.username, email.username)
         && Objects.equals(this.verified, email.verified);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, primary, verified);
+    return Objects.hash(email, primary, userId, username, verified);
   }
 
   @Override
@@ -114,6 +160,8 @@ public class Email implements Serializable {
 
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    primary: ").append(toIndentedString(primary)).append("\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
+    sb.append("    username: ").append(toIndentedString(username)).append("\n");
     sb.append("    verified: ").append(toIndentedString(verified)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -198,17 +198,6 @@ public interface AdminApi {
       @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
 
   /**
-   * List all users
-   *
-   * @param page page number of results to return (1-based) (optional)
-   * @param limit page size of results (optional)
-   * @return Call&lt;List&lt;User&gt;&gt;
-   */
-  @GET("admin/users")
-  Call<List<User>> adminGetAllUsers(
-      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
-
-  /**
    * Get a hook
    *
    * @param id id of the hook to get (required)
@@ -251,6 +240,22 @@ public interface AdminApi {
   @GET("admin/emails/search")
   Call<List<Email>> adminSearchEmails(
       @retrofit2.http.Query("q") String q,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Search users according filter conditions
+   *
+   * @param sourceId ID of the user&#x27;s login source to search for (optional)
+   * @param loginName user&#x27;s login name to search for (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;User&gt;&gt;
+   */
+  @GET("admin/users")
+  Call<List<User>> adminSearchUsers(
+      @retrofit2.http.Query("source_id") Long sourceId,
+      @retrofit2.http.Query("login_name") String loginName,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

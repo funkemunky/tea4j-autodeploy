@@ -83,14 +83,23 @@ public class Repository implements Serializable {
   @SerializedName("full_name")
   private String fullName = null;
 
+  @SerializedName("has_actions")
+  private Boolean hasActions = null;
+
   @SerializedName("has_issues")
   private Boolean hasIssues = null;
+
+  @SerializedName("has_packages")
+  private Boolean hasPackages = null;
 
   @SerializedName("has_projects")
   private Boolean hasProjects = null;
 
   @SerializedName("has_pull_requests")
   private Boolean hasPullRequests = null;
+
+  @SerializedName("has_releases")
+  private Boolean hasReleases = null;
 
   @SerializedName("has_wiki")
   private Boolean hasWiki = null;
@@ -559,6 +568,25 @@ public class Repository implements Serializable {
     this.fullName = fullName;
   }
 
+  public Repository hasActions(Boolean hasActions) {
+    this.hasActions = hasActions;
+    return this;
+  }
+
+  /**
+   * Get hasActions
+   *
+   * @return hasActions
+   */
+  @Schema(description = "")
+  public Boolean isHasActions() {
+    return hasActions;
+  }
+
+  public void setHasActions(Boolean hasActions) {
+    this.hasActions = hasActions;
+  }
+
   public Repository hasIssues(Boolean hasIssues) {
     this.hasIssues = hasIssues;
     return this;
@@ -576,6 +604,25 @@ public class Repository implements Serializable {
 
   public void setHasIssues(Boolean hasIssues) {
     this.hasIssues = hasIssues;
+  }
+
+  public Repository hasPackages(Boolean hasPackages) {
+    this.hasPackages = hasPackages;
+    return this;
+  }
+
+  /**
+   * Get hasPackages
+   *
+   * @return hasPackages
+   */
+  @Schema(description = "")
+  public Boolean isHasPackages() {
+    return hasPackages;
+  }
+
+  public void setHasPackages(Boolean hasPackages) {
+    this.hasPackages = hasPackages;
   }
 
   public Repository hasProjects(Boolean hasProjects) {
@@ -614,6 +661,25 @@ public class Repository implements Serializable {
 
   public void setHasPullRequests(Boolean hasPullRequests) {
     this.hasPullRequests = hasPullRequests;
+  }
+
+  public Repository hasReleases(Boolean hasReleases) {
+    this.hasReleases = hasReleases;
+    return this;
+  }
+
+  /**
+   * Get hasReleases
+   *
+   * @return hasReleases
+   */
+  @Schema(description = "")
+  public Boolean isHasReleases() {
+    return hasReleases;
+  }
+
+  public void setHasReleases(Boolean hasReleases) {
+    this.hasReleases = hasReleases;
   }
 
   public Repository hasWiki(Boolean hasWiki) {
@@ -1197,9 +1263,12 @@ public class Repository implements Serializable {
         && Objects.equals(this.fork, repository.fork)
         && Objects.equals(this.forksCount, repository.forksCount)
         && Objects.equals(this.fullName, repository.fullName)
+        && Objects.equals(this.hasActions, repository.hasActions)
         && Objects.equals(this.hasIssues, repository.hasIssues)
+        && Objects.equals(this.hasPackages, repository.hasPackages)
         && Objects.equals(this.hasProjects, repository.hasProjects)
         && Objects.equals(this.hasPullRequests, repository.hasPullRequests)
+        && Objects.equals(this.hasReleases, repository.hasReleases)
         && Objects.equals(this.hasWiki, repository.hasWiki)
         && Objects.equals(this.htmlUrl, repository.htmlUrl)
         && Objects.equals(this.id, repository.id)
@@ -1254,9 +1323,12 @@ public class Repository implements Serializable {
         fork,
         forksCount,
         fullName,
+        hasActions,
         hasIssues,
+        hasPackages,
         hasProjects,
         hasPullRequests,
+        hasReleases,
         hasWiki,
         htmlUrl,
         id,
@@ -1319,9 +1391,12 @@ public class Repository implements Serializable {
     sb.append("    fork: ").append(toIndentedString(fork)).append("\n");
     sb.append("    forksCount: ").append(toIndentedString(forksCount)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
+    sb.append("    hasActions: ").append(toIndentedString(hasActions)).append("\n");
     sb.append("    hasIssues: ").append(toIndentedString(hasIssues)).append("\n");
+    sb.append("    hasPackages: ").append(toIndentedString(hasPackages)).append("\n");
     sb.append("    hasProjects: ").append(toIndentedString(hasProjects)).append("\n");
     sb.append("    hasPullRequests: ").append(toIndentedString(hasPullRequests)).append("\n");
+    sb.append("    hasReleases: ").append(toIndentedString(hasReleases)).append("\n");
     sb.append("    hasWiki: ").append(toIndentedString(hasWiki)).append("\n");
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");

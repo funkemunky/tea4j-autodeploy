@@ -70,14 +70,23 @@ public class EditRepoOption implements Serializable {
   @SerializedName("external_wiki")
   private ExternalWiki externalWiki = null;
 
+  @SerializedName("has_actions")
+  private Boolean hasActions = null;
+
   @SerializedName("has_issues")
   private Boolean hasIssues = null;
+
+  @SerializedName("has_packages")
+  private Boolean hasPackages = null;
 
   @SerializedName("has_projects")
   private Boolean hasProjects = null;
 
   @SerializedName("has_pull_requests")
   private Boolean hasPullRequests = null;
+
+  @SerializedName("has_releases")
+  private Boolean hasReleases = null;
 
   @SerializedName("has_wiki")
   private Boolean hasWiki = null;
@@ -437,6 +446,25 @@ public class EditRepoOption implements Serializable {
     this.externalWiki = externalWiki;
   }
 
+  public EditRepoOption hasActions(Boolean hasActions) {
+    this.hasActions = hasActions;
+    return this;
+  }
+
+  /**
+   * either &#x60;true&#x60; to enable actions unit, or &#x60;false&#x60; to disable them.
+   *
+   * @return hasActions
+   */
+  @Schema(description = "either `true` to enable actions unit, or `false` to disable them.")
+  public Boolean isHasActions() {
+    return hasActions;
+  }
+
+  public void setHasActions(Boolean hasActions) {
+    this.hasActions = hasActions;
+  }
+
   public EditRepoOption hasIssues(Boolean hasIssues) {
     this.hasIssues = hasIssues;
     return this;
@@ -457,6 +485,25 @@ public class EditRepoOption implements Serializable {
 
   public void setHasIssues(Boolean hasIssues) {
     this.hasIssues = hasIssues;
+  }
+
+  public EditRepoOption hasPackages(Boolean hasPackages) {
+    this.hasPackages = hasPackages;
+    return this;
+  }
+
+  /**
+   * either &#x60;true&#x60; to enable packages unit, or &#x60;false&#x60; to disable them.
+   *
+   * @return hasPackages
+   */
+  @Schema(description = "either `true` to enable packages unit, or `false` to disable them.")
+  public Boolean isHasPackages() {
+    return hasPackages;
+  }
+
+  public void setHasPackages(Boolean hasPackages) {
+    this.hasPackages = hasPackages;
   }
 
   public EditRepoOption hasProjects(Boolean hasProjects) {
@@ -495,6 +542,25 @@ public class EditRepoOption implements Serializable {
 
   public void setHasPullRequests(Boolean hasPullRequests) {
     this.hasPullRequests = hasPullRequests;
+  }
+
+  public EditRepoOption hasReleases(Boolean hasReleases) {
+    this.hasReleases = hasReleases;
+    return this;
+  }
+
+  /**
+   * either &#x60;true&#x60; to enable releases unit, or &#x60;false&#x60; to disable them.
+   *
+   * @return hasReleases
+   */
+  @Schema(description = "either `true` to enable releases unit, or `false` to disable them.")
+  public Boolean isHasReleases() {
+    return hasReleases;
+  }
+
+  public void setHasReleases(Boolean hasReleases) {
+    this.hasReleases = hasReleases;
   }
 
   public EditRepoOption hasWiki(Boolean hasWiki) {
@@ -692,9 +758,12 @@ public class EditRepoOption implements Serializable {
         && Objects.equals(this.enablePrune, editRepoOption.enablePrune)
         && Objects.equals(this.externalTracker, editRepoOption.externalTracker)
         && Objects.equals(this.externalWiki, editRepoOption.externalWiki)
+        && Objects.equals(this.hasActions, editRepoOption.hasActions)
         && Objects.equals(this.hasIssues, editRepoOption.hasIssues)
+        && Objects.equals(this.hasPackages, editRepoOption.hasPackages)
         && Objects.equals(this.hasProjects, editRepoOption.hasProjects)
         && Objects.equals(this.hasPullRequests, editRepoOption.hasPullRequests)
+        && Objects.equals(this.hasReleases, editRepoOption.hasReleases)
         && Objects.equals(this.hasWiki, editRepoOption.hasWiki)
         && Objects.equals(this.ignoreWhitespaceConflicts, editRepoOption.ignoreWhitespaceConflicts)
         && Objects.equals(this.internalTracker, editRepoOption.internalTracker)
@@ -724,9 +793,12 @@ public class EditRepoOption implements Serializable {
         enablePrune,
         externalTracker,
         externalWiki,
+        hasActions,
         hasIssues,
+        hasPackages,
         hasProjects,
         hasPullRequests,
+        hasReleases,
         hasWiki,
         ignoreWhitespaceConflicts,
         internalTracker,
@@ -766,9 +838,12 @@ public class EditRepoOption implements Serializable {
     sb.append("    enablePrune: ").append(toIndentedString(enablePrune)).append("\n");
     sb.append("    externalTracker: ").append(toIndentedString(externalTracker)).append("\n");
     sb.append("    externalWiki: ").append(toIndentedString(externalWiki)).append("\n");
+    sb.append("    hasActions: ").append(toIndentedString(hasActions)).append("\n");
     sb.append("    hasIssues: ").append(toIndentedString(hasIssues)).append("\n");
+    sb.append("    hasPackages: ").append(toIndentedString(hasPackages)).append("\n");
     sb.append("    hasProjects: ").append(toIndentedString(hasProjects)).append("\n");
     sb.append("    hasPullRequests: ").append(toIndentedString(hasPullRequests)).append("\n");
+    sb.append("    hasReleases: ").append(toIndentedString(hasReleases)).append("\n");
     sb.append("    hasWiki: ").append(toIndentedString(hasWiki)).append("\n");
     sb.append("    ignoreWhitespaceConflicts: ")
         .append(toIndentedString(ignoreWhitespaceConflicts))

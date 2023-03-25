@@ -59,11 +59,11 @@ public class MarkdownOption implements Serializable {
   }
 
   /**
-   * Mode to render in: body
+   * Mode to render (comment, gfm, markdown) in: body
    *
    * @return mode
    */
-  @Schema(description = "Mode to render  in: body")
+  @Schema(description = "Mode to render (comment, gfm, markdown)  in: body")
   public String getMode() {
     return mode;
   }

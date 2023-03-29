@@ -21,6 +21,7 @@ import org.gitnex.tea4j.v2.models.EditReactionOption;
 import org.gitnex.tea4j.v2.models.Issue;
 import org.gitnex.tea4j.v2.models.IssueDeadline;
 import org.gitnex.tea4j.v2.models.IssueLabelsOption;
+import org.gitnex.tea4j.v2.models.IssueMeta;
 import org.gitnex.tea4j.v2.models.Label;
 import org.gitnex.tea4j.v2.models.Milestone;
 import org.gitnex.tea4j.v2.models.Reaction;
@@ -163,6 +164,23 @@ public interface IssueApi {
       @retrofit2.http.Query("name") String name);
 
   /**
+   * Block the issue given in the body by the issue in path
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param body (optional)
+   * @return Call&lt;Issue&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/issues/{index}/blocks")
+  Call<Issue> issueCreateIssueBlocking(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") String index,
+      @retrofit2.http.Body IssueMeta body);
+
+  /**
    * Create a comment attachment
    *
    * @param attachment (required)
@@ -180,6 +198,23 @@ public interface IssueApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("id") Long id,
       @retrofit2.http.Query("name") String name);
+
+  /**
+   * Make the issue in the url depend on the issue in the form.
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param body (optional)
+   * @return Call&lt;Issue&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/issues/{index}/dependencies")
+  Call<Issue> issueCreateIssueDependencies(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") String index,
+      @retrofit2.http.Body IssueMeta body);
 
   /**
    * Create a label
@@ -761,6 +796,24 @@ public interface IssueApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * List issues that are blocked by this issue
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Issue&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/{index}/blocks")
+  Call<List<Issue>> issueListBlocks(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") String index,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List issue&#x27;s attachments
    *
    * @param owner owner of the repo (required)
@@ -787,6 +840,24 @@ public interface IssueApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("id") Long id);
+
+  /**
+   * List an issue&#x27;s dependencies, i.e all issues that block this issue.
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Issue&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/{index}/dependencies")
+  Call<List<Issue>> issueListIssueDependencies(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") String index,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * List a repository&#x27;s issues
@@ -878,6 +949,40 @@ public interface IssueApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index,
       @retrofit2.http.Body EditReactionOption body);
+
+  /**
+   * Unblock the issue given in the body by the issue in path
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param body (optional)
+   * @return Call&lt;Issue&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @DELETE("repos/{owner}/{repo}/issues/{index}/blocks")
+  Call<Issue> issueRemoveIssueBlocking(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") String index,
+      @retrofit2.http.Body IssueMeta body);
+
+  /**
+   * Remove an issue dependency
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param body (optional)
+   * @return Call&lt;Issue&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @DELETE("repos/{owner}/{repo}/issues/{index}/dependencies")
+  Call<Issue> issueRemoveIssueDependencies(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") String index,
+      @retrofit2.http.Body IssueMeta body);
 
   /**
    * Remove a label from an issue

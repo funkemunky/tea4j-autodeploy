@@ -46,6 +46,8 @@ import org.gitnex.tea4j.v2.models.GitBlobResponse;
 import org.gitnex.tea4j.v2.models.GitHook;
 import org.gitnex.tea4j.v2.models.GitTreeResponse;
 import org.gitnex.tea4j.v2.models.Hook;
+import org.gitnex.tea4j.v2.models.IssueConfig;
+import org.gitnex.tea4j.v2.models.IssueConfigValidation;
 import org.gitnex.tea4j.v2.models.IssueTemplate;
 import org.gitnex.tea4j.v2.models.MergePullRequestOption;
 import org.gitnex.tea4j.v2.models.MigrateRepoOptions;
@@ -1174,6 +1176,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("id") Long id);
 
   /**
+   * Returns the issue config for a repo
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;IssueConfig&gt;
+   */
+  @GET("repos/{owner}/{repo}/issue_config")
+  Call<IssueConfig> repoGetIssueConfig(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
    * Get available issue templates for a repository
    *
    * @param owner owner of the repo (required)
@@ -2104,6 +2117,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Body RepoTopicOptions body);
+
+  /**
+   * Returns the validation information for a issue config
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;IssueConfigValidation&gt;
+   */
+  @GET("repos/{owner}/{repo}/issue_config/validate")
+  Call<IssueConfigValidation> repoValidateIssueConfig(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
    * search topics via keyword

@@ -1,7 +1,9 @@
 package org.gitnex.tea4j.v2.apis;
 
+import java.util.Date;
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateLabelOption;
 import org.gitnex.tea4j.v2.models.CreateOrgOption;
@@ -318,6 +320,22 @@ public interface OrganizationApi {
       @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
 
   /**
+   * List an organization&#x27;s activity feeds
+   *
+   * @param org name of the org (required)
+   * @param date the date of the activities to be found (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Activity&gt;&gt;
+   */
+  @GET("orgs/{org}/activities/feeds")
+  Call<List<Activity>> orgListActivityFeeds(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("date") Date date,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List the current user&#x27;s organizations
    *
    * @param page page number of results to return (1-based) (optional)
@@ -395,6 +413,22 @@ public interface OrganizationApi {
   @GET("orgs/{org}/repos")
   Call<List<Repository>> orgListRepos(
       @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List a team&#x27;s activity feeds
+   *
+   * @param id id of the team (required)
+   * @param date the date of the activities to be found (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Activity&gt;&gt;
+   */
+  @GET("teams/{id}/activities/feeds")
+  Call<List<Activity>> orgListTeamActivityFeeds(
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Query("date") Date date,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

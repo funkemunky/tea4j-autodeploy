@@ -9,18 +9,18 @@ public interface ActivitypubApi {
   /**
    * Returns the Person actor for a user
    *
-   * @param username username of the user (required)
+   * @param userId user ID of the user (required)
    * @return Call&lt;ActivityPub&gt;
    */
-  @GET("activitypub/user/{username}")
-  Call<ActivityPub> activitypubPerson(@retrofit2.http.Path("username") String username);
+  @GET("activitypub/user-id/{user-id}")
+  Call<ActivityPub> activitypubPerson(@retrofit2.http.Path("user-id") Integer userId);
 
   /**
    * Send to the inbox
    *
-   * @param username username of the user (required)
+   * @param userId user ID of the user (required)
    * @return Call&lt;Void&gt;
    */
-  @POST("activitypub/user/{username}/inbox")
-  Call<Void> activitypubPersonInbox(@retrofit2.http.Path("username") String username);
+  @POST("activitypub/user-id/{user-id}/inbox")
+  Call<Void> activitypubPersonInbox(@retrofit2.http.Path("user-id") Integer userId);
 }

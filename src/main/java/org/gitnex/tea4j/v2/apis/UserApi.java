@@ -4,6 +4,7 @@ import java.util.Date;
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.AccessToken;
+import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateAccessTokenOption;
 import org.gitnex.tea4j.v2.models.CreateEmailOption;
 import org.gitnex.tea4j.v2.models.CreateGPGKeyOption;
@@ -465,6 +466,24 @@ public interface UserApi {
   @GET("users/{username}/tokens")
   Call<List<AccessToken>> userGetTokens(
       @retrofit2.http.Path("username") String username,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List a user&#x27;s activity feeds
+   *
+   * @param username username of user (required)
+   * @param onlyPerformedBy if true, only show actions performed by the requested user (optional)
+   * @param date the date of the activities to be found (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Activity&gt;&gt;
+   */
+  @GET("users/{username}/activities/feeds")
+  Call<List<Activity>> userListActivityFeeds(
+      @retrofit2.http.Path("username") String username,
+      @retrofit2.http.Query("only-performed-by") Boolean onlyPerformedBy,
+      @retrofit2.http.Query("date") Date date,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

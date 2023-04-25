@@ -12,7 +12,7 @@ Method | HTTP request | Description
 [**adminCreateUser**](AdminApi.md#adminCreateUser) | **POST** admin/users | Create a user
 [**adminCronList**](AdminApi.md#adminCronList) | **GET** admin/cron | List cron tasks
 [**adminCronRun**](AdminApi.md#adminCronRun) | **POST** admin/cron/{task} | Run cron task
-[**adminDeleteHook**](AdminApi.md#adminDeleteHook) | **DELETE** amdin/hooks/{id} | Delete a hook
+[**adminDeleteHook**](AdminApi.md#adminDeleteHook) | **DELETE** admin/hooks/{id} | Delete a hook
 [**adminDeleteUnadoptedRepository**](AdminApi.md#adminDeleteUnadoptedRepository) | **DELETE** admin/unadopted/{owner}/{repo} | Delete unadopted files
 [**adminDeleteUser**](AdminApi.md#adminDeleteUser) | **DELETE** admin/users/{username} | Delete a user
 [**adminDeleteUserPublicKey**](AdminApi.md#adminDeleteUserPublicKey) | **DELETE** admin/users/{username}/keys/{id} | Delete a user&#x27;s public key

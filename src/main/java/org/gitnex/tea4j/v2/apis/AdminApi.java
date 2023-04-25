@@ -114,7 +114,7 @@ public interface AdminApi {
    * @param id id of the hook to delete (required)
    * @return Call&lt;Void&gt;
    */
-  @DELETE("amdin/hooks/{id}")
+  @DELETE("admin/hooks/{id}")
   Call<Void> adminDeleteHook(@retrofit2.http.Path("id") Long id);
 
   /**

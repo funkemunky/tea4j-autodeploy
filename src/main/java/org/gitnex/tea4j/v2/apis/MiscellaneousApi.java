@@ -1,6 +1,9 @@
 package org.gitnex.tea4j.v2.apis;
 
+import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.LicenseTemplateInfo;
+import org.gitnex.tea4j.v2.models.LicensesTemplateListEntry;
 import org.gitnex.tea4j.v2.models.MarkdownOption;
 import org.gitnex.tea4j.v2.models.MarkupOption;
 import org.gitnex.tea4j.v2.models.NodeInfo;
@@ -9,6 +12,15 @@ import retrofit2.Call;
 import retrofit2.http.*;
 
 public interface MiscellaneousApi {
+  /**
+   * Returns information about a license template
+   *
+   * @param name name of the license (required)
+   * @return Call&lt;LicenseTemplateInfo&gt;
+   */
+  @GET("licenses/{name}")
+  Call<LicenseTemplateInfo> getLicenseTemplateInfo(@retrofit2.http.Path("name") String name);
+
   /**
    * Returns the nodeinfo of the Gitea application
    *
@@ -32,6 +44,14 @@ public interface MiscellaneousApi {
    */
   @GET("version")
   Call<ServerVersion> getVersion();
+
+  /**
+   * Returns a list of all license templates
+   *
+   * @return Call&lt;List&lt;LicensesTemplateListEntry&gt;&gt;
+   */
+  @GET("licenses")
+  Call<List<LicensesTemplateListEntry>> listLicenseTemplates();
 
   /**
    * Render a markdown document as HTML

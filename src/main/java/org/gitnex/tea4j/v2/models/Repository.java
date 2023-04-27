@@ -41,6 +41,9 @@ public class Repository implements Serializable {
   @SerializedName("archived")
   private Boolean archived = null;
 
+  @SerializedName("archived_at")
+  private Date archivedAt = null;
+
   @SerializedName("avatar_url")
   private String avatarUrl = null;
 
@@ -300,6 +303,25 @@ public class Repository implements Serializable {
 
   public void setArchived(Boolean archived) {
     this.archived = archived;
+  }
+
+  public Repository archivedAt(Date archivedAt) {
+    this.archivedAt = archivedAt;
+    return this;
+  }
+
+  /**
+   * Get archivedAt
+   *
+   * @return archivedAt
+   */
+  @Schema(description = "")
+  public Date getArchivedAt() {
+    return archivedAt;
+  }
+
+  public void setArchivedAt(Date archivedAt) {
+    this.archivedAt = archivedAt;
   }
 
   public Repository avatarUrl(String avatarUrl) {
@@ -1248,6 +1270,7 @@ public class Repository implements Serializable {
         && Objects.equals(this.allowRebaseUpdate, repository.allowRebaseUpdate)
         && Objects.equals(this.allowSquashMerge, repository.allowSquashMerge)
         && Objects.equals(this.archived, repository.archived)
+        && Objects.equals(this.archivedAt, repository.archivedAt)
         && Objects.equals(this.avatarUrl, repository.avatarUrl)
         && Objects.equals(this.cloneUrl, repository.cloneUrl)
         && Objects.equals(this.createdAt, repository.createdAt)
@@ -1309,6 +1332,7 @@ public class Repository implements Serializable {
         allowRebaseUpdate,
         allowSquashMerge,
         archived,
+        archivedAt,
         avatarUrl,
         cloneUrl,
         createdAt,
@@ -1373,6 +1397,7 @@ public class Repository implements Serializable {
     sb.append("    allowRebaseUpdate: ").append(toIndentedString(allowRebaseUpdate)).append("\n");
     sb.append("    allowSquashMerge: ").append(toIndentedString(allowSquashMerge)).append("\n");
     sb.append("    archived: ").append(toIndentedString(archived)).append("\n");
+    sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
     sb.append("    avatarUrl: ").append(toIndentedString(avatarUrl)).append("\n");
     sb.append("    cloneUrl: ").append(toIndentedString(cloneUrl)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **allowRebaseUpdate** | **Boolean** |  |  [optional]
 **allowSquashMerge** | **Boolean** |  |  [optional]
 **archived** | **Boolean** |  |  [optional]
+**archivedAt** | [**Date**](Date.md) |  |  [optional]
 **avatarUrl** | **String** |  |  [optional]
 **cloneUrl** | **String** |  |  [optional]
 **createdAt** | [**Date**](Date.md) |  |  [optional]

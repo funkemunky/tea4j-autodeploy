@@ -2,6 +2,7 @@ package org.gitnex.tea4j.v2.apis;
 
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.GitignoreTemplateInfo;
 import org.gitnex.tea4j.v2.models.LicenseTemplateInfo;
 import org.gitnex.tea4j.v2.models.LicensesTemplateListEntry;
 import org.gitnex.tea4j.v2.models.MarkdownOption;
@@ -12,6 +13,15 @@ import retrofit2.Call;
 import retrofit2.http.*;
 
 public interface MiscellaneousApi {
+  /**
+   * Returns information about a gitignore template
+   *
+   * @param name name of the template (required)
+   * @return Call&lt;GitignoreTemplateInfo&gt;
+   */
+  @GET("gitignore/templates/{name}")
+  Call<GitignoreTemplateInfo> getGitignoreTemplateInfo(@retrofit2.http.Path("name") String name);
+
   /**
    * Returns information about a license template
    *
@@ -44,6 +54,14 @@ public interface MiscellaneousApi {
    */
   @GET("version")
   Call<ServerVersion> getVersion();
+
+  /**
+   * Returns a list of all gitignore templates
+   *
+   * @return Call&lt;List&lt;String&gt;&gt;
+   */
+  @GET("gitignore/templates")
+  Call<List<String>> listGitignoresTemplates();
 
   /**
    * Returns a list of all license templates

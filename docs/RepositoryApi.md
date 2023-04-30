@@ -5649,7 +5649,7 @@ Name | Type | Description  | Notes
 
 <a name="repoGetAllCommits"></a>
 # **repoGetAllCommits**
-> List&lt;Commit&gt; repoGetAllCommits(owner, repo, sha, path, stat, page, limit)
+> List&lt;Commit&gt; repoGetAllCommits(owner, repo, sha, path, stat, page, limit, not)
 
 Get a list of all commits from a repository
 
@@ -5712,8 +5712,9 @@ String path = "path_example"; // String | filepath of a file/dir
 Boolean stat = true; // Boolean | include diff stats for every commit (disable for speedup, default 'true')
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results (ignored if used with 'path')
+String not = "not_example"; // String | commits that match the given specifier will not be listed.
 try {
-    List<Commit> result = apiInstance.repoGetAllCommits(owner, repo, sha, path, stat, page, limit);
+    List<Commit> result = apiInstance.repoGetAllCommits(owner, repo, sha, path, stat, page, limit, not);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetAllCommits");
@@ -5732,6 +5733,7 @@ Name | Type | Description  | Notes
  **stat** | **Boolean**| include diff stats for every commit (disable for speedup, default &#x27;true&#x27;) | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results (ignored if used with &#x27;path&#x27;) | [optional]
+ **not** | **String**| commits that match the given specifier will not be listed. | [optional]
 
 ### Return type
 

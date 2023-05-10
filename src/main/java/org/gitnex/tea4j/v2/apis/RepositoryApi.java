@@ -1003,6 +1003,10 @@ public interface RepositoryApi {
    * @param path filepath of a file/dir (optional)
    * @param stat include diff stats for every commit (disable for speedup, default &#x27;true&#x27;)
    *     (optional)
+   * @param verification include verification for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
+   * @param files include a list of affected files for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (ignored if used with &#x27;path&#x27;) (optional)
    * @param not commits that match the given specifier will not be listed. (optional)
@@ -1015,6 +1019,8 @@ public interface RepositoryApi {
       @retrofit2.http.Query("sha") String sha,
       @retrofit2.http.Query("path") String path,
       @retrofit2.http.Query("stat") Boolean stat,
+      @retrofit2.http.Query("verification") Boolean verification,
+      @retrofit2.http.Query("files") Boolean files,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit,
       @retrofit2.http.Query("not") String not);

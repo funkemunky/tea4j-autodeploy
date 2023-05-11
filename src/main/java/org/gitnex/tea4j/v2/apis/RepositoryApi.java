@@ -1465,13 +1465,22 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param sha a git ref or commit sha (required)
+   * @param stat include diff stats for every commit (disable for speedup, default &#x27;true&#x27;)
+   *     (optional)
+   * @param verification include verification for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
+   * @param files include a list of affected files for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
    * @return Call&lt;Commit&gt;
    */
   @GET("repos/{owner}/{repo}/git/commits/{sha}")
   Call<Commit> repoGetSingleCommit(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
-      @retrofit2.http.Path("sha") String sha);
+      @retrofit2.http.Path("sha") String sha,
+      @retrofit2.http.Query("stat") Boolean stat,
+      @retrofit2.http.Query("verification") Boolean verification,
+      @retrofit2.http.Query("files") Boolean files);
 
   /**
    * Get the tag of a repository by tag name

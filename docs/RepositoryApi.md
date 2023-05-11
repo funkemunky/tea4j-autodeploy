@@ -8498,7 +8498,7 @@ Name | Type | Description  | Notes
 
 <a name="repoGetSingleCommit"></a>
 # **repoGetSingleCommit**
-> Commit repoGetSingleCommit(owner, repo, sha)
+> Commit repoGetSingleCommit(owner, repo, sha, stat, verification, files)
 
 Get a single commit from a repository
 
@@ -8557,8 +8557,11 @@ RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 String sha = "sha_example"; // String | a git ref or commit sha
+Boolean stat = true; // Boolean | include diff stats for every commit (disable for speedup, default 'true')
+Boolean verification = true; // Boolean | include verification for every commit (disable for speedup, default 'true')
+Boolean files = true; // Boolean | include a list of affected files for every commit (disable for speedup, default 'true')
 try {
-    Commit result = apiInstance.repoGetSingleCommit(owner, repo, sha);
+    Commit result = apiInstance.repoGetSingleCommit(owner, repo, sha, stat, verification, files);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetSingleCommit");
@@ -8573,6 +8576,9 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **sha** | **String**| a git ref or commit sha |
+ **stat** | **Boolean**| include diff stats for every commit (disable for speedup, default &#x27;true&#x27;) | [optional]
+ **verification** | **Boolean**| include verification for every commit (disable for speedup, default &#x27;true&#x27;) | [optional]
+ **files** | **Boolean**| include a list of affected files for every commit (disable for speedup, default &#x27;true&#x27;) | [optional]
 
 ### Return type
 

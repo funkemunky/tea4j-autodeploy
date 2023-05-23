@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the packages |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
- **type** | **String**| package type filter | [optional] [enum: alpine, cargo, chef, composer, conan, conda, container, debian, generic, go, helm, maven, npm, nuget, pub, pypi, rpm, rubygems, swift, vagrant]
+ **type** | **String**| package type filter | [optional] [enum: alpine, cargo, chef, composer, conan, conda, container, cran, debian, generic, go, helm, maven, npm, nuget, pub, pypi, rpm, rubygems, swift, vagrant]
  **q** | **String**| name filter | [optional]
 
 ### Return type

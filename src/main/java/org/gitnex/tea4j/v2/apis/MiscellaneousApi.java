@@ -3,6 +3,7 @@ package org.gitnex.tea4j.v2.apis;
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.GitignoreTemplateInfo;
+import org.gitnex.tea4j.v2.models.LabelTemplate;
 import org.gitnex.tea4j.v2.models.LicenseTemplateInfo;
 import org.gitnex.tea4j.v2.models.LicensesTemplateListEntry;
 import org.gitnex.tea4j.v2.models.MarkdownOption;
@@ -21,6 +22,15 @@ public interface MiscellaneousApi {
    */
   @GET("gitignore/templates/{name}")
   Call<GitignoreTemplateInfo> getGitignoreTemplateInfo(@retrofit2.http.Path("name") String name);
+
+  /**
+   * Returns all labels in a template
+   *
+   * @param name name of the template (required)
+   * @return Call&lt;List&lt;LabelTemplate&gt;&gt;
+   */
+  @GET("label/templates/{name}")
+  Call<List<LabelTemplate>> getLabelTemplateInfo(@retrofit2.http.Path("name") String name);
 
   /**
    * Returns information about a license template
@@ -62,6 +72,14 @@ public interface MiscellaneousApi {
    */
   @GET("gitignore/templates")
   Call<List<String>> listGitignoresTemplates();
+
+  /**
+   * Returns a list of all label templates
+   *
+   * @return Call&lt;List&lt;String&gt;&gt;
+   */
+  @GET("label/templates")
+  Call<List<String>> listLabelTemplates();
 
   /**
    * Returns a list of all license templates

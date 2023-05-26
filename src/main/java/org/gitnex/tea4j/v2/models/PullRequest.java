@@ -97,6 +97,12 @@ public class PullRequest implements Serializable {
   @SerializedName("patch_url")
   private String patchUrl = null;
 
+  @SerializedName("pin_order")
+  private Long pinOrder = null;
+
+  @SerializedName("requested_reviewers")
+  private List<User> requestedReviewers = null;
+
   @SerializedName("state")
   private String state = null;
 
@@ -584,6 +590,52 @@ public class PullRequest implements Serializable {
     this.patchUrl = patchUrl;
   }
 
+  public PullRequest pinOrder(Long pinOrder) {
+    this.pinOrder = pinOrder;
+    return this;
+  }
+
+  /**
+   * Get pinOrder
+   *
+   * @return pinOrder
+   */
+  @Schema(description = "")
+  public Long getPinOrder() {
+    return pinOrder;
+  }
+
+  public void setPinOrder(Long pinOrder) {
+    this.pinOrder = pinOrder;
+  }
+
+  public PullRequest requestedReviewers(List<User> requestedReviewers) {
+    this.requestedReviewers = requestedReviewers;
+    return this;
+  }
+
+  public PullRequest addRequestedReviewersItem(User requestedReviewersItem) {
+    if (this.requestedReviewers == null) {
+      this.requestedReviewers = new ArrayList<>();
+    }
+    this.requestedReviewers.add(requestedReviewersItem);
+    return this;
+  }
+
+  /**
+   * Get requestedReviewers
+   *
+   * @return requestedReviewers
+   */
+  @Schema(description = "")
+  public List<User> getRequestedReviewers() {
+    return requestedReviewers;
+  }
+
+  public void setRequestedReviewers(List<User> requestedReviewers) {
+    this.requestedReviewers = requestedReviewers;
+  }
+
   public PullRequest state(String state) {
     this.state = state;
     return this;
@@ -712,6 +764,8 @@ public class PullRequest implements Serializable {
         && Objects.equals(this.milestone, pullRequest.milestone)
         && Objects.equals(this.number, pullRequest.number)
         && Objects.equals(this.patchUrl, pullRequest.patchUrl)
+        && Objects.equals(this.pinOrder, pullRequest.pinOrder)
+        && Objects.equals(this.requestedReviewers, pullRequest.requestedReviewers)
         && Objects.equals(this.state, pullRequest.state)
         && Objects.equals(this.title, pullRequest.title)
         && Objects.equals(this.updatedAt, pullRequest.updatedAt)
@@ -746,6 +800,8 @@ public class PullRequest implements Serializable {
         milestone,
         number,
         patchUrl,
+        pinOrder,
+        requestedReviewers,
         state,
         title,
         updatedAt,
@@ -784,6 +840,8 @@ public class PullRequest implements Serializable {
     sb.append("    milestone: ").append(toIndentedString(milestone)).append("\n");
     sb.append("    number: ").append(toIndentedString(number)).append("\n");
     sb.append("    patchUrl: ").append(toIndentedString(patchUrl)).append("\n");
+    sb.append("    pinOrder: ").append(toIndentedString(pinOrder)).append("\n");
+    sb.append("    requestedReviewers: ").append(toIndentedString(requestedReviewers)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");

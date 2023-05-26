@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **number** | **Long** |  |  [optional]
 **originalAuthor** | **String** |  |  [optional]
 **originalAuthorId** | **Long** |  |  [optional]
+**pinOrder** | **Long** |  |  [optional]
 **pullRequest** | [**PullRequestMeta**](PullRequestMeta.md) |  |  [optional]
 **ref** | **String** |  |  [optional]
 **repository** | [**RepositoryMeta**](RepositoryMeta.md) |  |  [optional]

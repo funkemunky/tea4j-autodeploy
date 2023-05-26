@@ -47,11 +47,13 @@ import org.gitnex.tea4j.v2.models.GitBlobResponse;
 import org.gitnex.tea4j.v2.models.GitHook;
 import org.gitnex.tea4j.v2.models.GitTreeResponse;
 import org.gitnex.tea4j.v2.models.Hook;
+import org.gitnex.tea4j.v2.models.Issue;
 import org.gitnex.tea4j.v2.models.IssueConfig;
 import org.gitnex.tea4j.v2.models.IssueConfigValidation;
 import org.gitnex.tea4j.v2.models.IssueTemplate;
 import org.gitnex.tea4j.v2.models.MergePullRequestOption;
 import org.gitnex.tea4j.v2.models.MigrateRepoOptions;
+import org.gitnex.tea4j.v2.models.NewIssuePinsAllowed;
 import org.gitnex.tea4j.v2.models.Note;
 import org.gitnex.tea4j.v2.models.PullRequest;
 import org.gitnex.tea4j.v2.models.PullReview;
@@ -1676,6 +1678,28 @@ public interface RepositoryApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * List a repo&#x27;s pinned issues
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;List&lt;Issue&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/issues/pinned")
+  Call<List<Issue>> repoListPinnedIssues(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * List a repo&#x27;s pinned pull requests
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;List&lt;PullRequest&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/pulls/pinned")
+  Call<List<PullRequest>> repoListPinnedPullRequests(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
    * List a repo&#x27;s pull requests
    *
    * @param owner owner of the repo (required)
@@ -1925,6 +1949,17 @@ public interface RepositoryApi {
    */
   @POST("repos/{owner}/{repo}/mirror-sync")
   Call<Void> repoMirrorSync(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * Returns if new Issue Pins are allowed
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;NewIssuePinsAllowed&gt;
+   */
+  @GET("repos/{owner}/{repo}/new_pin_allowed")
+  Call<NewIssuePinsAllowed> repoNewPinAllowed(
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**

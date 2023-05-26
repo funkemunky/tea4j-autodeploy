@@ -73,6 +73,9 @@ public class Issue implements Serializable {
   @SerializedName("original_author_id")
   private Long originalAuthorId = null;
 
+  @SerializedName("pin_order")
+  private Long pinOrder = null;
+
   @SerializedName("pull_request")
   private PullRequestMeta pullRequest = null;
 
@@ -425,6 +428,25 @@ public class Issue implements Serializable {
     this.originalAuthorId = originalAuthorId;
   }
 
+  public Issue pinOrder(Long pinOrder) {
+    this.pinOrder = pinOrder;
+    return this;
+  }
+
+  /**
+   * Get pinOrder
+   *
+   * @return pinOrder
+   */
+  @Schema(description = "")
+  public Long getPinOrder() {
+    return pinOrder;
+  }
+
+  public void setPinOrder(Long pinOrder) {
+    this.pinOrder = pinOrder;
+  }
+
   public Issue pullRequest(PullRequestMeta pullRequest) {
     this.pullRequest = pullRequest;
     return this;
@@ -602,6 +624,7 @@ public class Issue implements Serializable {
         && Objects.equals(this.number, issue.number)
         && Objects.equals(this.originalAuthor, issue.originalAuthor)
         && Objects.equals(this.originalAuthorId, issue.originalAuthorId)
+        && Objects.equals(this.pinOrder, issue.pinOrder)
         && Objects.equals(this.pullRequest, issue.pullRequest)
         && Objects.equals(this.ref, issue.ref)
         && Objects.equals(this.repository, issue.repository)
@@ -631,6 +654,7 @@ public class Issue implements Serializable {
         number,
         originalAuthor,
         originalAuthorId,
+        pinOrder,
         pullRequest,
         ref,
         repository,
@@ -662,6 +686,7 @@ public class Issue implements Serializable {
     sb.append("    number: ").append(toIndentedString(number)).append("\n");
     sb.append("    originalAuthor: ").append(toIndentedString(originalAuthor)).append("\n");
     sb.append("    originalAuthorId: ").append(toIndentedString(originalAuthorId)).append("\n");
+    sb.append("    pinOrder: ").append(toIndentedString(pinOrder)).append("\n");
     sb.append("    pullRequest: ").append(toIndentedString(pullRequest)).append("\n");
     sb.append("    ref: ").append(toIndentedString(ref)).append("\n");
     sb.append("    repository: ").append(toIndentedString(repository)).append("\n");

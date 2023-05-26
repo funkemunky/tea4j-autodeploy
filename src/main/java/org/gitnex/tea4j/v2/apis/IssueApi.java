@@ -1148,4 +1148,48 @@ public interface IssueApi {
       @retrofit2.http.Query("before") Date before,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Moves the Pin to the given Position
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of issue (required)
+   * @param position the new position (required)
+   * @return Call&lt;Void&gt;
+   */
+  @PATCH("repos/{owner}/{repo}/issues/{index}/pin/{position}")
+  Call<Void> moveIssuePin(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Path("position") Long position);
+
+  /**
+   * Pin an Issue
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of issue to pin (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("repos/{owner}/{repo}/issues/{index}/pin")
+  Call<Void> pinIssue(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index);
+
+  /**
+   * Unpin an Issue
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of issue to unpin (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/issues/{index}/pin")
+  Call<Void> unpinIssue(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index);
 }

@@ -11,6 +11,7 @@ import org.gitnex.tea4j.v2.models.AnnotatedTag;
 import org.gitnex.tea4j.v2.models.Attachment;
 import org.gitnex.tea4j.v2.models.Branch;
 import org.gitnex.tea4j.v2.models.BranchProtection;
+import org.gitnex.tea4j.v2.models.ChangeFilesOptions;
 import org.gitnex.tea4j.v2.models.ChangedFile;
 import org.gitnex.tea4j.v2.models.CombinedStatus;
 import org.gitnex.tea4j.v2.models.Commit;
@@ -42,6 +43,7 @@ import org.gitnex.tea4j.v2.models.EditReleaseOption;
 import org.gitnex.tea4j.v2.models.EditRepoOption;
 import org.gitnex.tea4j.v2.models.FileDeleteResponse;
 import org.gitnex.tea4j.v2.models.FileResponse;
+import org.gitnex.tea4j.v2.models.FilesResponse;
 import org.gitnex.tea4j.v2.models.GenerateRepoOption;
 import org.gitnex.tea4j.v2.models.GitBlobResponse;
 import org.gitnex.tea4j.v2.models.GitHook;
@@ -299,6 +301,21 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index);
+
+  /**
+   * Create or update multiple files in a repository
+   *
+   * @param body (required)
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;FilesResponse&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/contents")
+  Call<FilesResponse> repoChangeFiles(
+      @retrofit2.http.Body ChangeFilesOptions body,
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo);
 
   /**
    * Check if a user is a collaborator of a repository

@@ -303,7 +303,7 @@ public interface RepositoryApi {
       @retrofit2.http.Path("index") Long index);
 
   /**
-   * Create or update multiple files in a repository
+   * Modify multiple files in a repository
    *
    * @param body (required)
    * @param owner owner of the repo (required)

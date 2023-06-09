@@ -45,7 +45,7 @@ public class ChangeFilesOptions implements Serializable {
   private CommitDateOptions dates = null;
 
   @SerializedName("files")
-  private List<ChangeFileOperation> files = null;
+  private List<ChangeFileOperation> files = new ArrayList<>();
 
   @SerializedName("message")
   private String message = null;
@@ -140,19 +140,16 @@ public class ChangeFilesOptions implements Serializable {
   }
 
   public ChangeFilesOptions addFilesItem(ChangeFileOperation filesItem) {
-    if (this.files == null) {
-      this.files = new ArrayList<>();
-    }
     this.files.add(filesItem);
     return this;
   }
 
   /**
-   * Get files
+   * list of file operations
    *
    * @return files
    */
-  @Schema(description = "")
+  @Schema(required = true, description = "list of file operations")
   public List<ChangeFileOperation> getFiles() {
     return files;
   }

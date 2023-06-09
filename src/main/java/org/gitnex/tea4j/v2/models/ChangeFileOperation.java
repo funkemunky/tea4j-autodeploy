@@ -94,11 +94,11 @@ public class ChangeFileOperation implements Serializable {
   }
 
   /**
-   * content must be base64 encoded
+   * new or updated file content, must be base64 encoded
    *
    * @return content
    */
-  @Schema(required = true, description = "content must be base64 encoded")
+  @Schema(description = "new or updated file content, must be base64 encoded")
   public String getContent() {
     return content;
   }
@@ -155,7 +155,7 @@ public class ChangeFileOperation implements Serializable {
    *
    * @return path
    */
-  @Schema(description = "path to the existing or new file")
+  @Schema(required = true, description = "path to the existing or new file")
   public String getPath() {
     return path;
   }
@@ -170,12 +170,13 @@ public class ChangeFileOperation implements Serializable {
   }
 
   /**
-   * sha is the SHA for the file that already exists, required for update, delete
+   * sha is the SHA for the file that already exists, required for update or delete
    *
    * @return sha
    */
   @Schema(
-      description = "sha is the SHA for the file that already exists, required for update, delete")
+      description =
+          "sha is the SHA for the file that already exists, required for update or delete")
   public String getSha() {
     return sha;
   }

@@ -24,6 +24,7 @@ import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.StopWatch;
 import org.gitnex.tea4j.v2.models.Team;
 import org.gitnex.tea4j.v2.models.TrackedTime;
+import org.gitnex.tea4j.v2.models.UpdateUserAvatarOption;
 import org.gitnex.tea4j.v2.models.User;
 import org.gitnex.tea4j.v2.models.UserHeatmapData;
 import org.gitnex.tea4j.v2.models.UserSettings;
@@ -350,6 +351,14 @@ public interface UserApi {
       @retrofit2.http.Path("username") String username, @retrofit2.http.Path("token") String token);
 
   /**
+   * Delete Avatar
+   *
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("user/avatar")
+  Call<Void> userDeleteAvatar();
+
+  /**
    * Delete email addresses
    *
    * @param body (optional)
@@ -632,6 +641,16 @@ public interface UserApi {
       @retrofit2.http.Query("uid") Long uid,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Update Avatar
+   *
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("user/avatar")
+  Call<Void> userUpdateAvatar(@retrofit2.http.Body UpdateUserAvatarOption body);
 
   /**
    * update an OAuth2 Application, this includes regenerating the client secret

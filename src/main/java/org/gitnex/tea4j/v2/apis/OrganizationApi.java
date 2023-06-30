@@ -20,6 +20,7 @@ import org.gitnex.tea4j.v2.models.Organization;
 import org.gitnex.tea4j.v2.models.OrganizationPermissions;
 import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.Team;
+import org.gitnex.tea4j.v2.models.UpdateUserAvatarOption;
 import org.gitnex.tea4j.v2.models.User;
 import retrofit2.Call;
 import retrofit2.http.*;
@@ -139,6 +140,15 @@ public interface OrganizationApi {
    */
   @DELETE("orgs/{org}")
   Call<Void> orgDelete(@retrofit2.http.Path("org") String org);
+
+  /**
+   * Delete Avatar
+   *
+   * @param org name of the organization (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/avatar")
+  Call<Void> orgDeleteAvatar(@retrofit2.http.Path("org") String org);
 
   /**
    * Delete a hook
@@ -549,6 +559,18 @@ public interface OrganizationApi {
       @retrofit2.http.Path("id") Long id,
       @retrofit2.http.Path("org") String org,
       @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * Update Avatar
+   *
+   * @param org name of the organization (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/avatar")
+  Call<Void> orgUpdateAvatar(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Body UpdateUserAvatarOption body);
 
   /**
    * Search for teams within an organization

@@ -89,7 +89,11 @@ public class MigrateRepoOptions implements Serializable {
     GIT("git"),
     GITHUB("github"),
     GITEA("gitea"),
-    GITLAB("gitlab");
+    GITLAB("gitlab"),
+    GOGS("gogs"),
+    ONEDEV("onedev"),
+    GITBUCKET("gitbucket"),
+    CODEBASE("codebase");
 
     private String value;
 

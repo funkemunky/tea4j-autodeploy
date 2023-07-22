@@ -49,6 +49,9 @@ public class GenerateRepoOption implements Serializable {
   @SerializedName("private")
   private Boolean _private = null;
 
+  @SerializedName("protected_branch")
+  private Boolean protectedBranch = null;
+
   @SerializedName("topics")
   private Boolean topics = null;
 
@@ -228,6 +231,25 @@ public class GenerateRepoOption implements Serializable {
     this._private = _private;
   }
 
+  public GenerateRepoOption protectedBranch(Boolean protectedBranch) {
+    this.protectedBranch = protectedBranch;
+    return this;
+  }
+
+  /**
+   * include protected branches in template repo
+   *
+   * @return protectedBranch
+   */
+  @Schema(description = "include protected branches in template repo")
+  public Boolean isProtectedBranch() {
+    return protectedBranch;
+  }
+
+  public void setProtectedBranch(Boolean protectedBranch) {
+    this.protectedBranch = protectedBranch;
+  }
+
   public GenerateRepoOption topics(Boolean topics) {
     this.topics = topics;
     return this;
@@ -284,6 +306,7 @@ public class GenerateRepoOption implements Serializable {
         && Objects.equals(this.name, generateRepoOption.name)
         && Objects.equals(this.owner, generateRepoOption.owner)
         && Objects.equals(this._private, generateRepoOption._private)
+        && Objects.equals(this.protectedBranch, generateRepoOption.protectedBranch)
         && Objects.equals(this.topics, generateRepoOption.topics)
         && Objects.equals(this.webhooks, generateRepoOption.webhooks);
   }
@@ -300,6 +323,7 @@ public class GenerateRepoOption implements Serializable {
         name,
         owner,
         _private,
+        protectedBranch,
         topics,
         webhooks);
   }
@@ -318,6 +342,7 @@ public class GenerateRepoOption implements Serializable {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    _private: ").append(toIndentedString(_private)).append("\n");
+    sb.append("    protectedBranch: ").append(toIndentedString(protectedBranch)).append("\n");
     sb.append("    topics: ").append(toIndentedString(topics)).append("\n");
     sb.append("    webhooks: ").append(toIndentedString(webhooks)).append("\n");
     sb.append("}");

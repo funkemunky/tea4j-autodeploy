@@ -30,6 +30,9 @@ public class EditOrgOption implements Serializable {
   @SerializedName("description")
   private String description = null;
 
+  @SerializedName("email")
+  private String email = null;
+
   @SerializedName("full_name")
   private String fullName = null;
 
@@ -108,6 +111,25 @@ public class EditOrgOption implements Serializable {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public EditOrgOption email(String email) {
+    this.email = email;
+    return this;
+  }
+
+  /**
+   * Get email
+   *
+   * @return email
+   */
+  @Schema(description = "")
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
   }
 
   public EditOrgOption fullName(String fullName) {
@@ -215,6 +237,7 @@ public class EditOrgOption implements Serializable {
     }
     EditOrgOption editOrgOption = (EditOrgOption) o;
     return Objects.equals(this.description, editOrgOption.description)
+        && Objects.equals(this.email, editOrgOption.email)
         && Objects.equals(this.fullName, editOrgOption.fullName)
         && Objects.equals(this.location, editOrgOption.location)
         && Objects.equals(this.repoAdminChangeTeamAccess, editOrgOption.repoAdminChangeTeamAccess)
@@ -225,7 +248,7 @@ public class EditOrgOption implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
-        description, fullName, location, repoAdminChangeTeamAccess, visibility, website);
+        description, email, fullName, location, repoAdminChangeTeamAccess, visibility, website);
   }
 
   @Override
@@ -234,6 +257,7 @@ public class EditOrgOption implements Serializable {
     sb.append("class EditOrgOption {\n");
 
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");
     sb.append("    repoAdminChangeTeamAccess: ")

@@ -3,7 +3,7 @@
 # This pipeline periodically generates code from a swagger template and pushes
 # potential changes to this repository using git version control
 
-pipeline:
+steps:
 
   # Download all required tools
   prepare:

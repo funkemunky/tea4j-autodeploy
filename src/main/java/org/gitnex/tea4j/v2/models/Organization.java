@@ -28,6 +28,9 @@ public class Organization implements Serializable {
   @SerializedName("description")
   private String description = null;
 
+  @SerializedName("email")
+  private String email = null;
+
   @SerializedName("full_name")
   private String fullName = null;
 
@@ -88,6 +91,25 @@ public class Organization implements Serializable {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public Organization email(String email) {
+    this.email = email;
+    return this;
+  }
+
+  /**
+   * Get email
+   *
+   * @return email
+   */
+  @Schema(description = "")
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
   }
 
   public Organization fullName(String fullName) {
@@ -253,6 +275,7 @@ public class Organization implements Serializable {
     Organization organization = (Organization) o;
     return Objects.equals(this.avatarUrl, organization.avatarUrl)
         && Objects.equals(this.description, organization.description)
+        && Objects.equals(this.email, organization.email)
         && Objects.equals(this.fullName, organization.fullName)
         && Objects.equals(this.id, organization.id)
         && Objects.equals(this.location, organization.location)
@@ -268,6 +291,7 @@ public class Organization implements Serializable {
     return Objects.hash(
         avatarUrl,
         description,
+        email,
         fullName,
         id,
         location,
@@ -285,6 +309,7 @@ public class Organization implements Serializable {
 
     sb.append("    avatarUrl: ").append(toIndentedString(avatarUrl)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");

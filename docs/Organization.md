@@ -5,6 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **avatarUrl** | **String** |  |  [optional]
 **description** | **String** |  |  [optional]
+**email** | **String** |  |  [optional]
 **fullName** | **String** |  |  [optional]
 **id** | **Long** |  |  [optional]
 **location** | **String** |  |  [optional]

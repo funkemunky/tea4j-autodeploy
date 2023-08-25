@@ -1,8 +1,3 @@
-# Fully automated Gitea Java SDK generation pipeline
-
-# This pipeline periodically generates code from a swagger template and pushes
-# potential changes to this repository using git version control
-
 steps:
 
   # Download all required tools

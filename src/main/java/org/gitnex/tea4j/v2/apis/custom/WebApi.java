@@ -27,4 +27,9 @@ public interface WebApi {
       @Path("repo") String repo,
       @Path("sha") String sha,
       @Path("diffType") String diffType);
+
+    @Streaming
+    @GET("attachments/{hashid}")
+    Call<ResponseBody> getAttachment(
+      @Path("hashid") String hashid);
 }

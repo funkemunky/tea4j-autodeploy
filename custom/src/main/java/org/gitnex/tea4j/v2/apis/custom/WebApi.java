@@ -3,7 +3,6 @@ package org.gitnex.tea4j.v2.apis.custom;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.GET;
-import retrofit2.http.Header;
 import retrofit2.http.Path;
 import retrofit2.http.Streaming;
 
@@ -30,4 +29,9 @@ public interface WebApi {
           @Path("repo") String repo,
           @Path("sha") String sha,
           @Path("diffType") String diffType);
+
+  @Streaming
+  @GET("attachments/{hashid}")
+  Call<ResponseBody> getAttachment(
+    @Path("hashid") String hashid);
 }

@@ -185,6 +185,9 @@ public class Repository implements Serializable {
   @SerializedName("updated_at")
   private Date updatedAt = null;
 
+  @SerializedName("url")
+  private String url = null;
+
   @SerializedName("watchers_count")
   private Long watchersCount = null;
 
@@ -1217,6 +1220,25 @@ public class Repository implements Serializable {
     this.updatedAt = updatedAt;
   }
 
+  public Repository url(String url) {
+    this.url = url;
+    return this;
+  }
+
+  /**
+   * Get url
+   *
+   * @return url
+   */
+  @Schema(description = "")
+  public String getUrl() {
+    return url;
+  }
+
+  public void setUrl(String url) {
+    this.url = url;
+  }
+
   public Repository watchersCount(Long watchersCount) {
     this.watchersCount = watchersCount;
     return this;
@@ -1319,6 +1341,7 @@ public class Repository implements Serializable {
         && Objects.equals(this.starsCount, repository.starsCount)
         && Objects.equals(this.template, repository.template)
         && Objects.equals(this.updatedAt, repository.updatedAt)
+        && Objects.equals(this.url, repository.url)
         && Objects.equals(this.watchersCount, repository.watchersCount)
         && Objects.equals(this.website, repository.website);
   }
@@ -1380,6 +1403,7 @@ public class Repository implements Serializable {
         starsCount,
         template,
         updatedAt,
+        url,
         watchersCount,
         website);
   }
@@ -1451,6 +1475,7 @@ public class Repository implements Serializable {
     sb.append("    starsCount: ").append(toIndentedString(starsCount)).append("\n");
     sb.append("    template: ").append(toIndentedString(template)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    watchersCount: ").append(toIndentedString(watchersCount)).append("\n");
     sb.append("    website: ").append(toIndentedString(website)).append("\n");
     sb.append("}");

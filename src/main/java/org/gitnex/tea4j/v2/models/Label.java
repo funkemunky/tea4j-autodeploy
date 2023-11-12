@@ -34,6 +34,9 @@ public class Label implements Serializable {
   @SerializedName("id")
   private Long id = null;
 
+  @SerializedName("is_archived")
+  private Boolean isArchived = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -116,6 +119,25 @@ public class Label implements Serializable {
     this.id = id;
   }
 
+  public Label isArchived(Boolean isArchived) {
+    this.isArchived = isArchived;
+    return this;
+  }
+
+  /**
+   * Get isArchived
+   *
+   * @return isArchived
+   */
+  @Schema(example = "false", description = "")
+  public Boolean isIsArchived() {
+    return isArchived;
+  }
+
+  public void setIsArchived(Boolean isArchived) {
+    this.isArchived = isArchived;
+  }
+
   public Label name(String name) {
     this.name = name;
     return this;
@@ -167,13 +189,14 @@ public class Label implements Serializable {
         && Objects.equals(this.description, label.description)
         && Objects.equals(this.exclusive, label.exclusive)
         && Objects.equals(this.id, label.id)
+        && Objects.equals(this.isArchived, label.isArchived)
         && Objects.equals(this.name, label.name)
         && Objects.equals(this.url, label.url);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, description, exclusive, id, name, url);
+    return Objects.hash(color, description, exclusive, id, isArchived, name, url);
   }
 
   @Override
@@ -185,6 +208,7 @@ public class Label implements Serializable {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    exclusive: ").append(toIndentedString(exclusive)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    isArchived: ").append(toIndentedString(isArchived)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("}");

@@ -29,6 +29,9 @@ public class ModelPackage implements Serializable {
   @SerializedName("creator")
   private User creator = null;
 
+  @SerializedName("html_url")
+  private String htmlUrl = null;
+
   @SerializedName("id")
   private Long id = null;
 
@@ -83,6 +86,25 @@ public class ModelPackage implements Serializable {
 
   public void setCreator(User creator) {
     this.creator = creator;
+  }
+
+  public ModelPackage htmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
+    return this;
+  }
+
+  /**
+   * Get htmlUrl
+   *
+   * @return htmlUrl
+   */
+  @Schema(description = "")
+  public String getHtmlUrl() {
+    return htmlUrl;
+  }
+
+  public void setHtmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
   }
 
   public ModelPackage id(Long id) {
@@ -210,6 +232,7 @@ public class ModelPackage implements Serializable {
     ModelPackage _package = (ModelPackage) o;
     return Objects.equals(this.createdAt, _package.createdAt)
         && Objects.equals(this.creator, _package.creator)
+        && Objects.equals(this.htmlUrl, _package.htmlUrl)
         && Objects.equals(this.id, _package.id)
         && Objects.equals(this.name, _package.name)
         && Objects.equals(this.owner, _package.owner)
@@ -220,7 +243,7 @@ public class ModelPackage implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, creator, id, name, owner, repository, type, version);
+    return Objects.hash(createdAt, creator, htmlUrl, id, name, owner, repository, type, version);
   }
 
   @Override
@@ -230,6 +253,7 @@ public class ModelPackage implements Serializable {
 
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    creator: ").append(toIndentedString(creator)).append("\n");
+    sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");

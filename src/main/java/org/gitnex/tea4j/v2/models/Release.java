@@ -64,6 +64,9 @@ public class Release implements Serializable {
   @SerializedName("target_commitish")
   private String targetCommitish = null;
 
+  @SerializedName("upload_url")
+  private String uploadUrl = null;
+
   @SerializedName("url")
   private String url = null;
 
@@ -325,6 +328,25 @@ public class Release implements Serializable {
     this.targetCommitish = targetCommitish;
   }
 
+  public Release uploadUrl(String uploadUrl) {
+    this.uploadUrl = uploadUrl;
+    return this;
+  }
+
+  /**
+   * Get uploadUrl
+   *
+   * @return uploadUrl
+   */
+  @Schema(description = "")
+  public String getUploadUrl() {
+    return uploadUrl;
+  }
+
+  public void setUploadUrl(String uploadUrl) {
+    this.uploadUrl = uploadUrl;
+  }
+
   public Release url(String url) {
     this.url = url;
     return this;
@@ -385,6 +407,7 @@ public class Release implements Serializable {
         && Objects.equals(this.tagName, release.tagName)
         && Objects.equals(this.tarballUrl, release.tarballUrl)
         && Objects.equals(this.targetCommitish, release.targetCommitish)
+        && Objects.equals(this.uploadUrl, release.uploadUrl)
         && Objects.equals(this.url, release.url)
         && Objects.equals(this.zipballUrl, release.zipballUrl);
   }
@@ -405,6 +428,7 @@ public class Release implements Serializable {
         tagName,
         tarballUrl,
         targetCommitish,
+        uploadUrl,
         url,
         zipballUrl);
   }
@@ -427,6 +451,7 @@ public class Release implements Serializable {
     sb.append("    tagName: ").append(toIndentedString(tagName)).append("\n");
     sb.append("    tarballUrl: ").append(toIndentedString(tarballUrl)).append("\n");
     sb.append("    targetCommitish: ").append(toIndentedString(targetCommitish)).append("\n");
+    sb.append("    uploadUrl: ").append(toIndentedString(uploadUrl)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    zipballUrl: ").append(toIndentedString(zipballUrl)).append("\n");
     sb.append("}");

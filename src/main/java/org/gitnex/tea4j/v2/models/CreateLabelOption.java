@@ -31,6 +31,9 @@ public class CreateLabelOption implements Serializable {
   @SerializedName("exclusive")
   private Boolean exclusive = null;
 
+  @SerializedName("is_archived")
+  private Boolean isArchived = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -91,6 +94,25 @@ public class CreateLabelOption implements Serializable {
     this.exclusive = exclusive;
   }
 
+  public CreateLabelOption isArchived(Boolean isArchived) {
+    this.isArchived = isArchived;
+    return this;
+  }
+
+  /**
+   * Get isArchived
+   *
+   * @return isArchived
+   */
+  @Schema(example = "false", description = "")
+  public Boolean isIsArchived() {
+    return isArchived;
+  }
+
+  public void setIsArchived(Boolean isArchived) {
+    this.isArchived = isArchived;
+  }
+
   public CreateLabelOption name(String name) {
     this.name = name;
     return this;
@@ -122,12 +144,13 @@ public class CreateLabelOption implements Serializable {
     return Objects.equals(this.color, createLabelOption.color)
         && Objects.equals(this.description, createLabelOption.description)
         && Objects.equals(this.exclusive, createLabelOption.exclusive)
+        && Objects.equals(this.isArchived, createLabelOption.isArchived)
         && Objects.equals(this.name, createLabelOption.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, description, exclusive, name);
+    return Objects.hash(color, description, exclusive, isArchived, name);
   }
 
   @Override
@@ -138,6 +161,7 @@ public class CreateLabelOption implements Serializable {
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    exclusive: ").append(toIndentedString(exclusive)).append("\n");
+    sb.append("    isArchived: ").append(toIndentedString(isArchived)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();

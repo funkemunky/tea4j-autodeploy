@@ -6,6 +6,7 @@ import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateLabelOption;
+import org.gitnex.tea4j.v2.models.CreateOrUpdateSecretOption;
 import org.gitnex.tea4j.v2.models.CreateOrgOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateTeamOption;
@@ -19,6 +20,7 @@ import org.gitnex.tea4j.v2.models.Label;
 import org.gitnex.tea4j.v2.models.Organization;
 import org.gitnex.tea4j.v2.models.OrganizationPermissions;
 import org.gitnex.tea4j.v2.models.Repository;
+import org.gitnex.tea4j.v2.models.Secret;
 import org.gitnex.tea4j.v2.models.Team;
 import org.gitnex.tea4j.v2.models.UpdateUserAvatarOption;
 import org.gitnex.tea4j.v2.models.User;
@@ -49,6 +51,17 @@ public interface OrganizationApi {
   @POST("org/{org}/repos")
   Call<Repository> createOrgRepoDeprecated(
       @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateRepoOption body);
+
+  /**
+   * Delete a secret in an organization
+   *
+   * @param org name of organization (required)
+   * @param secretname name of the secret (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/actions/secrets/{secretname}")
+  Call<Void> deleteOrgSecret(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("secretname") String secretname);
 
   /**
    * Add a team member
@@ -330,6 +343,20 @@ public interface OrganizationApi {
       @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
 
   /**
+   * List an organization&#x27;s actions secrets
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Secret&gt;&gt;
+   */
+  @GET("orgs/{org}/actions/secrets")
+  Call<List<Secret>> orgListActionsSecrets(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List an organization&#x27;s activity feeds
    *
    * @param org name of the org (required)
@@ -589,4 +616,19 @@ public interface OrganizationApi {
       @retrofit2.http.Query("include_desc") Boolean includeDesc,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Create or Update a secret value in an organization
+   *
+   * @param org name of organization (required)
+   * @param secretname name of the secret (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("orgs/{org}/actions/secrets/{secretname}")
+  Call<Void> updateOrgSecret(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("secretname") String secretname,
+      @retrofit2.http.Body CreateOrUpdateSecretOption body);
 }

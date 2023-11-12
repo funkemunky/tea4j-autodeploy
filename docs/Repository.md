@@ -57,5 +57,6 @@ Name | Type | Description | Notes
 **starsCount** | **Long** |  |  [optional]
 **template** | **Boolean** |  |  [optional]
 **updatedAt** | [**Date**](Date.md) |  |  [optional]
+**url** | **String** |  |  [optional]
 **watchersCount** | **Long** |  |  [optional]
 **website** | **String** |  |  [optional]

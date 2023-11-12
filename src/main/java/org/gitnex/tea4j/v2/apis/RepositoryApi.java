@@ -23,6 +23,7 @@ import org.gitnex.tea4j.v2.models.CreateFileOptions;
 import org.gitnex.tea4j.v2.models.CreateForkOption;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateKeyOption;
+import org.gitnex.tea4j.v2.models.CreateOrUpdateSecretOption;
 import org.gitnex.tea4j.v2.models.CreatePullRequestOption;
 import org.gitnex.tea4j.v2.models.CreatePullReviewOptions;
 import org.gitnex.tea4j.v2.models.CreatePushMirrorOption;
@@ -121,6 +122,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Body CreateForkOption body);
+
+  /**
+   * Delete a secret in a repository
+   *
+   * @param owner owner of the repository (required)
+   * @param repo name of the repository (required)
+   * @param secretname name of the secret (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/actions/secrets/{secretname}")
+  Call<Void> deleteRepoSecret(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("secretname") String secretname);
 
   /**
    * Create a repository using a template
@@ -1279,13 +1294,19 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param sha a git ref or commit sha (required)
+   * @param verification include verification for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
+   * @param files include a list of affected files for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
    * @return Call&lt;Note&gt;
    */
   @GET("repos/{owner}/{repo}/git/notes/{sha}")
   Call<Note> repoGetNote(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
-      @retrofit2.http.Path("sha") String sha);
+      @retrofit2.http.Path("sha") String sha,
+      @retrofit2.http.Query("verification") Boolean verification,
+      @retrofit2.http.Query("files") Boolean files);
 
   /**
    * Get a pull request
@@ -1309,6 +1330,10 @@ public interface RepositoryApi {
    * @param index index of the pull request to get (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
+   * @param verification include verification for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
+   * @param files include a list of affected files for every commit (disable for speedup, default
+   *     &#x27;true&#x27;) (optional)
    * @return Call&lt;List&lt;Commit&gt;&gt;
    */
   @GET("repos/{owner}/{repo}/pulls/{index}/commits")
@@ -1317,7 +1342,9 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index,
       @retrofit2.http.Query("page") Integer page,
-      @retrofit2.http.Query("limit") Integer limit);
+      @retrofit2.http.Query("limit") Integer limit,
+      @retrofit2.http.Query("verification") Boolean verification,
+      @retrofit2.http.Query("files") Boolean files);
 
   /**
    * Get changed files for a pull request
@@ -2257,6 +2284,23 @@ public interface RepositoryApi {
       @retrofit2.http.Query("q") String q,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Create or Update a secret value in a repository
+   *
+   * @param owner owner of the repository (required)
+   * @param repo name of the repository (required)
+   * @param secretname name of the secret (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("repos/{owner}/{repo}/actions/secrets/{secretname}")
+  Call<Void> updateRepoSecret(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("secretname") String secretname,
+      @retrofit2.http.Body CreateOrUpdateSecretOption body);
 
   /**
    * Check if the current user is watching a repo

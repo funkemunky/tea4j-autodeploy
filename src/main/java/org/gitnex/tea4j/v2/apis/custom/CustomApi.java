@@ -98,14 +98,14 @@ public interface CustomApi {
   @HTTP(method = "DELETE", path = "user/emails", hasBody = true)
   Call<Void> userDeleteEmailWithBody(@Body DeleteEmailOption body);
 
-        @Headers({"Content-Type:application/json"})
-    @GET("notifications")
-    Call<List<NotificationThread>> notifyGetList2(
-    @retrofit2.http.Query("all") Boolean all,
-    @retrofit2.http.Query("status-types") List<String> statusTypes,
-    @retrofit2.http.Query("subject-type") List<String> subjectType,
-    @retrofit2.http.Query("since") String since,
-    @retrofit2.http.Query("before") String before,
-    @retrofit2.http.Query("page") Integer page,
-    @retrofit2.http.Query("limit") Integer limit);
+  @Headers({"Content-Type:application/json"})
+  @GET("notifications")
+  Call<List<NotificationThread>> notifyGetList2(
+      @retrofit2.http.Query("all") Boolean all,
+      @retrofit2.http.Query("status-types") List<String> statusTypes,
+      @retrofit2.http.Query("subject-type") List<String> subjectType,
+      @retrofit2.http.Query("since") String since,
+      @retrofit2.http.Query("before") String before,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 }

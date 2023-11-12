@@ -11,6 +11,7 @@ import org.gitnex.tea4j.v2.models.CreateGPGKeyOption;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateKeyOption;
 import org.gitnex.tea4j.v2.models.CreateOAuth2ApplicationOptions;
+import org.gitnex.tea4j.v2.models.CreateOrUpdateSecretOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.DeleteEmailOption;
 import org.gitnex.tea4j.v2.models.EditHookOption;
@@ -44,6 +45,15 @@ public interface UserApi {
   Call<Repository> createCurrentUserRepo(@retrofit2.http.Body CreateRepoOption body);
 
   /**
+   * Delete a secret in a user scope
+   *
+   * @param secretname name of the secret (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("user/actions/secrets/{secretname}")
+  Call<Void> deleteUserSecret(@retrofit2.http.Path("secretname") String secretname);
+
+  /**
    * Get user settings
    *
    * @return Call&lt;List&lt;UserSettings&gt;&gt;
@@ -58,6 +68,19 @@ public interface UserApi {
    */
   @GET("user/gpg_key_token")
   Call<String> getVerificationToken();
+
+  /**
+   * Create or Update a secret value in a user scope
+   *
+   * @param secretname name of the secret (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("user/actions/secrets/{secretname}")
+  Call<Void> updateUserSecret(
+      @retrofit2.http.Path("secretname") String secretname,
+      @retrofit2.http.Body CreateOrUpdateSecretOption body);
 
   /**
    * Update user settings

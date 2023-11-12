@@ -15,6 +15,7 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.Date;
 import java.util.Objects;
 
 /** PushMirror represents information of a push mirror */
@@ -23,7 +24,7 @@ public class PushMirror implements Serializable {
   private static final long serialVersionUID = 1L;
 
   @SerializedName("created")
-  private String created = null;
+  private Date created = null;
 
   @SerializedName("interval")
   private String interval = null;
@@ -32,7 +33,7 @@ public class PushMirror implements Serializable {
   private String lastError = null;
 
   @SerializedName("last_update")
-  private String lastUpdate = null;
+  private Date lastUpdate = null;
 
   @SerializedName("remote_address")
   private String remoteAddress = null;
@@ -46,7 +47,7 @@ public class PushMirror implements Serializable {
   @SerializedName("sync_on_commit")
   private Boolean syncOnCommit = null;
 
-  public PushMirror created(String created) {
+  public PushMirror created(Date created) {
     this.created = created;
     return this;
   }
@@ -57,11 +58,11 @@ public class PushMirror implements Serializable {
    * @return created
    */
   @Schema(description = "")
-  public String getCreated() {
+  public Date getCreated() {
     return created;
   }
 
-  public void setCreated(String created) {
+  public void setCreated(Date created) {
     this.created = created;
   }
 
@@ -103,7 +104,7 @@ public class PushMirror implements Serializable {
     this.lastError = lastError;
   }
 
-  public PushMirror lastUpdate(String lastUpdate) {
+  public PushMirror lastUpdate(Date lastUpdate) {
     this.lastUpdate = lastUpdate;
     return this;
   }
@@ -114,11 +115,11 @@ public class PushMirror implements Serializable {
    * @return lastUpdate
    */
   @Schema(description = "")
-  public String getLastUpdate() {
+  public Date getLastUpdate() {
     return lastUpdate;
   }
 
-  public void setLastUpdate(String lastUpdate) {
+  public void setLastUpdate(Date lastUpdate) {
     this.lastUpdate = lastUpdate;
   }
 

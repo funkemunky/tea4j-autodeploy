@@ -7,5 +7,6 @@ Name | Type | Description | Notes
 **description** | **String** |  |  [optional]
 **exclusive** | **Boolean** |  |  [optional]
 **id** | **Long** |  |  [optional]
+**isArchived** | **Boolean** |  |  [optional]
 **name** | **String** |  |  [optional]
 **url** | **String** |  |  [optional]

@@ -1,5 +1,5 @@
 /*
- * Gitea API.
+ * Gitea API
  * This documentation describes the Gitea API.
  *
  * OpenAPI spec version: {{AppVer | JSEscape | Safe}}

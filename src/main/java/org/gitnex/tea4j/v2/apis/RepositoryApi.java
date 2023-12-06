@@ -1835,7 +1835,6 @@ public interface RepositoryApi {
    * @param draft filter (exclude / include) drafts, if you dont have repo write access none will
    *     show (optional)
    * @param preRelease filter (exclude / include) pre-releases (optional)
-   * @param perPage page size of results, deprecated - use limit (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;Release&gt;&gt;
@@ -1846,7 +1845,6 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Query("draft") Boolean draft,
       @retrofit2.http.Query("pre-release") Boolean preRelease,
-      @retrofit2.http.Query("per_page") Integer perPage,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

@@ -10637,7 +10637,7 @@ Name | Type | Description  | Notes
 
 <a name="repoListReleases"></a>
 # **repoListReleases**
-> List&lt;Release&gt; repoListReleases(owner, repo, draft, preRelease, perPage, page, limit)
+> List&lt;Release&gt; repoListReleases(owner, repo, draft, preRelease, page, limit)
 
 List a repo&#x27;s releases
 
@@ -10697,11 +10697,10 @@ String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 Boolean draft = true; // Boolean | filter (exclude / include) drafts, if you dont have repo write access none will show
 Boolean preRelease = true; // Boolean | filter (exclude / include) pre-releases
-Integer perPage = 56; // Integer | page size of results, deprecated - use limit
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
-    List<Release> result = apiInstance.repoListReleases(owner, repo, draft, preRelease, perPage, page, limit);
+    List<Release> result = apiInstance.repoListReleases(owner, repo, draft, preRelease, page, limit);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoListReleases");
@@ -10717,7 +10716,6 @@ Name | Type | Description  | Notes
  **repo** | **String**| name of the repo |
  **draft** | **Boolean**| filter (exclude / include) drafts, if you dont have repo write access none will show | [optional]
  **preRelease** | **Boolean**| filter (exclude / include) pre-releases | [optional]
- **perPage** | **Integer**| page size of results, deprecated - use limit | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 

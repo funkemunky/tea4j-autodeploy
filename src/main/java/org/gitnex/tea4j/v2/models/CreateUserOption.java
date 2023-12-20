@@ -166,7 +166,7 @@ public class CreateUserOption implements Serializable {
    *
    * @return password
    */
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public String getPassword() {
     return password;
   }

@@ -1518,6 +1518,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
+   * Get a repository&#x27;s actions runner registration token
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("repos/{owner}/{repo}/runners/registration-token")
+  Call<Void> repoGetRunnerRegistrationToken(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
    * Get a single commit from a repository
    *
    * @param owner owner of the repo (required)

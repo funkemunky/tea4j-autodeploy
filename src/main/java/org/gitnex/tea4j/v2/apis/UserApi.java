@@ -477,6 +477,14 @@ public interface UserApi {
       @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * Get an user&#x27;s actions runner registration token
+   *
+   * @return Call&lt;Void&gt;
+   */
+  @GET("user/actions/runners/registration-token")
+  Call<Void> userGetRunnerRegistrationToken();
+
+  /**
    * Get list of all existing stopwatches
    *
    * @param page page number of results to return (1-based) (optional)

@@ -64,6 +64,9 @@ public class BranchProtection implements Serializable {
   @SerializedName("enable_status_check")
   private Boolean enableStatusCheck = null;
 
+  @SerializedName("ignore_stale_approvals")
+  private Boolean ignoreStaleApprovals = null;
+
   @SerializedName("merge_whitelist_teams")
   private List<String> mergeWhitelistTeams = null;
 
@@ -363,6 +366,25 @@ public class BranchProtection implements Serializable {
     this.enableStatusCheck = enableStatusCheck;
   }
 
+  public BranchProtection ignoreStaleApprovals(Boolean ignoreStaleApprovals) {
+    this.ignoreStaleApprovals = ignoreStaleApprovals;
+    return this;
+  }
+
+  /**
+   * Get ignoreStaleApprovals
+   *
+   * @return ignoreStaleApprovals
+   */
+  @Schema(description = "")
+  public Boolean isIgnoreStaleApprovals() {
+    return ignoreStaleApprovals;
+  }
+
+  public void setIgnoreStaleApprovals(Boolean ignoreStaleApprovals) {
+    this.ignoreStaleApprovals = ignoreStaleApprovals;
+  }
+
   public BranchProtection mergeWhitelistTeams(List<String> mergeWhitelistTeams) {
     this.mergeWhitelistTeams = mergeWhitelistTeams;
     return this;
@@ -655,6 +677,7 @@ public class BranchProtection implements Serializable {
         && Objects.equals(this.enablePush, branchProtection.enablePush)
         && Objects.equals(this.enablePushWhitelist, branchProtection.enablePushWhitelist)
         && Objects.equals(this.enableStatusCheck, branchProtection.enableStatusCheck)
+        && Objects.equals(this.ignoreStaleApprovals, branchProtection.ignoreStaleApprovals)
         && Objects.equals(this.mergeWhitelistTeams, branchProtection.mergeWhitelistTeams)
         && Objects.equals(this.mergeWhitelistUsernames, branchProtection.mergeWhitelistUsernames)
         && Objects.equals(this.protectedFilePatterns, branchProtection.protectedFilePatterns)
@@ -685,6 +708,7 @@ public class BranchProtection implements Serializable {
         enablePush,
         enablePushWhitelist,
         enableStatusCheck,
+        ignoreStaleApprovals,
         mergeWhitelistTeams,
         mergeWhitelistUsernames,
         protectedFilePatterns,
@@ -735,6 +759,9 @@ public class BranchProtection implements Serializable {
         .append(toIndentedString(enablePushWhitelist))
         .append("\n");
     sb.append("    enableStatusCheck: ").append(toIndentedString(enableStatusCheck)).append("\n");
+    sb.append("    ignoreStaleApprovals: ")
+        .append(toIndentedString(ignoreStaleApprovals))
+        .append("\n");
     sb.append("    mergeWhitelistTeams: ")
         .append(toIndentedString(mergeWhitelistTeams))
         .append("\n");

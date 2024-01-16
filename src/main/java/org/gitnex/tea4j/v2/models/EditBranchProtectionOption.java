@@ -57,6 +57,9 @@ public class EditBranchProtectionOption implements Serializable {
   @SerializedName("enable_status_check")
   private Boolean enableStatusCheck = null;
 
+  @SerializedName("ignore_stale_approvals")
+  private Boolean ignoreStaleApprovals = null;
+
   @SerializedName("merge_whitelist_teams")
   private List<String> mergeWhitelistTeams = null;
 
@@ -314,6 +317,25 @@ public class EditBranchProtectionOption implements Serializable {
 
   public void setEnableStatusCheck(Boolean enableStatusCheck) {
     this.enableStatusCheck = enableStatusCheck;
+  }
+
+  public EditBranchProtectionOption ignoreStaleApprovals(Boolean ignoreStaleApprovals) {
+    this.ignoreStaleApprovals = ignoreStaleApprovals;
+    return this;
+  }
+
+  /**
+   * Get ignoreStaleApprovals
+   *
+   * @return ignoreStaleApprovals
+   */
+  @Schema(description = "")
+  public Boolean isIgnoreStaleApprovals() {
+    return ignoreStaleApprovals;
+  }
+
+  public void setIgnoreStaleApprovals(Boolean ignoreStaleApprovals) {
+    this.ignoreStaleApprovals = ignoreStaleApprovals;
   }
 
   public EditBranchProtectionOption mergeWhitelistTeams(List<String> mergeWhitelistTeams) {
@@ -577,6 +599,8 @@ public class EditBranchProtectionOption implements Serializable {
         && Objects.equals(this.enablePush, editBranchProtectionOption.enablePush)
         && Objects.equals(this.enablePushWhitelist, editBranchProtectionOption.enablePushWhitelist)
         && Objects.equals(this.enableStatusCheck, editBranchProtectionOption.enableStatusCheck)
+        && Objects.equals(
+            this.ignoreStaleApprovals, editBranchProtectionOption.ignoreStaleApprovals)
         && Objects.equals(this.mergeWhitelistTeams, editBranchProtectionOption.mergeWhitelistTeams)
         && Objects.equals(
             this.mergeWhitelistUsernames, editBranchProtectionOption.mergeWhitelistUsernames)
@@ -609,6 +633,7 @@ public class EditBranchProtectionOption implements Serializable {
         enablePush,
         enablePushWhitelist,
         enableStatusCheck,
+        ignoreStaleApprovals,
         mergeWhitelistTeams,
         mergeWhitelistUsernames,
         protectedFilePatterns,
@@ -655,6 +680,9 @@ public class EditBranchProtectionOption implements Serializable {
         .append(toIndentedString(enablePushWhitelist))
         .append("\n");
     sb.append("    enableStatusCheck: ").append(toIndentedString(enableStatusCheck)).append("\n");
+    sb.append("    ignoreStaleApprovals: ")
+        .append(toIndentedString(ignoreStaleApprovals))
+        .append("\n");
     sb.append("    mergeWhitelistTeams: ")
         .append(toIndentedString(mergeWhitelistTeams))
         .append("\n");

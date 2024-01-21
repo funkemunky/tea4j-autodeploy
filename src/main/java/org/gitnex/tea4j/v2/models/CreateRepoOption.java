@@ -48,6 +48,54 @@ public class CreateRepoOption implements Serializable {
   @SerializedName("name")
   private String name = null;
 
+  /** ObjectFormatName of the underlying git repository */
+  @JsonAdapter(ObjectFormatNameEnum.Adapter.class)
+  public enum ObjectFormatNameEnum {
+    SHA1("sha1"),
+    SHA256("sha256");
+
+    private String value;
+
+    ObjectFormatNameEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ObjectFormatNameEnum fromValue(String input) {
+      for (ObjectFormatNameEnum b : ObjectFormatNameEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<ObjectFormatNameEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ObjectFormatNameEnum enumeration)
+          throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ObjectFormatNameEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ObjectFormatNameEnum.fromValue((String) (value));
+      }
+    }
+  }
+
+  @SerializedName("object_format_name")
+  private ObjectFormatNameEnum objectFormatName = null;
+
   @SerializedName("private")
   private Boolean _private = null;
 
@@ -240,6 +288,25 @@ public class CreateRepoOption implements Serializable {
     this.name = name;
   }
 
+  public CreateRepoOption objectFormatName(ObjectFormatNameEnum objectFormatName) {
+    this.objectFormatName = objectFormatName;
+    return this;
+  }
+
+  /**
+   * ObjectFormatName of the underlying git repository
+   *
+   * @return objectFormatName
+   */
+  @Schema(description = "ObjectFormatName of the underlying git repository")
+  public ObjectFormatNameEnum getObjectFormatName() {
+    return objectFormatName;
+  }
+
+  public void setObjectFormatName(ObjectFormatNameEnum objectFormatName) {
+    this.objectFormatName = objectFormatName;
+  }
+
   public CreateRepoOption _private(Boolean _private) {
     this._private = _private;
     return this;
@@ -332,6 +399,7 @@ public class CreateRepoOption implements Serializable {
         && Objects.equals(this.issueLabels, createRepoOption.issueLabels)
         && Objects.equals(this.license, createRepoOption.license)
         && Objects.equals(this.name, createRepoOption.name)
+        && Objects.equals(this.objectFormatName, createRepoOption.objectFormatName)
         && Objects.equals(this._private, createRepoOption._private)
         && Objects.equals(this.readme, createRepoOption.readme)
         && Objects.equals(this.template, createRepoOption.template)
@@ -348,6 +416,7 @@ public class CreateRepoOption implements Serializable {
         issueLabels,
         license,
         name,
+        objectFormatName,
         _private,
         readme,
         template,
@@ -366,6 +435,7 @@ public class CreateRepoOption implements Serializable {
     sb.append("    issueLabels: ").append(toIndentedString(issueLabels)).append("\n");
     sb.append("    license: ").append(toIndentedString(license)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    objectFormatName: ").append(toIndentedString(objectFormatName)).append("\n");
     sb.append("    _private: ").append(toIndentedString(_private)).append("\n");
     sb.append("    readme: ").append(toIndentedString(readme)).append("\n");
     sb.append("    template: ").append(toIndentedString(template)).append("\n");

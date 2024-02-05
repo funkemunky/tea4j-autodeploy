@@ -23,11 +23,33 @@ import java.util.Objects;
 public class PullRequestMeta implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("draft")
+  private Boolean draft = null;
+
   @SerializedName("merged")
   private Boolean merged = null;
 
   @SerializedName("merged_at")
   private Date mergedAt = null;
+
+  public PullRequestMeta draft(Boolean draft) {
+    this.draft = draft;
+    return this;
+  }
+
+  /**
+   * Get draft
+   *
+   * @return draft
+   */
+  @Schema(description = "")
+  public Boolean isDraft() {
+    return draft;
+  }
+
+  public void setDraft(Boolean draft) {
+    this.draft = draft;
+  }
 
   public PullRequestMeta merged(Boolean merged) {
     this.merged = merged;
@@ -76,13 +98,14 @@ public class PullRequestMeta implements Serializable {
       return false;
     }
     PullRequestMeta pullRequestMeta = (PullRequestMeta) o;
-    return Objects.equals(this.merged, pullRequestMeta.merged)
+    return Objects.equals(this.draft, pullRequestMeta.draft)
+        && Objects.equals(this.merged, pullRequestMeta.merged)
         && Objects.equals(this.mergedAt, pullRequestMeta.mergedAt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(merged, mergedAt);
+    return Objects.hash(draft, merged, mergedAt);
   }
 
   @Override
@@ -90,6 +113,7 @@ public class PullRequestMeta implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class PullRequestMeta {\n");
 
+    sb.append("    draft: ").append(toIndentedString(draft)).append("\n");
     sb.append("    merged: ").append(toIndentedString(merged)).append("\n");
     sb.append("    mergedAt: ").append(toIndentedString(mergedAt)).append("\n");
     sb.append("}");

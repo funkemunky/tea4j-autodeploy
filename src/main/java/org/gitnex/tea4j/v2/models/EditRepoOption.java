@@ -22,6 +22,9 @@ import java.util.Objects;
 public class EditRepoOption implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("allow_fast_forward_only_merge")
+  private Boolean allowFastForwardOnlyMerge = null;
+
   @SerializedName("allow_manual_merge")
   private Boolean allowManualMerge = null;
 
@@ -111,6 +114,29 @@ public class EditRepoOption implements Serializable {
 
   @SerializedName("website")
   private String website = null;
+
+  public EditRepoOption allowFastForwardOnlyMerge(Boolean allowFastForwardOnlyMerge) {
+    this.allowFastForwardOnlyMerge = allowFastForwardOnlyMerge;
+    return this;
+  }
+
+  /**
+   * either &#x60;true&#x60; to allow fast-forward-only merging pull requests, or &#x60;false&#x60;
+   * to prevent fast-forward-only merging.
+   *
+   * @return allowFastForwardOnlyMerge
+   */
+  @Schema(
+      description =
+          "either `true` to allow fast-forward-only merging pull requests, or `false` to prevent"
+              + " fast-forward-only merging.")
+  public Boolean isAllowFastForwardOnlyMerge() {
+    return allowFastForwardOnlyMerge;
+  }
+
+  public void setAllowFastForwardOnlyMerge(Boolean allowFastForwardOnlyMerge) {
+    this.allowFastForwardOnlyMerge = allowFastForwardOnlyMerge;
+  }
 
   public EditRepoOption allowManualMerge(Boolean allowManualMerge) {
     this.allowManualMerge = allowManualMerge;
@@ -354,14 +380,14 @@ public class EditRepoOption implements Serializable {
 
   /**
    * set to a merge style to be used by this repository: \&quot;merge\&quot;, \&quot;rebase\&quot;,
-   * \&quot;rebase-merge\&quot;, or \&quot;squash\&quot;.
+   * \&quot;rebase-merge\&quot;, \&quot;squash\&quot;, or \&quot;fast-forward-only\&quot;.
    *
    * @return defaultMergeStyle
    */
   @Schema(
       description =
           "set to a merge style to be used by this repository: \"merge\", \"rebase\","
-              + " \"rebase-merge\", or \"squash\".")
+              + " \"rebase-merge\", \"squash\", or \"fast-forward-only\".")
   public String getDefaultMergeStyle() {
     return defaultMergeStyle;
   }
@@ -740,7 +766,8 @@ public class EditRepoOption implements Serializable {
       return false;
     }
     EditRepoOption editRepoOption = (EditRepoOption) o;
-    return Objects.equals(this.allowManualMerge, editRepoOption.allowManualMerge)
+    return Objects.equals(this.allowFastForwardOnlyMerge, editRepoOption.allowFastForwardOnlyMerge)
+        && Objects.equals(this.allowManualMerge, editRepoOption.allowManualMerge)
         && Objects.equals(this.allowMergeCommits, editRepoOption.allowMergeCommits)
         && Objects.equals(this.allowRebase, editRepoOption.allowRebase)
         && Objects.equals(this.allowRebaseExplicit, editRepoOption.allowRebaseExplicit)
@@ -777,6 +804,7 @@ public class EditRepoOption implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
+        allowFastForwardOnlyMerge,
         allowManualMerge,
         allowMergeCommits,
         allowRebase,
@@ -814,6 +842,9 @@ public class EditRepoOption implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class EditRepoOption {\n");
 
+    sb.append("    allowFastForwardOnlyMerge: ")
+        .append(toIndentedString(allowFastForwardOnlyMerge))
+        .append("\n");
     sb.append("    allowManualMerge: ").append(toIndentedString(allowManualMerge)).append("\n");
     sb.append("    allowMergeCommits: ").append(toIndentedString(allowMergeCommits)).append("\n");
     sb.append("    allowRebase: ").append(toIndentedString(allowRebase)).append("\n");

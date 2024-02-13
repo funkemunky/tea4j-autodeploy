@@ -28,6 +28,9 @@ import java.util.Objects;
 public class Repository implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("allow_fast_forward_only_merge")
+  private Boolean allowFastForwardOnlyMerge = null;
+
   @SerializedName("allow_merge_commits")
   private Boolean allowMergeCommits = null;
 
@@ -246,6 +249,25 @@ public class Repository implements Serializable {
 
   @SerializedName("website")
   private String website = null;
+
+  public Repository allowFastForwardOnlyMerge(Boolean allowFastForwardOnlyMerge) {
+    this.allowFastForwardOnlyMerge = allowFastForwardOnlyMerge;
+    return this;
+  }
+
+  /**
+   * Get allowFastForwardOnlyMerge
+   *
+   * @return allowFastForwardOnlyMerge
+   */
+  @Schema(description = "")
+  public Boolean isAllowFastForwardOnlyMerge() {
+    return allowFastForwardOnlyMerge;
+  }
+
+  public void setAllowFastForwardOnlyMerge(Boolean allowFastForwardOnlyMerge) {
+    this.allowFastForwardOnlyMerge = allowFastForwardOnlyMerge;
+  }
 
   public Repository allowMergeCommits(Boolean allowMergeCommits) {
     this.allowMergeCommits = allowMergeCommits;
@@ -1358,7 +1380,8 @@ public class Repository implements Serializable {
       return false;
     }
     Repository repository = (Repository) o;
-    return Objects.equals(this.allowMergeCommits, repository.allowMergeCommits)
+    return Objects.equals(this.allowFastForwardOnlyMerge, repository.allowFastForwardOnlyMerge)
+        && Objects.equals(this.allowMergeCommits, repository.allowMergeCommits)
         && Objects.equals(this.allowRebase, repository.allowRebase)
         && Objects.equals(this.allowRebaseExplicit, repository.allowRebaseExplicit)
         && Objects.equals(this.allowRebaseUpdate, repository.allowRebaseUpdate)
@@ -1422,6 +1445,7 @@ public class Repository implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
+        allowFastForwardOnlyMerge,
         allowMergeCommits,
         allowRebase,
         allowRebaseExplicit,
@@ -1487,6 +1511,9 @@ public class Repository implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class Repository {\n");
 
+    sb.append("    allowFastForwardOnlyMerge: ")
+        .append(toIndentedString(allowFastForwardOnlyMerge))
+        .append("\n");
     sb.append("    allowMergeCommits: ").append(toIndentedString(allowMergeCommits)).append("\n");
     sb.append("    allowRebase: ").append(toIndentedString(allowRebase)).append("\n");
     sb.append("    allowRebaseExplicit: ")

@@ -33,6 +33,7 @@ public class MergePullRequestOption implements Serializable {
     REBASE("rebase"),
     REBASE_MERGE("rebase-merge"),
     SQUASH("squash"),
+    FAST_FORWARD_ONLY("fast-forward-only"),
     MANUALLY_MERGED("manually-merged");
 
     private String value;

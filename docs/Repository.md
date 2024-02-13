@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**allowFastForwardOnlyMerge** | **Boolean** |  |  [optional]
 **allowMergeCommits** | **Boolean** |  |  [optional]
 **allowRebase** | **Boolean** |  |  [optional]
 **allowRebaseExplicit** | **Boolean** |  |  [optional]

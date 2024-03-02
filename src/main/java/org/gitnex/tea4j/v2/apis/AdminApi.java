@@ -2,6 +2,7 @@ package org.gitnex.tea4j.v2.apis;
 
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.Badge;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateKeyOption;
 import org.gitnex.tea4j.v2.models.CreateOrgOption;
@@ -17,10 +18,23 @@ import org.gitnex.tea4j.v2.models.PublicKey;
 import org.gitnex.tea4j.v2.models.RenameUserOption;
 import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.User;
+import org.gitnex.tea4j.v2.models.UserBadgeOption;
 import retrofit2.Call;
 import retrofit2.http.*;
 
 public interface AdminApi {
+  /**
+   * Add a badge to a user
+   *
+   * @param username username of user (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("admin/users/{username}/badges")
+  Call<Void> adminAddUserBadges(
+      @retrofit2.http.Path("username") String username, @retrofit2.http.Body UserBadgeOption body);
+
   /**
    * Adopt unadopted files as a repository
    *
@@ -141,6 +155,18 @@ public interface AdminApi {
       @retrofit2.http.Query("purge") Boolean purge);
 
   /**
+   * Remove a badge from a user
+   *
+   * @param username username of user (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @DELETE("admin/users/{username}/badges")
+  Call<Void> adminDeleteUserBadges(
+      @retrofit2.http.Path("username") String username, @retrofit2.http.Body UserBadgeOption body);
+
+  /**
    * Delete a user&#x27;s public key
    *
    * @param username username of user (required)
@@ -224,6 +250,15 @@ public interface AdminApi {
   @GET("admin/hooks")
   Call<List<Hook>> adminListHooks(
       @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List a user&#x27;s badges
+   *
+   * @param username username of user (required)
+   * @return Call&lt;List&lt;Badge&gt;&gt;
+   */
+  @GET("admin/users/{username}/badges")
+  Call<List<Badge>> adminListUserBadges(@retrofit2.http.Path("username") String username);
 
   /**
    * Rename a user

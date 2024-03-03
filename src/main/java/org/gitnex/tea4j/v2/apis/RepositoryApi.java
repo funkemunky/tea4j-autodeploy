@@ -50,6 +50,7 @@ import org.gitnex.tea4j.v2.models.GitBlobResponse;
 import org.gitnex.tea4j.v2.models.GitHook;
 import org.gitnex.tea4j.v2.models.GitTreeResponse;
 import org.gitnex.tea4j.v2.models.Hook;
+import org.gitnex.tea4j.v2.models.IdAssetsBody2;
 import org.gitnex.tea4j.v2.models.Issue;
 import org.gitnex.tea4j.v2.models.IssueConfig;
 import org.gitnex.tea4j.v2.models.IssueConfigValidation;
@@ -505,20 +506,39 @@ public interface RepositoryApi {
   /**
    * Create a release attachment
    *
-   * @param attachment (required)
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param id id of the release (required)
+   * @param attachment (optional)
    * @param name name of the attachment (optional)
    * @return Call&lt;Attachment&gt;
    */
   @retrofit2.http.Multipart
   @POST("repos/{owner}/{repo}/releases/{id}/assets")
   Call<Attachment> repoCreateReleaseAttachment(
-      @retrofit2.http.Part("attachment\"; filename=\"attachment") RequestBody attachment,
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Part("attachment\"; filename=\"attachment") RequestBody attachment,
+      @retrofit2.http.Query("name") String name);
+
+  /**
+   * Create a release attachment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the release (required)
+   * @param body (optional)
+   * @param name name of the attachment (optional)
+   * @return Call&lt;Attachment&gt;
+   */
+  @retrofit2.http.Multipart
+  @POST("repos/{owner}/{repo}/releases/{id}/assets")
+  Call<Attachment> repoCreateReleaseAttachment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id,
+      @retrofit2.http.Body IdAssetsBody2 body,
       @retrofit2.http.Query("name") String name);
 
   /**

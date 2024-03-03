@@ -35,7 +35,7 @@ public class IdAssetsBody1 implements Serializable {
    *
    * @return attachment
    */
-  @Schema(required = true, description = "attachment to upload")
+  @Schema(description = "attachment to upload")
   public File getAttachment() {
     return attachment;
   }

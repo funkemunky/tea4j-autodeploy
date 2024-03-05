@@ -103,6 +103,17 @@ public interface UserApi {
   Call<List<Email>> userAddEmail(@retrofit2.http.Body CreateEmailOption body);
 
   /**
+   * Block a user
+   *
+   * @param username user to block (required)
+   * @param note optional note for the block (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("user/blocks/{username}")
+  Call<Void> userBlockUser(
+      @retrofit2.http.Path("username") String username, @retrofit2.http.Query("note") String note);
+
+  /**
    * Check if one user is following another user
    *
    * @param username username of following user (required)
@@ -113,6 +124,15 @@ public interface UserApi {
   Call<Void> userCheckFollowing(
       @retrofit2.http.Path("username") String username,
       @retrofit2.http.Path("target") String target);
+
+  /**
+   * Check if a user is blocked by the authenticated user
+   *
+   * @param username user to check (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("user/blocks/{username}")
+  Call<Void> userCheckUserBlock(@retrofit2.http.Path("username") String username);
 
   /**
    * Create a hook
@@ -528,6 +548,17 @@ public interface UserApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * List users blocked by the authenticated user
+   *
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;User&gt;&gt;
+   */
+  @GET("user/blocks")
+  Call<List<User>> userListBlocks(
+      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List the authenticated user&#x27;s email addresses
    *
    * @return Call&lt;List&lt;Email&gt;&gt;
@@ -672,6 +703,15 @@ public interface UserApi {
       @retrofit2.http.Query("uid") Long uid,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Unblock a user
+   *
+   * @param username user to unblock (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("user/blocks/{username}")
+  Call<Void> userUnblockUser(@retrofit2.http.Path("username") String username);
 
   /**
    * Update Avatar

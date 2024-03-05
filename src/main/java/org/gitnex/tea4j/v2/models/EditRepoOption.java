@@ -109,6 +109,9 @@ public class EditRepoOption implements Serializable {
   @SerializedName("private")
   private Boolean _private = null;
 
+  @SerializedName("projects_mode")
+  private String projectsMode = null;
+
   @SerializedName("template")
   private Boolean template = null;
 
@@ -715,6 +718,29 @@ public class EditRepoOption implements Serializable {
     this._private = _private;
   }
 
+  public EditRepoOption projectsMode(String projectsMode) {
+    this.projectsMode = projectsMode;
+    return this;
+  }
+
+  /**
+   * &#x60;repo&#x60; to only allow repo-level projects, &#x60;owner&#x60; to only allow owner
+   * projects, &#x60;all&#x60; to allow both.
+   *
+   * @return projectsMode
+   */
+  @Schema(
+      description =
+          "`repo` to only allow repo-level projects, `owner` to only allow owner projects, `all` to"
+              + " allow both.")
+  public String getProjectsMode() {
+    return projectsMode;
+  }
+
+  public void setProjectsMode(String projectsMode) {
+    this.projectsMode = projectsMode;
+  }
+
   public EditRepoOption template(Boolean template) {
     this.template = template;
     return this;
@@ -797,6 +823,7 @@ public class EditRepoOption implements Serializable {
         && Objects.equals(this.mirrorInterval, editRepoOption.mirrorInterval)
         && Objects.equals(this.name, editRepoOption.name)
         && Objects.equals(this._private, editRepoOption._private)
+        && Objects.equals(this.projectsMode, editRepoOption.projectsMode)
         && Objects.equals(this.template, editRepoOption.template)
         && Objects.equals(this.website, editRepoOption.website);
   }
@@ -833,6 +860,7 @@ public class EditRepoOption implements Serializable {
         mirrorInterval,
         name,
         _private,
+        projectsMode,
         template,
         website);
   }
@@ -883,6 +911,7 @@ public class EditRepoOption implements Serializable {
     sb.append("    mirrorInterval: ").append(toIndentedString(mirrorInterval)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    _private: ").append(toIndentedString(_private)).append("\n");
+    sb.append("    projectsMode: ").append(toIndentedString(projectsMode)).append("\n");
     sb.append("    template: ").append(toIndentedString(template)).append("\n");
     sb.append("    website: ").append(toIndentedString(website)).append("\n");
     sb.append("}");

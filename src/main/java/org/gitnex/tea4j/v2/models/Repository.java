@@ -220,6 +220,9 @@ public class Repository implements Serializable {
   @SerializedName("private")
   private Boolean _private = null;
 
+  @SerializedName("projects_mode")
+  private String projectsMode = null;
+
   @SerializedName("release_counter")
   private Long releaseCounter = null;
 
@@ -1181,6 +1184,25 @@ public class Repository implements Serializable {
     this._private = _private;
   }
 
+  public Repository projectsMode(String projectsMode) {
+    this.projectsMode = projectsMode;
+    return this;
+  }
+
+  /**
+   * Get projectsMode
+   *
+   * @return projectsMode
+   */
+  @Schema(description = "")
+  public String getProjectsMode() {
+    return projectsMode;
+  }
+
+  public void setProjectsMode(String projectsMode) {
+    this.projectsMode = projectsMode;
+  }
+
   public Repository releaseCounter(Long releaseCounter) {
     this.releaseCounter = releaseCounter;
     return this;
@@ -1430,6 +1452,7 @@ public class Repository implements Serializable {
         && Objects.equals(this.parent, repository.parent)
         && Objects.equals(this.permissions, repository.permissions)
         && Objects.equals(this._private, repository._private)
+        && Objects.equals(this.projectsMode, repository.projectsMode)
         && Objects.equals(this.releaseCounter, repository.releaseCounter)
         && Objects.equals(this.repoTransfer, repository.repoTransfer)
         && Objects.equals(this.size, repository.size)
@@ -1494,6 +1517,7 @@ public class Repository implements Serializable {
         parent,
         permissions,
         _private,
+        projectsMode,
         releaseCounter,
         repoTransfer,
         size,
@@ -1570,6 +1594,7 @@ public class Repository implements Serializable {
     sb.append("    parent: ").append(toIndentedString(parent)).append("\n");
     sb.append("    permissions: ").append(toIndentedString(permissions)).append("\n");
     sb.append("    _private: ").append(toIndentedString(_private)).append("\n");
+    sb.append("    projectsMode: ").append(toIndentedString(projectsMode)).append("\n");
     sb.append("    releaseCounter: ").append(toIndentedString(releaseCounter)).append("\n");
     sb.append("    repoTransfer: ").append(toIndentedString(repoTransfer)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");

@@ -15,7 +15,9 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -35,6 +37,9 @@ public class IssueFormField implements Serializable {
 
   @SerializedName("validations")
   private Map<String, Object> validations = null;
+
+  @SerializedName("visible")
+  private List<String> visible = null;
 
   public IssueFormField attributes(Map<String, Object> attributes) {
     this.attributes = attributes;
@@ -128,6 +133,33 @@ public class IssueFormField implements Serializable {
     this.validations = validations;
   }
 
+  public IssueFormField visible(List<String> visible) {
+    this.visible = visible;
+    return this;
+  }
+
+  public IssueFormField addVisibleItem(String visibleItem) {
+    if (this.visible == null) {
+      this.visible = new ArrayList<>();
+    }
+    this.visible.add(visibleItem);
+    return this;
+  }
+
+  /**
+   * Get visible
+   *
+   * @return visible
+   */
+  @Schema(description = "")
+  public List<String> getVisible() {
+    return visible;
+  }
+
+  public void setVisible(List<String> visible) {
+    this.visible = visible;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -140,12 +172,13 @@ public class IssueFormField implements Serializable {
     return Objects.equals(this.attributes, issueFormField.attributes)
         && Objects.equals(this.id, issueFormField.id)
         && Objects.equals(this.type, issueFormField.type)
-        && Objects.equals(this.validations, issueFormField.validations);
+        && Objects.equals(this.validations, issueFormField.validations)
+        && Objects.equals(this.visible, issueFormField.visible);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributes, id, type, validations);
+    return Objects.hash(attributes, id, type, validations, visible);
   }
 
   @Override
@@ -157,6 +190,7 @@ public class IssueFormField implements Serializable {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    validations: ").append(toIndentedString(validations)).append("\n");
+    sb.append("    visible: ").append(toIndentedString(visible)).append("\n");
     sb.append("}");
     return sb.toString();
   }

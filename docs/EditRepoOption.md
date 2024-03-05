@@ -32,5 +32,6 @@ Name | Type | Description | Notes
 **mirrorInterval** | **String** | set to a string like &#x60;8h30m0s&#x60; to set the mirror interval time |  [optional]
 **name** | **String** | name of the repository |  [optional]
 **_private** | **Boolean** | either &#x60;true&#x60; to make the repository private or &#x60;false&#x60; to make it public. Note: you will get a 422 error if the organization restricts changing repository visibility to organization owners and a non-owner tries to change the value of private. |  [optional]
+**projectsMode** | **String** | &#x60;repo&#x60; to only allow repo-level projects, &#x60;owner&#x60; to only allow owner projects, &#x60;all&#x60; to allow both. |  [optional]
 **template** | **Boolean** | either &#x60;true&#x60; to make this repository a template or &#x60;false&#x60; to make it a normal repository |  [optional]
 **website** | **String** | a URL with more information about the repository. |  [optional]

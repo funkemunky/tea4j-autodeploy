@@ -52,6 +52,7 @@ Name | Type | Description | Notes
 **parent** | [**Repository**](Repository.md) |  |  [optional]
 **permissions** | [**Permission**](Permission.md) |  |  [optional]
 **_private** | **Boolean** |  |  [optional]
+**projectsMode** | **String** |  |  [optional]
 **releaseCounter** | **Long** |  |  [optional]
 **repoTransfer** | [**RepoTransfer**](RepoTransfer.md) |  |  [optional]
 **size** | **Long** |  |  [optional]

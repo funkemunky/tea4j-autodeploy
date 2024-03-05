@@ -609,6 +609,56 @@ public interface OrganizationApi {
       @retrofit2.http.Path("org") String org, @retrofit2.http.Body UpdateUserAvatarOption body);
 
   /**
+   * Block a user
+   *
+   * @param org name of the organization (required)
+   * @param username user to block (required)
+   * @param note optional note for the block (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("orgs/{org}/blocks/{username}")
+  Call<Void> organizationBlockUser(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("username") String username,
+      @retrofit2.http.Query("note") String note);
+
+  /**
+   * Check if a user is blocked by the organization
+   *
+   * @param org name of the organization (required)
+   * @param username user to check (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("orgs/{org}/blocks/{username}")
+  Call<Void> organizationCheckUserBlock(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * List users blocked by the organization
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;User&gt;&gt;
+   */
+  @GET("orgs/{org}/blocks")
+  Call<List<User>> organizationListBlocks(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Unblock a user
+   *
+   * @param org name of the organization (required)
+   * @param username user to unblock (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/blocks/{username}")
+  Call<Void> organizationUnblockUser(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
    * Search for teams within an organization
    *
    * @param org name of the organization (required)

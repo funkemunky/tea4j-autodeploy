@@ -876,7 +876,7 @@ public interface IssueApi {
    *     format (optional)
    * @param before Only show items updated before the given time. This is a timestamp in RFC 3339
    *     format (optional)
-   * @param createdBy Only show items which were created by the the given user (optional)
+   * @param createdBy Only show items which were created by the given user (optional)
    * @param assignedBy Only show items for which the given user is assigned (optional)
    * @param mentionedBy Only show items in which the given user was mentioned (optional)
    * @param page page number of results to return (1-based) (optional)

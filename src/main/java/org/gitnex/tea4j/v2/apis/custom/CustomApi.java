@@ -108,4 +108,7 @@ public interface CustomApi {
       @retrofit2.http.Query("before") String before,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  @GET("user/settings")
+  Call<UserSettings> customGetUserSettings();
 }

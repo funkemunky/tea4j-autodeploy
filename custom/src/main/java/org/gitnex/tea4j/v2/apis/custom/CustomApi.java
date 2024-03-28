@@ -111,4 +111,8 @@ public interface CustomApi {
 
   @GET("user/settings")
     Call<UserSettings> customGetUserSettings();
+
+    @Headers({"Content-Type:application/json"})
+    @PATCH("user/settings")
+    Call<UserSettings> customUpdateUserSettings(@Body UserSettingsOptions userSettingsOptions);
 }

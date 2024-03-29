@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import okhttp3.RequestBody;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.ActionVariable;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.AddCollaboratorOption;
 import org.gitnex.tea4j.v2.models.AnnotatedTag;
@@ -31,6 +32,7 @@ import org.gitnex.tea4j.v2.models.CreateReleaseOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateStatusOption;
 import org.gitnex.tea4j.v2.models.CreateTagOption;
+import org.gitnex.tea4j.v2.models.CreateVariableOption;
 import org.gitnex.tea4j.v2.models.CreateWikiPageOptions;
 import org.gitnex.tea4j.v2.models.DeleteFileOptions;
 import org.gitnex.tea4j.v2.models.DeployKey;
@@ -79,6 +81,7 @@ import org.gitnex.tea4j.v2.models.TrackedTime;
 import org.gitnex.tea4j.v2.models.TransferRepoOption;
 import org.gitnex.tea4j.v2.models.UpdateFileOptions;
 import org.gitnex.tea4j.v2.models.UpdateRepoAvatarOption;
+import org.gitnex.tea4j.v2.models.UpdateVariableOption;
 import org.gitnex.tea4j.v2.models.User;
 import org.gitnex.tea4j.v2.models.WatchInfo;
 import org.gitnex.tea4j.v2.models.WikiCommitList;
@@ -125,6 +128,23 @@ public interface RepositoryApi {
       @retrofit2.http.Body CreateForkOption body);
 
   /**
+   * Create a repo-level variable
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param variablename name of the variable (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/actions/variables/{variablename}")
+  Call<Void> createRepoVariable(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("variablename") String variablename,
+      @retrofit2.http.Body CreateVariableOption body);
+
+  /**
    * Delete a secret in a repository
    *
    * @param owner owner of the repository (required)
@@ -137,6 +157,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("secretname") String secretname);
+
+  /**
+   * Delete a repo-level variable
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param variablename name of the variable (required)
+   * @return Call&lt;ActionVariable&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/actions/variables/{variablename}")
+  Call<ActionVariable> deleteRepoVariable(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("variablename") String variablename);
 
   /**
    * Create a repository using a template
@@ -181,6 +215,36 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("sha") String sha);
+
+  /**
+   * Get a repo-level variable
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param variablename name of the variable (required)
+   * @return Call&lt;ActionVariable&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/variables/{variablename}")
+  Call<ActionVariable> getRepoVariable(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Get repo-level variables list
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;ActionVariable&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/variables")
+  Call<List<ActionVariable>> getRepoVariablesList(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * Gets the tree of a repository.
@@ -2360,6 +2424,23 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("secretname") String secretname,
       @retrofit2.http.Body CreateOrUpdateSecretOption body);
+
+  /**
+   * Update a repo-level variable
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param variablename name of the variable (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("repos/{owner}/{repo}/actions/variables/{variablename}")
+  Call<Void> updateRepoVariable(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("variablename") String variablename,
+      @retrofit2.http.Body UpdateVariableOption body);
 
   /**
    * Check if the current user is watching a repo

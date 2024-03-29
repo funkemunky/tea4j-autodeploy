@@ -3,6 +3,7 @@ package org.gitnex.tea4j.v2.apis;
 import java.util.Date;
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.ActionVariable;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateLabelOption;
@@ -10,6 +11,7 @@ import org.gitnex.tea4j.v2.models.CreateOrUpdateSecretOption;
 import org.gitnex.tea4j.v2.models.CreateOrgOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateTeamOption;
+import org.gitnex.tea4j.v2.models.CreateVariableOption;
 import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.EditLabelOption;
 import org.gitnex.tea4j.v2.models.EditOrgOption;
@@ -23,6 +25,7 @@ import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.Secret;
 import org.gitnex.tea4j.v2.models.Team;
 import org.gitnex.tea4j.v2.models.UpdateUserAvatarOption;
+import org.gitnex.tea4j.v2.models.UpdateVariableOption;
 import org.gitnex.tea4j.v2.models.User;
 import retrofit2.Call;
 import retrofit2.http.*;
@@ -53,6 +56,21 @@ public interface OrganizationApi {
       @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateRepoOption body);
 
   /**
+   * Create an org-level variable
+   *
+   * @param org name of the organization (required)
+   * @param variablename name of the variable (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/actions/variables/{variablename}")
+  Call<Void> createOrgVariable(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("variablename") String variablename,
+      @retrofit2.http.Body CreateVariableOption body);
+
+  /**
    * Delete a secret in an organization
    *
    * @param org name of organization (required)
@@ -62,6 +80,44 @@ public interface OrganizationApi {
   @DELETE("orgs/{org}/actions/secrets/{secretname}")
   Call<Void> deleteOrgSecret(
       @retrofit2.http.Path("org") String org, @retrofit2.http.Path("secretname") String secretname);
+
+  /**
+   * Delete an org-level variable
+   *
+   * @param org name of the organization (required)
+   * @param variablename name of the variable (required)
+   * @return Call&lt;ActionVariable&gt;
+   */
+  @DELETE("orgs/{org}/actions/variables/{variablename}")
+  Call<ActionVariable> deleteOrgVariable(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Get an org-level variable
+   *
+   * @param org name of the organization (required)
+   * @param variablename name of the variable (required)
+   * @return Call&lt;ActionVariable&gt;
+   */
+  @GET("orgs/{org}/actions/variables/{variablename}")
+  Call<ActionVariable> getOrgVariable(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Get an org-level variables list
+   *
+   * @param org name of the organization (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;ActionVariable&gt;&gt;
+   */
+  @GET("orgs/{org}/actions/variables")
+  Call<List<ActionVariable>> getOrgVariablesList(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * Add a team member
@@ -690,4 +746,19 @@ public interface OrganizationApi {
       @retrofit2.http.Path("org") String org,
       @retrofit2.http.Path("secretname") String secretname,
       @retrofit2.http.Body CreateOrUpdateSecretOption body);
+
+  /**
+   * Update an org-level variable
+   *
+   * @param org name of the organization (required)
+   * @param variablename name of the variable (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("orgs/{org}/actions/variables/{variablename}")
+  Call<Void> updateOrgVariable(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("variablename") String variablename,
+      @retrofit2.http.Body UpdateVariableOption body);
 }

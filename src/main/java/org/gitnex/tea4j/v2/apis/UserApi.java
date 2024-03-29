@@ -4,6 +4,7 @@ import java.util.Date;
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.AccessToken;
+import org.gitnex.tea4j.v2.models.ActionVariable;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateAccessTokenOption;
 import org.gitnex.tea4j.v2.models.CreateEmailOption;
@@ -13,6 +14,7 @@ import org.gitnex.tea4j.v2.models.CreateKeyOption;
 import org.gitnex.tea4j.v2.models.CreateOAuth2ApplicationOptions;
 import org.gitnex.tea4j.v2.models.CreateOrUpdateSecretOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
+import org.gitnex.tea4j.v2.models.CreateVariableOption;
 import org.gitnex.tea4j.v2.models.DeleteEmailOption;
 import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.Email;
@@ -26,6 +28,7 @@ import org.gitnex.tea4j.v2.models.StopWatch;
 import org.gitnex.tea4j.v2.models.Team;
 import org.gitnex.tea4j.v2.models.TrackedTime;
 import org.gitnex.tea4j.v2.models.UpdateUserAvatarOption;
+import org.gitnex.tea4j.v2.models.UpdateVariableOption;
 import org.gitnex.tea4j.v2.models.User;
 import org.gitnex.tea4j.v2.models.UserHeatmapData;
 import org.gitnex.tea4j.v2.models.UserSettings;
@@ -45,6 +48,19 @@ public interface UserApi {
   Call<Repository> createCurrentUserRepo(@retrofit2.http.Body CreateRepoOption body);
 
   /**
+   * Create a user-level variable
+   *
+   * @param variablename name of the variable (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("user/actions/variables/{variablename}")
+  Call<Void> createUserVariable(
+      @retrofit2.http.Path("variablename") String variablename,
+      @retrofit2.http.Body CreateVariableOption body);
+
+  /**
    * Delete a secret in a user scope
    *
    * @param secretname name of the secret (required)
@@ -54,12 +70,41 @@ public interface UserApi {
   Call<Void> deleteUserSecret(@retrofit2.http.Path("secretname") String secretname);
 
   /**
+   * Delete a user-level variable which is created by current doer
+   *
+   * @param variablename name of the variable (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("user/actions/variables/{variablename}")
+  Call<Void> deleteUserVariable(@retrofit2.http.Path("variablename") String variablename);
+
+  /**
    * Get user settings
    *
    * @return Call&lt;List&lt;UserSettings&gt;&gt;
    */
   @GET("user/settings")
   Call<List<UserSettings>> getUserSettings();
+
+  /**
+   * Get a user-level variable which is created by current doer
+   *
+   * @param variablename name of the variable (required)
+   * @return Call&lt;ActionVariable&gt;
+   */
+  @GET("user/actions/variables/{variablename}")
+  Call<ActionVariable> getUserVariable(@retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Get the user-level list of variables which is created by current doer
+   *
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;ActionVariable&gt;&gt;
+   */
+  @GET("user/actions/variables")
+  Call<List<ActionVariable>> getUserVariablesList(
+      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * Get a Token to verify
@@ -91,6 +136,19 @@ public interface UserApi {
   @Headers({"Content-Type:application/json"})
   @PATCH("user/settings")
   Call<List<UserSettings>> updateUserSettings(@retrofit2.http.Body UserSettingsOptions body);
+
+  /**
+   * Update a user-level variable which is created by current doer
+   *
+   * @param variablename name of the variable (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("user/actions/variables/{variablename}")
+  Call<Void> updateUserVariable(
+      @retrofit2.http.Path("variablename") String variablename,
+      @retrofit2.http.Body UpdateVariableOption body);
 
   /**
    * Add email addresses

@@ -74,6 +74,9 @@ public class User implements Serializable {
   @SerializedName("restricted")
   private Boolean restricted = null;
 
+  @SerializedName("source_id")
+  private Long sourceId = null;
+
   @SerializedName("starred_repos_count")
   private Long starredReposCount = null;
 
@@ -406,6 +409,25 @@ public class User implements Serializable {
     this.restricted = restricted;
   }
 
+  public User sourceId(Long sourceId) {
+    this.sourceId = sourceId;
+    return this;
+  }
+
+  /**
+   * The ID of the user&#x27;s Authentication Source
+   *
+   * @return sourceId
+   */
+  @Schema(description = "The ID of the user's Authentication Source")
+  public Long getSourceId() {
+    return sourceId;
+  }
+
+  public void setSourceId(Long sourceId) {
+    this.sourceId = sourceId;
+  }
+
   public User starredReposCount(Long starredReposCount) {
     this.starredReposCount = starredReposCount;
     return this;
@@ -489,6 +511,7 @@ public class User implements Serializable {
         && Objects.equals(this.loginName, user.loginName)
         && Objects.equals(this.prohibitLogin, user.prohibitLogin)
         && Objects.equals(this.restricted, user.restricted)
+        && Objects.equals(this.sourceId, user.sourceId)
         && Objects.equals(this.starredReposCount, user.starredReposCount)
         && Objects.equals(this.visibility, user.visibility)
         && Objects.equals(this.website, user.website);
@@ -514,6 +537,7 @@ public class User implements Serializable {
         loginName,
         prohibitLogin,
         restricted,
+        sourceId,
         starredReposCount,
         visibility,
         website);
@@ -541,6 +565,7 @@ public class User implements Serializable {
     sb.append("    loginName: ").append(toIndentedString(loginName)).append("\n");
     sb.append("    prohibitLogin: ").append(toIndentedString(prohibitLogin)).append("\n");
     sb.append("    restricted: ").append(toIndentedString(restricted)).append("\n");
+    sb.append("    sourceId: ").append(toIndentedString(sourceId)).append("\n");
     sb.append("    starredReposCount: ").append(toIndentedString(starredReposCount)).append("\n");
     sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
     sb.append("    website: ").append(toIndentedString(website)).append("\n");

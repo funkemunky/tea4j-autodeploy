@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **loginName** | **String** | the user&#x27;s authentication sign-in name. |  [optional]
 **prohibitLogin** | **Boolean** | Is user login prohibited |  [optional]
 **restricted** | **Boolean** | Is user restricted |  [optional]
+**sourceId** | **Long** | The ID of the user&#x27;s Authentication Source |  [optional]
 **starredReposCount** | **Long** |  |  [optional]
 **visibility** | **String** | User visibility level option: public, limited, private |  [optional]
 **website** | **String** | the user&#x27;s website |  [optional]

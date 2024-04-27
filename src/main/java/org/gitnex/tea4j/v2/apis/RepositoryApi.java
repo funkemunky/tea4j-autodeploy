@@ -73,6 +73,7 @@ import org.gitnex.tea4j.v2.models.RepoCollaboratorPermission;
 import org.gitnex.tea4j.v2.models.RepoTopicOptions;
 import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.SearchResults;
+import org.gitnex.tea4j.v2.models.Secret;
 import org.gitnex.tea4j.v2.models.SubmitPullReviewOptions;
 import org.gitnex.tea4j.v2.models.Tag;
 import org.gitnex.tea4j.v2.models.Team;
@@ -1735,6 +1736,22 @@ public interface RepositoryApi {
    */
   @GET("repos/{owner}/{repo}/wiki/pages")
   Call<List<WikiPageMetaData>> repoGetWikiPages(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List an repo&#x27;s actions secrets
+   *
+   * @param owner owner of the repository (required)
+   * @param repo name of the repository (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;Secret&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/secrets")
+  Call<List<Secret>> repoListActionsSecrets(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Query("page") Integer page,

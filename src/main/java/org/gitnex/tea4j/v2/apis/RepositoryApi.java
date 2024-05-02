@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import okhttp3.RequestBody;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.ActionTaskResponse;
 import org.gitnex.tea4j.v2.models.ActionVariable;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.AddCollaboratorOption;
@@ -268,6 +269,22 @@ public interface RepositoryApi {
       @retrofit2.http.Query("recursive") Boolean recursive,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("per_page") Integer perPage);
+
+  /**
+   * List a repository&#x27;s action tasks
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results, default maximum page size is 50 (optional)
+   * @return Call&lt;ActionTaskResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/tasks")
+  Call<ActionTaskResponse> listActionTasks(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * List a repository&#x27;s forks

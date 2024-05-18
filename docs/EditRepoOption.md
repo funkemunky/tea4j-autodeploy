@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **defaultDeleteBranchAfterMerge** | **Boolean** | set to &#x60;true&#x60; to delete pr branch after merge by default |  [optional]
 **defaultMergeStyle** | **String** | set to a merge style to be used by this repository: \&quot;merge\&quot;, \&quot;rebase\&quot;, \&quot;rebase-merge\&quot;, \&quot;squash\&quot;, or \&quot;fast-forward-only\&quot;. |  [optional]
 **description** | **String** | a short description of the repository. |  [optional]
-**enablePrune** | **Boolean** | enable prune - remove obsolete remote-tracking references |  [optional]
+**enablePrune** | **Boolean** | enable prune - remove obsolete remote-tracking references when mirroring |  [optional]
 **externalTracker** | [**ExternalTracker**](ExternalTracker.md) |  |  [optional]
 **externalWiki** | [**ExternalWiki**](ExternalWiki.md) |  |  [optional]
 **hasActions** | **Boolean** | either &#x60;true&#x60; to enable actions unit, or &#x60;false&#x60; to disable them. |  [optional]

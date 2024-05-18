@@ -424,11 +424,11 @@ public class EditRepoOption implements Serializable {
   }
 
   /**
-   * enable prune - remove obsolete remote-tracking references
+   * enable prune - remove obsolete remote-tracking references when mirroring
    *
    * @return enablePrune
    */
-  @Schema(description = "enable prune - remove obsolete remote-tracking references")
+  @Schema(description = "enable prune - remove obsolete remote-tracking references when mirroring")
   public Boolean isEnablePrune() {
     return enablePrune;
   }

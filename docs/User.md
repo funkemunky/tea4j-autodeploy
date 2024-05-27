@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **followersCount** | **Long** | user counts |  [optional]
 **followingCount** | **Long** |  |  [optional]
 **fullName** | **String** | the user&#x27;s full name |  [optional]
+**htmlUrl** | **String** | URL to the user&#x27;s gitea page |  [optional]
 **id** | **Long** | the user&#x27;s id |  [optional]
 **isAdmin** | **Boolean** | Is the user an administrator |  [optional]
 **language** | **String** | User locale |  [optional]

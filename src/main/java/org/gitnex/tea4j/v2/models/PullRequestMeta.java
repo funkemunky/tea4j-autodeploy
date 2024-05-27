@@ -26,6 +26,9 @@ public class PullRequestMeta implements Serializable {
   @SerializedName("draft")
   private Boolean draft = null;
 
+  @SerializedName("html_url")
+  private String htmlUrl = null;
+
   @SerializedName("merged")
   private Boolean merged = null;
 
@@ -49,6 +52,25 @@ public class PullRequestMeta implements Serializable {
 
   public void setDraft(Boolean draft) {
     this.draft = draft;
+  }
+
+  public PullRequestMeta htmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
+    return this;
+  }
+
+  /**
+   * Get htmlUrl
+   *
+   * @return htmlUrl
+   */
+  @Schema(description = "")
+  public String getHtmlUrl() {
+    return htmlUrl;
+  }
+
+  public void setHtmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
   }
 
   public PullRequestMeta merged(Boolean merged) {
@@ -99,13 +121,14 @@ public class PullRequestMeta implements Serializable {
     }
     PullRequestMeta pullRequestMeta = (PullRequestMeta) o;
     return Objects.equals(this.draft, pullRequestMeta.draft)
+        && Objects.equals(this.htmlUrl, pullRequestMeta.htmlUrl)
         && Objects.equals(this.merged, pullRequestMeta.merged)
         && Objects.equals(this.mergedAt, pullRequestMeta.mergedAt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(draft, merged, mergedAt);
+    return Objects.hash(draft, htmlUrl, merged, mergedAt);
   }
 
   @Override
@@ -114,6 +137,7 @@ public class PullRequestMeta implements Serializable {
     sb.append("class PullRequestMeta {\n");
 
     sb.append("    draft: ").append(toIndentedString(draft)).append("\n");
+    sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    merged: ").append(toIndentedString(merged)).append("\n");
     sb.append("    mergedAt: ").append(toIndentedString(mergedAt)).append("\n");
     sb.append("}");

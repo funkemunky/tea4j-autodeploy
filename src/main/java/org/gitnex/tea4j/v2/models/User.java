@@ -47,6 +47,9 @@ public class User implements Serializable {
   @SerializedName("full_name")
   private String fullName = null;
 
+  @SerializedName("html_url")
+  private String htmlUrl = null;
+
   @SerializedName("id")
   private Long id = null;
 
@@ -236,6 +239,25 @@ public class User implements Serializable {
 
   public void setFullName(String fullName) {
     this.fullName = fullName;
+  }
+
+  public User htmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
+    return this;
+  }
+
+  /**
+   * URL to the user&#x27;s gitea page
+   *
+   * @return htmlUrl
+   */
+  @Schema(description = "URL to the user's gitea page")
+  public String getHtmlUrl() {
+    return htmlUrl;
+  }
+
+  public void setHtmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
   }
 
   public User id(Long id) {
@@ -502,6 +524,7 @@ public class User implements Serializable {
         && Objects.equals(this.followersCount, user.followersCount)
         && Objects.equals(this.followingCount, user.followingCount)
         && Objects.equals(this.fullName, user.fullName)
+        && Objects.equals(this.htmlUrl, user.htmlUrl)
         && Objects.equals(this.id, user.id)
         && Objects.equals(this.isAdmin, user.isAdmin)
         && Objects.equals(this.language, user.language)
@@ -528,6 +551,7 @@ public class User implements Serializable {
         followersCount,
         followingCount,
         fullName,
+        htmlUrl,
         id,
         isAdmin,
         language,
@@ -556,6 +580,7 @@ public class User implements Serializable {
     sb.append("    followersCount: ").append(toIndentedString(followersCount)).append("\n");
     sb.append("    followingCount: ").append(toIndentedString(followingCount)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
+    sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    isAdmin: ").append(toIndentedString(isAdmin)).append("\n");
     sb.append("    language: ").append(toIndentedString(language)).append("\n");

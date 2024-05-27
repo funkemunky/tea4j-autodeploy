@@ -25,6 +25,9 @@ import java.util.Objects;
 public class PullRequest implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("additions")
+  private Long additions = null;
+
   @SerializedName("allow_maintainer_edit")
   private Boolean allowMaintainerEdit = null;
 
@@ -40,6 +43,9 @@ public class PullRequest implements Serializable {
   @SerializedName("body")
   private String body = null;
 
+  @SerializedName("changed_files")
+  private Long changedFiles = null;
+
   @SerializedName("closed_at")
   private Date closedAt = null;
 
@@ -49,8 +55,14 @@ public class PullRequest implements Serializable {
   @SerializedName("created_at")
   private Date createdAt = null;
 
+  @SerializedName("deletions")
+  private Long deletions = null;
+
   @SerializedName("diff_url")
   private String diffUrl = null;
+
+  @SerializedName("draft")
+  private Boolean draft = null;
 
   @SerializedName("due_date")
   private Date dueDate = null;
@@ -103,6 +115,9 @@ public class PullRequest implements Serializable {
   @SerializedName("requested_reviewers")
   private List<User> requestedReviewers = null;
 
+  @SerializedName("review_comments")
+  private Long reviewComments = null;
+
   @SerializedName("state")
   private String state = null;
 
@@ -117,6 +132,25 @@ public class PullRequest implements Serializable {
 
   @SerializedName("user")
   private User user = null;
+
+  public PullRequest additions(Long additions) {
+    this.additions = additions;
+    return this;
+  }
+
+  /**
+   * Get additions
+   *
+   * @return additions
+   */
+  @Schema(description = "")
+  public Long getAdditions() {
+    return additions;
+  }
+
+  public void setAdditions(Long additions) {
+    this.additions = additions;
+  }
 
   public PullRequest allowMaintainerEdit(Boolean allowMaintainerEdit) {
     this.allowMaintainerEdit = allowMaintainerEdit;
@@ -221,6 +255,25 @@ public class PullRequest implements Serializable {
     this.body = body;
   }
 
+  public PullRequest changedFiles(Long changedFiles) {
+    this.changedFiles = changedFiles;
+    return this;
+  }
+
+  /**
+   * Get changedFiles
+   *
+   * @return changedFiles
+   */
+  @Schema(description = "")
+  public Long getChangedFiles() {
+    return changedFiles;
+  }
+
+  public void setChangedFiles(Long changedFiles) {
+    this.changedFiles = changedFiles;
+  }
+
   public PullRequest closedAt(Date closedAt) {
     this.closedAt = closedAt;
     return this;
@@ -278,6 +331,25 @@ public class PullRequest implements Serializable {
     this.createdAt = createdAt;
   }
 
+  public PullRequest deletions(Long deletions) {
+    this.deletions = deletions;
+    return this;
+  }
+
+  /**
+   * Get deletions
+   *
+   * @return deletions
+   */
+  @Schema(description = "")
+  public Long getDeletions() {
+    return deletions;
+  }
+
+  public void setDeletions(Long deletions) {
+    this.deletions = deletions;
+  }
+
   public PullRequest diffUrl(String diffUrl) {
     this.diffUrl = diffUrl;
     return this;
@@ -295,6 +367,25 @@ public class PullRequest implements Serializable {
 
   public void setDiffUrl(String diffUrl) {
     this.diffUrl = diffUrl;
+  }
+
+  public PullRequest draft(Boolean draft) {
+    this.draft = draft;
+    return this;
+  }
+
+  /**
+   * Get draft
+   *
+   * @return draft
+   */
+  @Schema(description = "")
+  public Boolean isDraft() {
+    return draft;
+  }
+
+  public void setDraft(Boolean draft) {
+    this.draft = draft;
   }
 
   public PullRequest dueDate(Date dueDate) {
@@ -636,6 +727,29 @@ public class PullRequest implements Serializable {
     this.requestedReviewers = requestedReviewers;
   }
 
+  public PullRequest reviewComments(Long reviewComments) {
+    this.reviewComments = reviewComments;
+    return this;
+  }
+
+  /**
+   * number of review comments made on the diff of a PR review (not including comments on commits or
+   * issues in a PR)
+   *
+   * @return reviewComments
+   */
+  @Schema(
+      description =
+          "number of review comments made on the diff of a PR review (not including comments on"
+              + " commits or issues in a PR)")
+  public Long getReviewComments() {
+    return reviewComments;
+  }
+
+  public void setReviewComments(Long reviewComments) {
+    this.reviewComments = reviewComments;
+  }
+
   public PullRequest state(String state) {
     this.state = state;
     return this;
@@ -740,15 +854,19 @@ public class PullRequest implements Serializable {
       return false;
     }
     PullRequest pullRequest = (PullRequest) o;
-    return Objects.equals(this.allowMaintainerEdit, pullRequest.allowMaintainerEdit)
+    return Objects.equals(this.additions, pullRequest.additions)
+        && Objects.equals(this.allowMaintainerEdit, pullRequest.allowMaintainerEdit)
         && Objects.equals(this.assignee, pullRequest.assignee)
         && Objects.equals(this.assignees, pullRequest.assignees)
         && Objects.equals(this.base, pullRequest.base)
         && Objects.equals(this.body, pullRequest.body)
+        && Objects.equals(this.changedFiles, pullRequest.changedFiles)
         && Objects.equals(this.closedAt, pullRequest.closedAt)
         && Objects.equals(this.comments, pullRequest.comments)
         && Objects.equals(this.createdAt, pullRequest.createdAt)
+        && Objects.equals(this.deletions, pullRequest.deletions)
         && Objects.equals(this.diffUrl, pullRequest.diffUrl)
+        && Objects.equals(this.draft, pullRequest.draft)
         && Objects.equals(this.dueDate, pullRequest.dueDate)
         && Objects.equals(this.head, pullRequest.head)
         && Objects.equals(this.htmlUrl, pullRequest.htmlUrl)
@@ -766,6 +884,7 @@ public class PullRequest implements Serializable {
         && Objects.equals(this.patchUrl, pullRequest.patchUrl)
         && Objects.equals(this.pinOrder, pullRequest.pinOrder)
         && Objects.equals(this.requestedReviewers, pullRequest.requestedReviewers)
+        && Objects.equals(this.reviewComments, pullRequest.reviewComments)
         && Objects.equals(this.state, pullRequest.state)
         && Objects.equals(this.title, pullRequest.title)
         && Objects.equals(this.updatedAt, pullRequest.updatedAt)
@@ -776,15 +895,19 @@ public class PullRequest implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
+        additions,
         allowMaintainerEdit,
         assignee,
         assignees,
         base,
         body,
+        changedFiles,
         closedAt,
         comments,
         createdAt,
+        deletions,
         diffUrl,
+        draft,
         dueDate,
         head,
         htmlUrl,
@@ -802,6 +925,7 @@ public class PullRequest implements Serializable {
         patchUrl,
         pinOrder,
         requestedReviewers,
+        reviewComments,
         state,
         title,
         updatedAt,
@@ -814,6 +938,7 @@ public class PullRequest implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class PullRequest {\n");
 
+    sb.append("    additions: ").append(toIndentedString(additions)).append("\n");
     sb.append("    allowMaintainerEdit: ")
         .append(toIndentedString(allowMaintainerEdit))
         .append("\n");
@@ -821,10 +946,13 @@ public class PullRequest implements Serializable {
     sb.append("    assignees: ").append(toIndentedString(assignees)).append("\n");
     sb.append("    base: ").append(toIndentedString(base)).append("\n");
     sb.append("    body: ").append(toIndentedString(body)).append("\n");
+    sb.append("    changedFiles: ").append(toIndentedString(changedFiles)).append("\n");
     sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
     sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    deletions: ").append(toIndentedString(deletions)).append("\n");
     sb.append("    diffUrl: ").append(toIndentedString(diffUrl)).append("\n");
+    sb.append("    draft: ").append(toIndentedString(draft)).append("\n");
     sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    head: ").append(toIndentedString(head)).append("\n");
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
@@ -842,6 +970,7 @@ public class PullRequest implements Serializable {
     sb.append("    patchUrl: ").append(toIndentedString(patchUrl)).append("\n");
     sb.append("    pinOrder: ").append(toIndentedString(pinOrder)).append("\n");
     sb.append("    requestedReviewers: ").append(toIndentedString(requestedReviewers)).append("\n");
+    sb.append("    reviewComments: ").append(toIndentedString(reviewComments)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");

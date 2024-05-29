@@ -59,6 +59,7 @@ Name | Type | Description | Notes
 **sshUrl** | **String** |  |  [optional]
 **starsCount** | **Long** |  |  [optional]
 **template** | **Boolean** |  |  [optional]
+**topics** | **List&lt;String&gt;** |  |  [optional]
 **updatedAt** | [**Date**](Date.md) |  |  [optional]
 **url** | **String** |  |  [optional]
 **watchersCount** | **Long** |  |  [optional]

@@ -2238,7 +2238,8 @@ public interface RepositoryApi {
    * @param exclusive if &#x60;uid&#x60; is given, search only for repos that the user owns
    *     (optional)
    * @param sort sort repos by attribute. Supported values are \&quot;alpha\&quot;,
-   *     \&quot;created\&quot;, \&quot;updated\&quot;, \&quot;size\&quot;, and \&quot;id\&quot;.
+   *     \&quot;created\&quot;, \&quot;updated\&quot;, \&quot;size\&quot;, \&quot;git_size\&quot;,
+   *     \&quot;lfs_size\&quot;, \&quot;stars\&quot;, \&quot;forks\&quot; and \&quot;id\&quot;.
    *     Default is \&quot;alpha\&quot; (optional)
    * @param order sort order, either \&quot;asc\&quot; (ascending) or \&quot;desc\&quot;
    *     (descending). Default is \&quot;asc\&quot;, ignored if \&quot;sort\&quot; is not specified.

@@ -34,6 +34,7 @@ import org.gitnex.tea4j.v2.models.CreateReleaseOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateStatusOption;
 import org.gitnex.tea4j.v2.models.CreateTagOption;
+import org.gitnex.tea4j.v2.models.CreateTagProtectionOption;
 import org.gitnex.tea4j.v2.models.CreateVariableOption;
 import org.gitnex.tea4j.v2.models.CreateWikiPageOptions;
 import org.gitnex.tea4j.v2.models.DeleteFileOptions;
@@ -46,6 +47,7 @@ import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.EditPullRequestOption;
 import org.gitnex.tea4j.v2.models.EditReleaseOption;
 import org.gitnex.tea4j.v2.models.EditRepoOption;
+import org.gitnex.tea4j.v2.models.EditTagProtectionOption;
 import org.gitnex.tea4j.v2.models.FileDeleteResponse;
 import org.gitnex.tea4j.v2.models.FileResponse;
 import org.gitnex.tea4j.v2.models.FilesResponse;
@@ -77,6 +79,7 @@ import org.gitnex.tea4j.v2.models.SearchResults;
 import org.gitnex.tea4j.v2.models.Secret;
 import org.gitnex.tea4j.v2.models.SubmitPullReviewOptions;
 import org.gitnex.tea4j.v2.models.Tag;
+import org.gitnex.tea4j.v2.models.TagProtection;
 import org.gitnex.tea4j.v2.models.Team;
 import org.gitnex.tea4j.v2.models.TopicName;
 import org.gitnex.tea4j.v2.models.TopicResponse;
@@ -671,6 +674,21 @@ public interface RepositoryApi {
       @retrofit2.http.Body CreateTagOption body);
 
   /**
+   * Create a tag protections for a repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param body (optional)
+   * @return Call&lt;TagProtection&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/tag_protections")
+  Call<TagProtection> repoCreateTagProtection(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Body CreateTagProtectionOption body);
+
+  /**
    * Create a wiki page
    *
    * @param owner owner of the repo (required)
@@ -914,6 +932,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("tag") String tag);
 
   /**
+   * Delete a specific tag protection for the repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of protected tag (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/tag_protections/{id}")
+  Call<Void> repoDeleteTagProtection(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Integer id);
+
+  /**
    * Delete a team from a repository
    *
    * @param owner owner of the repo (required)
@@ -1128,6 +1160,23 @@ public interface RepositoryApi {
       @retrofit2.http.Path("id") Long id,
       @retrofit2.http.Path("attachment_id") Long attachmentId,
       @retrofit2.http.Body EditAttachmentOptions body);
+
+  /**
+   * Edit a tag protections for a repository. Only fields that are set will be changed
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of protected tag (required)
+   * @param body (optional)
+   * @return Call&lt;TagProtection&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("repos/{owner}/{repo}/tag_protections/{id}")
+  Call<TagProtection> repoEditTagProtection(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Integer id,
+      @retrofit2.http.Body EditTagProtectionOption body);
 
   /**
    * Edit a wiki page
@@ -1713,6 +1762,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("tag") String tag);
 
   /**
+   * Get a specific tag protection for the repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the tag protect to get (required)
+   * @return Call&lt;TagProtection&gt;
+   */
+  @GET("repos/{owner}/{repo}/tag_protections/{id}")
+  Call<TagProtection> repoGetTagProtection(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Integer id);
+
+  /**
    * Get a wiki page
    *
    * @param owner owner of the repo (required)
@@ -2097,6 +2160,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * List tag protections for a repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;List&lt;TagProtection&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/tag_protections")
+  Call<List<TagProtection>> repoListTagProtection(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
    * List a repository&#x27;s tags

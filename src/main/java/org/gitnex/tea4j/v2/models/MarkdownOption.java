@@ -40,11 +40,16 @@ public class MarkdownOption implements Serializable {
   }
 
   /**
-   * Context to render in: body
+   * URL path for rendering issue, media and file links Expected format:
+   * /subpath/{user}/{repo}/src/{branch, commit, tag}/{identifier/path}/{file/dir} in: body
    *
    * @return context
    */
-  @Schema(description = "Context to render  in: body")
+  @Schema(
+      description =
+          "URL path for rendering issue, media and file links Expected format:"
+              + " /subpath/{user}/{repo}/src/{branch, commit, tag}/{identifier/path}/{file/dir} "
+              + " in: body")
   public String getContext() {
     return context;
   }

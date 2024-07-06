@@ -45,6 +45,12 @@ public class EditBranchProtectionOption implements Serializable {
   @SerializedName("enable_approvals_whitelist")
   private Boolean enableApprovalsWhitelist = null;
 
+  @SerializedName("enable_force_push")
+  private Boolean enableForcePush = null;
+
+  @SerializedName("enable_force_push_allowlist")
+  private Boolean enableForcePushAllowlist = null;
+
   @SerializedName("enable_merge_whitelist")
   private Boolean enableMergeWhitelist = null;
 
@@ -56,6 +62,15 @@ public class EditBranchProtectionOption implements Serializable {
 
   @SerializedName("enable_status_check")
   private Boolean enableStatusCheck = null;
+
+  @SerializedName("force_push_allowlist_deploy_keys")
+  private Boolean forcePushAllowlistDeployKeys = null;
+
+  @SerializedName("force_push_allowlist_teams")
+  private List<String> forcePushAllowlistTeams = null;
+
+  @SerializedName("force_push_allowlist_usernames")
+  private List<String> forcePushAllowlistUsernames = null;
 
   @SerializedName("ignore_stale_approvals")
   private Boolean ignoreStaleApprovals = null;
@@ -243,6 +258,44 @@ public class EditBranchProtectionOption implements Serializable {
     this.enableApprovalsWhitelist = enableApprovalsWhitelist;
   }
 
+  public EditBranchProtectionOption enableForcePush(Boolean enableForcePush) {
+    this.enableForcePush = enableForcePush;
+    return this;
+  }
+
+  /**
+   * Get enableForcePush
+   *
+   * @return enableForcePush
+   */
+  @Schema(description = "")
+  public Boolean isEnableForcePush() {
+    return enableForcePush;
+  }
+
+  public void setEnableForcePush(Boolean enableForcePush) {
+    this.enableForcePush = enableForcePush;
+  }
+
+  public EditBranchProtectionOption enableForcePushAllowlist(Boolean enableForcePushAllowlist) {
+    this.enableForcePushAllowlist = enableForcePushAllowlist;
+    return this;
+  }
+
+  /**
+   * Get enableForcePushAllowlist
+   *
+   * @return enableForcePushAllowlist
+   */
+  @Schema(description = "")
+  public Boolean isEnableForcePushAllowlist() {
+    return enableForcePushAllowlist;
+  }
+
+  public void setEnableForcePushAllowlist(Boolean enableForcePushAllowlist) {
+    this.enableForcePushAllowlist = enableForcePushAllowlist;
+  }
+
   public EditBranchProtectionOption enableMergeWhitelist(Boolean enableMergeWhitelist) {
     this.enableMergeWhitelist = enableMergeWhitelist;
     return this;
@@ -317,6 +370,83 @@ public class EditBranchProtectionOption implements Serializable {
 
   public void setEnableStatusCheck(Boolean enableStatusCheck) {
     this.enableStatusCheck = enableStatusCheck;
+  }
+
+  public EditBranchProtectionOption forcePushAllowlistDeployKeys(
+      Boolean forcePushAllowlistDeployKeys) {
+    this.forcePushAllowlistDeployKeys = forcePushAllowlistDeployKeys;
+    return this;
+  }
+
+  /**
+   * Get forcePushAllowlistDeployKeys
+   *
+   * @return forcePushAllowlistDeployKeys
+   */
+  @Schema(description = "")
+  public Boolean isForcePushAllowlistDeployKeys() {
+    return forcePushAllowlistDeployKeys;
+  }
+
+  public void setForcePushAllowlistDeployKeys(Boolean forcePushAllowlistDeployKeys) {
+    this.forcePushAllowlistDeployKeys = forcePushAllowlistDeployKeys;
+  }
+
+  public EditBranchProtectionOption forcePushAllowlistTeams(List<String> forcePushAllowlistTeams) {
+    this.forcePushAllowlistTeams = forcePushAllowlistTeams;
+    return this;
+  }
+
+  public EditBranchProtectionOption addForcePushAllowlistTeamsItem(
+      String forcePushAllowlistTeamsItem) {
+    if (this.forcePushAllowlistTeams == null) {
+      this.forcePushAllowlistTeams = new ArrayList<>();
+    }
+    this.forcePushAllowlistTeams.add(forcePushAllowlistTeamsItem);
+    return this;
+  }
+
+  /**
+   * Get forcePushAllowlistTeams
+   *
+   * @return forcePushAllowlistTeams
+   */
+  @Schema(description = "")
+  public List<String> getForcePushAllowlistTeams() {
+    return forcePushAllowlistTeams;
+  }
+
+  public void setForcePushAllowlistTeams(List<String> forcePushAllowlistTeams) {
+    this.forcePushAllowlistTeams = forcePushAllowlistTeams;
+  }
+
+  public EditBranchProtectionOption forcePushAllowlistUsernames(
+      List<String> forcePushAllowlistUsernames) {
+    this.forcePushAllowlistUsernames = forcePushAllowlistUsernames;
+    return this;
+  }
+
+  public EditBranchProtectionOption addForcePushAllowlistUsernamesItem(
+      String forcePushAllowlistUsernamesItem) {
+    if (this.forcePushAllowlistUsernames == null) {
+      this.forcePushAllowlistUsernames = new ArrayList<>();
+    }
+    this.forcePushAllowlistUsernames.add(forcePushAllowlistUsernamesItem);
+    return this;
+  }
+
+  /**
+   * Get forcePushAllowlistUsernames
+   *
+   * @return forcePushAllowlistUsernames
+   */
+  @Schema(description = "")
+  public List<String> getForcePushAllowlistUsernames() {
+    return forcePushAllowlistUsernames;
+  }
+
+  public void setForcePushAllowlistUsernames(List<String> forcePushAllowlistUsernames) {
+    this.forcePushAllowlistUsernames = forcePushAllowlistUsernames;
   }
 
   public EditBranchProtectionOption ignoreStaleApprovals(Boolean ignoreStaleApprovals) {
@@ -594,11 +724,22 @@ public class EditBranchProtectionOption implements Serializable {
             this.dismissStaleApprovals, editBranchProtectionOption.dismissStaleApprovals)
         && Objects.equals(
             this.enableApprovalsWhitelist, editBranchProtectionOption.enableApprovalsWhitelist)
+        && Objects.equals(this.enableForcePush, editBranchProtectionOption.enableForcePush)
+        && Objects.equals(
+            this.enableForcePushAllowlist, editBranchProtectionOption.enableForcePushAllowlist)
         && Objects.equals(
             this.enableMergeWhitelist, editBranchProtectionOption.enableMergeWhitelist)
         && Objects.equals(this.enablePush, editBranchProtectionOption.enablePush)
         && Objects.equals(this.enablePushWhitelist, editBranchProtectionOption.enablePushWhitelist)
         && Objects.equals(this.enableStatusCheck, editBranchProtectionOption.enableStatusCheck)
+        && Objects.equals(
+            this.forcePushAllowlistDeployKeys,
+            editBranchProtectionOption.forcePushAllowlistDeployKeys)
+        && Objects.equals(
+            this.forcePushAllowlistTeams, editBranchProtectionOption.forcePushAllowlistTeams)
+        && Objects.equals(
+            this.forcePushAllowlistUsernames,
+            editBranchProtectionOption.forcePushAllowlistUsernames)
         && Objects.equals(
             this.ignoreStaleApprovals, editBranchProtectionOption.ignoreStaleApprovals)
         && Objects.equals(this.mergeWhitelistTeams, editBranchProtectionOption.mergeWhitelistTeams)
@@ -629,10 +770,15 @@ public class EditBranchProtectionOption implements Serializable {
         blockOnRejectedReviews,
         dismissStaleApprovals,
         enableApprovalsWhitelist,
+        enableForcePush,
+        enableForcePushAllowlist,
         enableMergeWhitelist,
         enablePush,
         enablePushWhitelist,
         enableStatusCheck,
+        forcePushAllowlistDeployKeys,
+        forcePushAllowlistTeams,
+        forcePushAllowlistUsernames,
         ignoreStaleApprovals,
         mergeWhitelistTeams,
         mergeWhitelistUsernames,
@@ -672,6 +818,10 @@ public class EditBranchProtectionOption implements Serializable {
     sb.append("    enableApprovalsWhitelist: ")
         .append(toIndentedString(enableApprovalsWhitelist))
         .append("\n");
+    sb.append("    enableForcePush: ").append(toIndentedString(enableForcePush)).append("\n");
+    sb.append("    enableForcePushAllowlist: ")
+        .append(toIndentedString(enableForcePushAllowlist))
+        .append("\n");
     sb.append("    enableMergeWhitelist: ")
         .append(toIndentedString(enableMergeWhitelist))
         .append("\n");
@@ -680,6 +830,15 @@ public class EditBranchProtectionOption implements Serializable {
         .append(toIndentedString(enablePushWhitelist))
         .append("\n");
     sb.append("    enableStatusCheck: ").append(toIndentedString(enableStatusCheck)).append("\n");
+    sb.append("    forcePushAllowlistDeployKeys: ")
+        .append(toIndentedString(forcePushAllowlistDeployKeys))
+        .append("\n");
+    sb.append("    forcePushAllowlistTeams: ")
+        .append(toIndentedString(forcePushAllowlistTeams))
+        .append("\n");
+    sb.append("    forcePushAllowlistUsernames: ")
+        .append(toIndentedString(forcePushAllowlistUsernames))
+        .append("\n");
     sb.append("    ignoreStaleApprovals: ")
         .append(toIndentedString(ignoreStaleApprovals))
         .append("\n");

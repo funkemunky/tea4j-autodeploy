@@ -34,6 +34,9 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
   @SerializedName("redirect_uris")
   private List<String> redirectUris = null;
 
+  @SerializedName("skip_secondary_authorization")
+  private Boolean skipSecondaryAuthorization = null;
+
   public CreateOAuth2ApplicationOptions confidentialClient(Boolean confidentialClient) {
     this.confidentialClient = confidentialClient;
     return this;
@@ -99,6 +102,26 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
     this.redirectUris = redirectUris;
   }
 
+  public CreateOAuth2ApplicationOptions skipSecondaryAuthorization(
+      Boolean skipSecondaryAuthorization) {
+    this.skipSecondaryAuthorization = skipSecondaryAuthorization;
+    return this;
+  }
+
+  /**
+   * Get skipSecondaryAuthorization
+   *
+   * @return skipSecondaryAuthorization
+   */
+  @Schema(description = "")
+  public Boolean isSkipSecondaryAuthorization() {
+    return skipSecondaryAuthorization;
+  }
+
+  public void setSkipSecondaryAuthorization(Boolean skipSecondaryAuthorization) {
+    this.skipSecondaryAuthorization = skipSecondaryAuthorization;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -112,12 +135,15 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
     return Objects.equals(
             this.confidentialClient, createOAuth2ApplicationOptions.confidentialClient)
         && Objects.equals(this.name, createOAuth2ApplicationOptions.name)
-        && Objects.equals(this.redirectUris, createOAuth2ApplicationOptions.redirectUris);
+        && Objects.equals(this.redirectUris, createOAuth2ApplicationOptions.redirectUris)
+        && Objects.equals(
+            this.skipSecondaryAuthorization,
+            createOAuth2ApplicationOptions.skipSecondaryAuthorization);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(confidentialClient, name, redirectUris);
+    return Objects.hash(confidentialClient, name, redirectUris, skipSecondaryAuthorization);
   }
 
   @Override
@@ -128,6 +154,9 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
     sb.append("    confidentialClient: ").append(toIndentedString(confidentialClient)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    redirectUris: ").append(toIndentedString(redirectUris)).append("\n");
+    sb.append("    skipSecondaryAuthorization: ")
+        .append(toIndentedString(skipSecondaryAuthorization))
+        .append("\n");
     sb.append("}");
     return sb.toString();
   }

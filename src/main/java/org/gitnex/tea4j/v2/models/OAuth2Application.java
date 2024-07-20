@@ -45,6 +45,9 @@ public class OAuth2Application implements Serializable {
   @SerializedName("redirect_uris")
   private List<String> redirectUris = null;
 
+  @SerializedName("skip_secondary_authorization")
+  private Boolean skipSecondaryAuthorization = null;
+
   public OAuth2Application clientId(String clientId) {
     this.clientId = clientId;
     return this;
@@ -186,6 +189,25 @@ public class OAuth2Application implements Serializable {
     this.redirectUris = redirectUris;
   }
 
+  public OAuth2Application skipSecondaryAuthorization(Boolean skipSecondaryAuthorization) {
+    this.skipSecondaryAuthorization = skipSecondaryAuthorization;
+    return this;
+  }
+
+  /**
+   * Get skipSecondaryAuthorization
+   *
+   * @return skipSecondaryAuthorization
+   */
+  @Schema(description = "")
+  public Boolean isSkipSecondaryAuthorization() {
+    return skipSecondaryAuthorization;
+  }
+
+  public void setSkipSecondaryAuthorization(Boolean skipSecondaryAuthorization) {
+    this.skipSecondaryAuthorization = skipSecondaryAuthorization;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -201,13 +223,22 @@ public class OAuth2Application implements Serializable {
         && Objects.equals(this.created, oauth2Application.created)
         && Objects.equals(this.id, oauth2Application.id)
         && Objects.equals(this.name, oauth2Application.name)
-        && Objects.equals(this.redirectUris, oauth2Application.redirectUris);
+        && Objects.equals(this.redirectUris, oauth2Application.redirectUris)
+        && Objects.equals(
+            this.skipSecondaryAuthorization, oauth2Application.skipSecondaryAuthorization);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        clientId, clientSecret, confidentialClient, created, id, name, redirectUris);
+        clientId,
+        clientSecret,
+        confidentialClient,
+        created,
+        id,
+        name,
+        redirectUris,
+        skipSecondaryAuthorization);
   }
 
   @Override
@@ -222,6 +253,9 @@ public class OAuth2Application implements Serializable {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    redirectUris: ").append(toIndentedString(redirectUris)).append("\n");
+    sb.append("    skipSecondaryAuthorization: ")
+        .append(toIndentedString(skipSecondaryAuthorization))
+        .append("\n");
     sb.append("}");
     return sb.toString();
   }

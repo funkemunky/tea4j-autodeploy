@@ -9266,7 +9266,7 @@ Name | Type | Description  | Notes
 
 <a name="repoGetRawFile"></a>
 # **repoGetRawFile**
-> Void repoGetRawFile(owner, repo, filepath, ref)
+> File repoGetRawFile(owner, repo, filepath, ref)
 
 Get a file from a repository
 
@@ -9327,7 +9327,7 @@ String repo = "repo_example"; // String | name of the repo
 String filepath = "filepath_example"; // String | filepath of the file to get
 String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
 try {
-    Void result = apiInstance.repoGetRawFile(owner, repo, filepath, ref);
+    File result = apiInstance.repoGetRawFile(owner, repo, filepath, ref);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetRawFile");
@@ -9346,7 +9346,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Void**](.md)
+[**File**](File.md)
 
 ### Authorization
 
@@ -9355,11 +9355,11 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/octet-stream
 
 <a name="repoGetRawFileOrLFS"></a>
 # **repoGetRawFileOrLFS**
-> Void repoGetRawFileOrLFS(owner, repo, filepath, ref)
+> File repoGetRawFileOrLFS(owner, repo, filepath, ref)
 
 Get a file or it&#x27;s LFS object from a repository
 
@@ -9420,7 +9420,7 @@ String repo = "repo_example"; // String | name of the repo
 String filepath = "filepath_example"; // String | filepath of the file to get
 String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
 try {
-    Void result = apiInstance.repoGetRawFileOrLFS(owner, repo, filepath, ref);
+    File result = apiInstance.repoGetRawFileOrLFS(owner, repo, filepath, ref);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetRawFileOrLFS");
@@ -9439,7 +9439,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Void**](.md)
+[**File**](File.md)
 
 ### Authorization
 
@@ -9448,7 +9448,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/octet-stream
 
 <a name="repoGetRelease"></a>
 # **repoGetRelease**

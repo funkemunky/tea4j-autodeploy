@@ -1721,7 +1721,7 @@ public interface RepositoryApi {
    * @param repo name of the repo (required)
    * @return Call&lt;Void&gt;
    */
-  @GET("repos/{owner}/{repo}/runners/registration-token")
+  @GET("repos/{owner}/{repo}/actions/runners/registration-token")
   Call<Void> repoGetRunnerRegistrationToken(
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 

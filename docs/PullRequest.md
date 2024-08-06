@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **patchUrl** | **String** |  |  [optional]
 **pinOrder** | **Long** |  |  [optional]
 **requestedReviewers** | [**List&lt;User&gt;**](User.md) |  |  [optional]
+**requestedReviewersTeams** | [**List&lt;Team&gt;**](Team.md) |  |  [optional]
 **reviewComments** | **Long** | number of review comments made on the diff of a PR review (not including comments on commits or issues in a PR) |  [optional]
 **state** | **String** |  |  [optional]
 **title** | **String** |  |  [optional]

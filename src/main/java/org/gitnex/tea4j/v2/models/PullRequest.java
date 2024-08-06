@@ -115,6 +115,9 @@ public class PullRequest implements Serializable {
   @SerializedName("requested_reviewers")
   private List<User> requestedReviewers = null;
 
+  @SerializedName("requested_reviewers_teams")
+  private List<Team> requestedReviewersTeams = null;
+
   @SerializedName("review_comments")
   private Long reviewComments = null;
 
@@ -727,6 +730,33 @@ public class PullRequest implements Serializable {
     this.requestedReviewers = requestedReviewers;
   }
 
+  public PullRequest requestedReviewersTeams(List<Team> requestedReviewersTeams) {
+    this.requestedReviewersTeams = requestedReviewersTeams;
+    return this;
+  }
+
+  public PullRequest addRequestedReviewersTeamsItem(Team requestedReviewersTeamsItem) {
+    if (this.requestedReviewersTeams == null) {
+      this.requestedReviewersTeams = new ArrayList<>();
+    }
+    this.requestedReviewersTeams.add(requestedReviewersTeamsItem);
+    return this;
+  }
+
+  /**
+   * Get requestedReviewersTeams
+   *
+   * @return requestedReviewersTeams
+   */
+  @Schema(description = "")
+  public List<Team> getRequestedReviewersTeams() {
+    return requestedReviewersTeams;
+  }
+
+  public void setRequestedReviewersTeams(List<Team> requestedReviewersTeams) {
+    this.requestedReviewersTeams = requestedReviewersTeams;
+  }
+
   public PullRequest reviewComments(Long reviewComments) {
     this.reviewComments = reviewComments;
     return this;
@@ -884,6 +914,7 @@ public class PullRequest implements Serializable {
         && Objects.equals(this.patchUrl, pullRequest.patchUrl)
         && Objects.equals(this.pinOrder, pullRequest.pinOrder)
         && Objects.equals(this.requestedReviewers, pullRequest.requestedReviewers)
+        && Objects.equals(this.requestedReviewersTeams, pullRequest.requestedReviewersTeams)
         && Objects.equals(this.reviewComments, pullRequest.reviewComments)
         && Objects.equals(this.state, pullRequest.state)
         && Objects.equals(this.title, pullRequest.title)
@@ -925,6 +956,7 @@ public class PullRequest implements Serializable {
         patchUrl,
         pinOrder,
         requestedReviewers,
+        requestedReviewersTeams,
         reviewComments,
         state,
         title,
@@ -970,6 +1002,9 @@ public class PullRequest implements Serializable {
     sb.append("    patchUrl: ").append(toIndentedString(patchUrl)).append("\n");
     sb.append("    pinOrder: ").append(toIndentedString(pinOrder)).append("\n");
     sb.append("    requestedReviewers: ").append(toIndentedString(requestedReviewers)).append("\n");
+    sb.append("    requestedReviewersTeams: ")
+        .append(toIndentedString(requestedReviewersTeams))
+        .append("\n");
     sb.append("    reviewComments: ").append(toIndentedString(reviewComments)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");

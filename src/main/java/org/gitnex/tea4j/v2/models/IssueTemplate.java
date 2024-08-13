@@ -27,6 +27,9 @@ public class IssueTemplate implements Serializable {
   @SerializedName("about")
   private String about = null;
 
+  @SerializedName("assignees")
+  private IssueTemplateStringSlice assignees = null;
+
   @SerializedName("body")
   private List<IssueFormField> body = null;
 
@@ -37,7 +40,7 @@ public class IssueTemplate implements Serializable {
   private String fileName = null;
 
   @SerializedName("labels")
-  private IssueTemplateLabels labels = null;
+  private IssueTemplateStringSlice labels = null;
 
   @SerializedName("name")
   private String name = null;
@@ -65,6 +68,25 @@ public class IssueTemplate implements Serializable {
 
   public void setAbout(String about) {
     this.about = about;
+  }
+
+  public IssueTemplate assignees(IssueTemplateStringSlice assignees) {
+    this.assignees = assignees;
+    return this;
+  }
+
+  /**
+   * Get assignees
+   *
+   * @return assignees
+   */
+  @Schema(description = "")
+  public IssueTemplateStringSlice getAssignees() {
+    return assignees;
+  }
+
+  public void setAssignees(IssueTemplateStringSlice assignees) {
+    this.assignees = assignees;
   }
 
   public IssueTemplate body(List<IssueFormField> body) {
@@ -132,7 +154,7 @@ public class IssueTemplate implements Serializable {
     this.fileName = fileName;
   }
 
-  public IssueTemplate labels(IssueTemplateLabels labels) {
+  public IssueTemplate labels(IssueTemplateStringSlice labels) {
     this.labels = labels;
     return this;
   }
@@ -143,11 +165,11 @@ public class IssueTemplate implements Serializable {
    * @return labels
    */
   @Schema(description = "")
-  public IssueTemplateLabels getLabels() {
+  public IssueTemplateStringSlice getLabels() {
     return labels;
   }
 
-  public void setLabels(IssueTemplateLabels labels) {
+  public void setLabels(IssueTemplateStringSlice labels) {
     this.labels = labels;
   }
 
@@ -218,6 +240,7 @@ public class IssueTemplate implements Serializable {
     }
     IssueTemplate issueTemplate = (IssueTemplate) o;
     return Objects.equals(this.about, issueTemplate.about)
+        && Objects.equals(this.assignees, issueTemplate.assignees)
         && Objects.equals(this.body, issueTemplate.body)
         && Objects.equals(this.content, issueTemplate.content)
         && Objects.equals(this.fileName, issueTemplate.fileName)
@@ -229,7 +252,7 @@ public class IssueTemplate implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(about, body, content, fileName, labels, name, ref, title);
+    return Objects.hash(about, assignees, body, content, fileName, labels, name, ref, title);
   }
 
   @Override
@@ -238,6 +261,7 @@ public class IssueTemplate implements Serializable {
     sb.append("class IssueTemplate {\n");
 
     sb.append("    about: ").append(toIndentedString(about)).append("\n");
+    sb.append("    assignees: ").append(toIndentedString(assignees)).append("\n");
     sb.append("    body: ").append(toIndentedString(body)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    fileName: ").append(toIndentedString(fileName)).append("\n");

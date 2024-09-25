@@ -1320,7 +1320,7 @@ public interface RepositoryApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
-   * Get the pull request of the commit
+   * Get the merged pull request of the commit
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)

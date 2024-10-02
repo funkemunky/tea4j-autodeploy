@@ -1470,6 +1470,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
+   * Get repo licenses
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;List&lt;String&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/licenses")
+  Call<List<String>> repoGetLicenses(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
    * Get a note corresponding to a single commit from a repository
    *
    * @param owner owner of the repo (required)

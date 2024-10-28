@@ -5,6 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **approvalsWhitelistTeams** | **List&lt;String&gt;** |  |  [optional]
 **approvalsWhitelistUsername** | **List&lt;String&gt;** |  |  [optional]
+**blockAdminMergeOverride** | **Boolean** |  |  [optional]
 **blockOnOfficialReviewRequests** | **Boolean** |  |  [optional]
 **blockOnOutdatedBranch** | **Boolean** |  |  [optional]
 **blockOnRejectedReviews** | **Boolean** |  |  [optional]

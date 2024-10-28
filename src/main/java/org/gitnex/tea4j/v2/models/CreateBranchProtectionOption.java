@@ -30,6 +30,9 @@ public class CreateBranchProtectionOption implements Serializable {
   @SerializedName("approvals_whitelist_username")
   private List<String> approvalsWhitelistUsername = null;
 
+  @SerializedName("block_admin_merge_override")
+  private Boolean blockAdminMergeOverride = null;
+
   @SerializedName("block_on_official_review_requests")
   private Boolean blockOnOfficialReviewRequests = null;
 
@@ -167,6 +170,25 @@ public class CreateBranchProtectionOption implements Serializable {
 
   public void setApprovalsWhitelistUsername(List<String> approvalsWhitelistUsername) {
     this.approvalsWhitelistUsername = approvalsWhitelistUsername;
+  }
+
+  public CreateBranchProtectionOption blockAdminMergeOverride(Boolean blockAdminMergeOverride) {
+    this.blockAdminMergeOverride = blockAdminMergeOverride;
+    return this;
+  }
+
+  /**
+   * Get blockAdminMergeOverride
+   *
+   * @return blockAdminMergeOverride
+   */
+  @Schema(description = "")
+  public Boolean isBlockAdminMergeOverride() {
+    return blockAdminMergeOverride;
+  }
+
+  public void setBlockAdminMergeOverride(Boolean blockAdminMergeOverride) {
+    this.blockAdminMergeOverride = blockAdminMergeOverride;
   }
 
   public CreateBranchProtectionOption blockOnOfficialReviewRequests(
@@ -762,6 +784,8 @@ public class CreateBranchProtectionOption implements Serializable {
             this.approvalsWhitelistUsername,
             createBranchProtectionOption.approvalsWhitelistUsername)
         && Objects.equals(
+            this.blockAdminMergeOverride, createBranchProtectionOption.blockAdminMergeOverride)
+        && Objects.equals(
             this.blockOnOfficialReviewRequests,
             createBranchProtectionOption.blockOnOfficialReviewRequests)
         && Objects.equals(
@@ -818,6 +842,7 @@ public class CreateBranchProtectionOption implements Serializable {
     return Objects.hash(
         approvalsWhitelistTeams,
         approvalsWhitelistUsername,
+        blockAdminMergeOverride,
         blockOnOfficialReviewRequests,
         blockOnOutdatedBranch,
         blockOnRejectedReviews,
@@ -857,6 +882,9 @@ public class CreateBranchProtectionOption implements Serializable {
         .append("\n");
     sb.append("    approvalsWhitelistUsername: ")
         .append(toIndentedString(approvalsWhitelistUsername))
+        .append("\n");
+    sb.append("    blockAdminMergeOverride: ")
+        .append(toIndentedString(blockAdminMergeOverride))
         .append("\n");
     sb.append("    blockOnOfficialReviewRequests: ")
         .append(toIndentedString(blockOnOfficialReviewRequests))

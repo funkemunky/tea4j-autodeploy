@@ -9414,8 +9414,8 @@ Token.setApiKey("YOUR API KEY");
 RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
-String filepath = "filepath_example"; // String | filepath of the file to get
-String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
+String filepath = "filepath_example"; // String | path of the file to get, it should be \"{ref}/{filepath}\". If there is no ref could be inferred, it will be treated as the default branch
+String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch
 try {
     File result = apiInstance.repoGetRawFile(owner, repo, filepath, ref);
     System.out.println(result);
@@ -9431,8 +9431,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
- **filepath** | **String**| filepath of the file to get |
- **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch (usually master) | [optional]
+ **filepath** | **String**| path of the file to get, it should be \&quot;{ref}/{filepath}\&quot;. If there is no ref could be inferred, it will be treated as the default branch |
+ **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch | [optional]
 
 ### Return type
 
@@ -9507,8 +9507,8 @@ Token.setApiKey("YOUR API KEY");
 RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
-String filepath = "filepath_example"; // String | filepath of the file to get
-String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch (usually master)
+String filepath = "filepath_example"; // String | path of the file to get, it should be \"{ref}/{filepath}\". If there is no ref could be inferred, it will be treated as the default branch
+String ref = "ref_example"; // String | The name of the commit/branch/tag. Default the repository’s default branch
 try {
     File result = apiInstance.repoGetRawFileOrLFS(owner, repo, filepath, ref);
     System.out.println(result);
@@ -9524,8 +9524,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
- **filepath** | **String**| filepath of the file to get |
- **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch (usually master) | [optional]
+ **filepath** | **String**| path of the file to get, it should be \&quot;{ref}/{filepath}\&quot;. If there is no ref could be inferred, it will be treated as the default branch |
+ **ref** | **String**| The name of the commit/branch/tag. Default the repository’s default branch | [optional]
 
 ### Return type
 

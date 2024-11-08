@@ -318,7 +318,7 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
-   * Add a collaborator to a repository
+   * Add or Update a collaborator to a repository
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)

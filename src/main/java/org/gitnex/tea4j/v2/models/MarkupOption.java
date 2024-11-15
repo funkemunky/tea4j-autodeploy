@@ -86,11 +86,11 @@ public class MarkupOption implements Serializable {
   }
 
   /**
-   * Mode to render (comment, gfm, markdown, file) in: body
+   * Mode to render (markdown, comment, wiki, file) in: body
    *
    * @return mode
    */
-  @Schema(description = "Mode to render (comment, gfm, markdown, file)  in: body")
+  @Schema(description = "Mode to render (markdown, comment, wiki, file)  in: body")
   public String getMode() {
     return mode;
   }
@@ -124,11 +124,11 @@ public class MarkupOption implements Serializable {
   }
 
   /**
-   * Is it a wiki page ? in: body
+   * Is it a wiki page? (use mode&#x3D;wiki instead) Deprecated: true in: body
    *
    * @return wiki
    */
-  @Schema(description = "Is it a wiki page ?  in: body")
+  @Schema(description = "Is it a wiki page? (use mode=wiki instead)  Deprecated: true in: body")
   public Boolean isWiki() {
     return wiki;
   }

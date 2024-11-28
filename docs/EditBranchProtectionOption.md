@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **ignoreStaleApprovals** | **Boolean** |  |  [optional]
 **mergeWhitelistTeams** | **List&lt;String&gt;** |  |  [optional]
 **mergeWhitelistUsernames** | **List&lt;String&gt;** |  |  [optional]
+**priority** | **Long** |  |  [optional]
 **protectedFilePatterns** | **String** |  |  [optional]
 **pushWhitelistDeployKeys** | **Boolean** |  |  [optional]
 **pushWhitelistTeams** | **List&lt;String&gt;** |  |  [optional]

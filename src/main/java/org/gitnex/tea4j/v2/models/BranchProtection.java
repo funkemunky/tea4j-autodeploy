@@ -91,6 +91,9 @@ public class BranchProtection implements Serializable {
   @SerializedName("merge_whitelist_usernames")
   private List<String> mergeWhitelistUsernames = null;
 
+  @SerializedName("priority")
+  private Long priority = null;
+
   @SerializedName("protected_file_patterns")
   private String protectedFilePatterns = null;
 
@@ -588,6 +591,25 @@ public class BranchProtection implements Serializable {
     this.mergeWhitelistUsernames = mergeWhitelistUsernames;
   }
 
+  public BranchProtection priority(Long priority) {
+    this.priority = priority;
+    return this;
+  }
+
+  /**
+   * Get priority
+   *
+   * @return priority
+   */
+  @Schema(description = "")
+  public Long getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Long priority) {
+    this.priority = priority;
+  }
+
   public BranchProtection protectedFilePatterns(String protectedFilePatterns) {
     this.protectedFilePatterns = protectedFilePatterns;
     return this;
@@ -837,6 +859,7 @@ public class BranchProtection implements Serializable {
         && Objects.equals(this.ignoreStaleApprovals, branchProtection.ignoreStaleApprovals)
         && Objects.equals(this.mergeWhitelistTeams, branchProtection.mergeWhitelistTeams)
         && Objects.equals(this.mergeWhitelistUsernames, branchProtection.mergeWhitelistUsernames)
+        && Objects.equals(this.priority, branchProtection.priority)
         && Objects.equals(this.protectedFilePatterns, branchProtection.protectedFilePatterns)
         && Objects.equals(this.pushWhitelistDeployKeys, branchProtection.pushWhitelistDeployKeys)
         && Objects.equals(this.pushWhitelistTeams, branchProtection.pushWhitelistTeams)
@@ -874,6 +897,7 @@ public class BranchProtection implements Serializable {
         ignoreStaleApprovals,
         mergeWhitelistTeams,
         mergeWhitelistUsernames,
+        priority,
         protectedFilePatterns,
         pushWhitelistDeployKeys,
         pushWhitelistTeams,
@@ -947,6 +971,7 @@ public class BranchProtection implements Serializable {
     sb.append("    mergeWhitelistUsernames: ")
         .append(toIndentedString(mergeWhitelistUsernames))
         .append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    protectedFilePatterns: ")
         .append(toIndentedString(protectedFilePatterns))
         .append("\n");

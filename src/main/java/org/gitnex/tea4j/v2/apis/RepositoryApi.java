@@ -86,6 +86,7 @@ import org.gitnex.tea4j.v2.models.TopicName;
 import org.gitnex.tea4j.v2.models.TopicResponse;
 import org.gitnex.tea4j.v2.models.TrackedTime;
 import org.gitnex.tea4j.v2.models.TransferRepoOption;
+import org.gitnex.tea4j.v2.models.UpdateBranchProtectionPriories;
 import org.gitnex.tea4j.v2.models.UpdateFileOptions;
 import org.gitnex.tea4j.v2.models.UpdateRepoAvatarOption;
 import org.gitnex.tea4j.v2.models.UpdateVariableOption;
@@ -2474,6 +2475,21 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Body UpdateRepoAvatarOption body);
+
+  /**
+   * Update the priorities of branch protections for a repository.
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/branch_protections/priority")
+  Call<Void> repoUpdateBranchProtectionPriories(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Body UpdateBranchProtectionPriories body);
 
   /**
    * Update a file in a repository

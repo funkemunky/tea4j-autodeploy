@@ -84,6 +84,9 @@ public class EditBranchProtectionOption implements Serializable {
   @SerializedName("merge_whitelist_usernames")
   private List<String> mergeWhitelistUsernames = null;
 
+  @SerializedName("priority")
+  private Long priority = null;
+
   @SerializedName("protected_file_patterns")
   private String protectedFilePatterns = null;
 
@@ -545,6 +548,25 @@ public class EditBranchProtectionOption implements Serializable {
     this.mergeWhitelistUsernames = mergeWhitelistUsernames;
   }
 
+  public EditBranchProtectionOption priority(Long priority) {
+    this.priority = priority;
+    return this;
+  }
+
+  /**
+   * Get priority
+   *
+   * @return priority
+   */
+  @Schema(description = "")
+  public Long getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Long priority) {
+    this.priority = priority;
+  }
+
   public EditBranchProtectionOption protectedFilePatterns(String protectedFilePatterns) {
     this.protectedFilePatterns = protectedFilePatterns;
     return this;
@@ -769,6 +791,7 @@ public class EditBranchProtectionOption implements Serializable {
         && Objects.equals(this.mergeWhitelistTeams, editBranchProtectionOption.mergeWhitelistTeams)
         && Objects.equals(
             this.mergeWhitelistUsernames, editBranchProtectionOption.mergeWhitelistUsernames)
+        && Objects.equals(this.priority, editBranchProtectionOption.priority)
         && Objects.equals(
             this.protectedFilePatterns, editBranchProtectionOption.protectedFilePatterns)
         && Objects.equals(
@@ -807,6 +830,7 @@ public class EditBranchProtectionOption implements Serializable {
         ignoreStaleApprovals,
         mergeWhitelistTeams,
         mergeWhitelistUsernames,
+        priority,
         protectedFilePatterns,
         pushWhitelistDeployKeys,
         pushWhitelistTeams,
@@ -876,6 +900,7 @@ public class EditBranchProtectionOption implements Serializable {
     sb.append("    mergeWhitelistUsernames: ")
         .append(toIndentedString(mergeWhitelistUsernames))
         .append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    protectedFilePatterns: ")
         .append(toIndentedString(protectedFilePatterns))
         .append("\n");

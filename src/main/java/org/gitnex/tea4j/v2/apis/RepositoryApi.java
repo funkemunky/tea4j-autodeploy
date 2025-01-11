@@ -63,6 +63,8 @@ import org.gitnex.tea4j.v2.models.IssueConfig;
 import org.gitnex.tea4j.v2.models.IssueConfigValidation;
 import org.gitnex.tea4j.v2.models.IssueTemplate;
 import org.gitnex.tea4j.v2.models.MergePullRequestOption;
+import org.gitnex.tea4j.v2.models.MergeUpstreamRequest;
+import org.gitnex.tea4j.v2.models.MergeUpstreamResponse;
 import org.gitnex.tea4j.v2.models.MigrateRepoOptions;
 import org.gitnex.tea4j.v2.models.NewIssuePinsAllowed;
 import org.gitnex.tea4j.v2.models.Note;
@@ -2249,6 +2251,21 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index,
       @retrofit2.http.Body MergePullRequestOption body);
+
+  /**
+   * Merge a branch from upstream
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param body (optional)
+   * @return Call&lt;MergeUpstreamResponse&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/merge-upstream")
+  Call<MergeUpstreamResponse> repoMergeUpstream(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Body MergeUpstreamRequest body);
 
   /**
    * Migrate a remote git repository

@@ -245,11 +245,14 @@ public interface AdminApi {
    *
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
+   * @param type system, default or both kinds of webhooks (optional, default to system)
    * @return Call&lt;List&lt;Hook&gt;&gt;
    */
   @GET("admin/hooks")
   Call<List<Hook>> adminListHooks(
-      @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit,
+      @retrofit2.http.Query("type") String type);
 
   /**
    * List a user&#x27;s badges

@@ -1797,7 +1797,7 @@ This endpoint does not need any parameter.
 
 <a name="adminListHooks"></a>
 # **adminListHooks**
-> List&lt;Hook&gt; adminListHooks(page, limit)
+> List&lt;Hook&gt; adminListHooks(page, limit, type)
 
 List system&#x27;s webhooks
 
@@ -1855,8 +1855,9 @@ Token.setApiKey("YOUR API KEY");
 AdminApi apiInstance = new AdminApi();
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
+String type = "system"; // String | system, default or both kinds of webhooks
 try {
-    List<Hook> result = apiInstance.adminListHooks(page, limit);
+    List<Hook> result = apiInstance.adminListHooks(page, limit, type);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling AdminApi#adminListHooks");
@@ -1870,6 +1871,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
+ **type** | **String**| system, default or both kinds of webhooks | [optional] [default to system] [enum: system, default, all]
 
 ### Return type
 

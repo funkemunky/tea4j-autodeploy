@@ -33,6 +33,9 @@ public class Repository implements Serializable {
   @SerializedName("allow_fast_forward_only_merge")
   private Boolean allowFastForwardOnlyMerge = null;
 
+  @SerializedName("allow_manual_merge")
+  private Boolean allowManualMerge = null;
+
   @SerializedName("allow_merge_commits")
   private Boolean allowMergeCommits = null;
 
@@ -53,6 +56,9 @@ public class Repository implements Serializable {
 
   @SerializedName("archived_at")
   private Date archivedAt = null;
+
+  @SerializedName("autodetect_manual_merge")
+  private Boolean autodetectManualMerge = null;
 
   @SerializedName("avatar_url")
   private String avatarUrl = null;
@@ -280,6 +286,25 @@ public class Repository implements Serializable {
     this.allowFastForwardOnlyMerge = allowFastForwardOnlyMerge;
   }
 
+  public Repository allowManualMerge(Boolean allowManualMerge) {
+    this.allowManualMerge = allowManualMerge;
+    return this;
+  }
+
+  /**
+   * Get allowManualMerge
+   *
+   * @return allowManualMerge
+   */
+  @Schema(description = "")
+  public Boolean isAllowManualMerge() {
+    return allowManualMerge;
+  }
+
+  public void setAllowManualMerge(Boolean allowManualMerge) {
+    this.allowManualMerge = allowManualMerge;
+  }
+
   public Repository allowMergeCommits(Boolean allowMergeCommits) {
     this.allowMergeCommits = allowMergeCommits;
     return this;
@@ -411,6 +436,25 @@ public class Repository implements Serializable {
 
   public void setArchivedAt(Date archivedAt) {
     this.archivedAt = archivedAt;
+  }
+
+  public Repository autodetectManualMerge(Boolean autodetectManualMerge) {
+    this.autodetectManualMerge = autodetectManualMerge;
+    return this;
+  }
+
+  /**
+   * Get autodetectManualMerge
+   *
+   * @return autodetectManualMerge
+   */
+  @Schema(description = "")
+  public Boolean isAutodetectManualMerge() {
+    return autodetectManualMerge;
+  }
+
+  public void setAutodetectManualMerge(Boolean autodetectManualMerge) {
+    this.autodetectManualMerge = autodetectManualMerge;
   }
 
   public Repository avatarUrl(String avatarUrl) {
@@ -1465,6 +1509,7 @@ public class Repository implements Serializable {
     }
     Repository repository = (Repository) o;
     return Objects.equals(this.allowFastForwardOnlyMerge, repository.allowFastForwardOnlyMerge)
+        && Objects.equals(this.allowManualMerge, repository.allowManualMerge)
         && Objects.equals(this.allowMergeCommits, repository.allowMergeCommits)
         && Objects.equals(this.allowRebase, repository.allowRebase)
         && Objects.equals(this.allowRebaseExplicit, repository.allowRebaseExplicit)
@@ -1472,6 +1517,7 @@ public class Repository implements Serializable {
         && Objects.equals(this.allowSquashMerge, repository.allowSquashMerge)
         && Objects.equals(this.archived, repository.archived)
         && Objects.equals(this.archivedAt, repository.archivedAt)
+        && Objects.equals(this.autodetectManualMerge, repository.autodetectManualMerge)
         && Objects.equals(this.avatarUrl, repository.avatarUrl)
         && Objects.equals(this.cloneUrl, repository.cloneUrl)
         && Objects.equals(this.createdAt, repository.createdAt)
@@ -1533,6 +1579,7 @@ public class Repository implements Serializable {
   public int hashCode() {
     return Objects.hash(
         allowFastForwardOnlyMerge,
+        allowManualMerge,
         allowMergeCommits,
         allowRebase,
         allowRebaseExplicit,
@@ -1540,6 +1587,7 @@ public class Repository implements Serializable {
         allowSquashMerge,
         archived,
         archivedAt,
+        autodetectManualMerge,
         avatarUrl,
         cloneUrl,
         createdAt,
@@ -1604,6 +1652,7 @@ public class Repository implements Serializable {
     sb.append("    allowFastForwardOnlyMerge: ")
         .append(toIndentedString(allowFastForwardOnlyMerge))
         .append("\n");
+    sb.append("    allowManualMerge: ").append(toIndentedString(allowManualMerge)).append("\n");
     sb.append("    allowMergeCommits: ").append(toIndentedString(allowMergeCommits)).append("\n");
     sb.append("    allowRebase: ").append(toIndentedString(allowRebase)).append("\n");
     sb.append("    allowRebaseExplicit: ")
@@ -1613,6 +1662,9 @@ public class Repository implements Serializable {
     sb.append("    allowSquashMerge: ").append(toIndentedString(allowSquashMerge)).append("\n");
     sb.append("    archived: ").append(toIndentedString(archived)).append("\n");
     sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
+    sb.append("    autodetectManualMerge: ")
+        .append(toIndentedString(autodetectManualMerge))
+        .append("\n");
     sb.append("    avatarUrl: ").append(toIndentedString(avatarUrl)).append("\n");
     sb.append("    cloneUrl: ").append(toIndentedString(cloneUrl)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

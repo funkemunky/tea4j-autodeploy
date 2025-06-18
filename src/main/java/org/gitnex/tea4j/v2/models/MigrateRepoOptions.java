@@ -99,7 +99,8 @@ public class MigrateRepoOptions implements Serializable {
     GOGS("gogs"),
     ONEDEV("onedev"),
     GITBUCKET("gitbucket"),
-    CODEBASE("codebase");
+    CODEBASE("codebase"),
+    CODECOMMIT("codecommit");
 
     private String value;
 

@@ -93,6 +93,14 @@ public interface AdminApi {
       @retrofit2.http.Body CreateRepoOption body, @retrofit2.http.Path("username") String username);
 
   /**
+   * Get an global actions runner registration token
+   *
+   * @return Call&lt;Void&gt;
+   */
+  @POST("admin/actions/runners/registration-token")
+  Call<Void> adminCreateRunnerRegistrationToken();
+
+  /**
    * Create a user
    *
    * @param body (optional)
@@ -318,4 +326,30 @@ public interface AdminApi {
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit,
       @retrofit2.http.Query("pattern") String pattern);
+
+  /**
+   * Delete an global runner
+   *
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("admin/actions/runners/{runner_id}")
+  Call<Void> deleteAdminRunner(@retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
+   * Get an global runner
+   *
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("admin/actions/runners/{runner_id}")
+  Call<Void> getAdminRunner(@retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
+   * Get all runners
+   *
+   * @return Call&lt;Void&gt;
+   */
+  @GET("admin/actions/runners")
+  Call<Void> getAdminRunners();
 }

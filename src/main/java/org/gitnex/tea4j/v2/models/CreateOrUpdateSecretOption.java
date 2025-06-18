@@ -25,6 +25,9 @@ public class CreateOrUpdateSecretOption implements Serializable {
   @SerializedName("data")
   private String data = null;
 
+  @SerializedName("description")
+  private String description = null;
+
   public CreateOrUpdateSecretOption data(String data) {
     this.data = data;
     return this;
@@ -44,6 +47,25 @@ public class CreateOrUpdateSecretOption implements Serializable {
     this.data = data;
   }
 
+  public CreateOrUpdateSecretOption description(String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * Description of the secret to update
+   *
+   * @return description
+   */
+  @Schema(description = "Description of the secret to update")
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -53,12 +75,13 @@ public class CreateOrUpdateSecretOption implements Serializable {
       return false;
     }
     CreateOrUpdateSecretOption createOrUpdateSecretOption = (CreateOrUpdateSecretOption) o;
-    return Objects.equals(this.data, createOrUpdateSecretOption.data);
+    return Objects.equals(this.data, createOrUpdateSecretOption.data)
+        && Objects.equals(this.description, createOrUpdateSecretOption.description);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data);
+    return Objects.hash(data, description);
   }
 
   @Override
@@ -67,6 +90,7 @@ public class CreateOrUpdateSecretOption implements Serializable {
     sb.append("class CreateOrUpdateSecretOption {\n");
 
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("}");
     return sb.toString();
   }

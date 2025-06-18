@@ -15,6 +15,7 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.Date;
 import java.util.Objects;
 
 /**
@@ -46,8 +47,14 @@ public class ContentsResponse implements Serializable {
   @SerializedName("html_url")
   private String htmlUrl = null;
 
+  @SerializedName("last_author_date")
+  private Date lastAuthorDate = null;
+
   @SerializedName("last_commit_sha")
   private String lastCommitSha = null;
+
+  @SerializedName("last_committer_date")
+  private Date lastCommitterDate = null;
 
   @SerializedName("name")
   private String name = null;
@@ -187,6 +194,25 @@ public class ContentsResponse implements Serializable {
     this.htmlUrl = htmlUrl;
   }
 
+  public ContentsResponse lastAuthorDate(Date lastAuthorDate) {
+    this.lastAuthorDate = lastAuthorDate;
+    return this;
+  }
+
+  /**
+   * Get lastAuthorDate
+   *
+   * @return lastAuthorDate
+   */
+  @Schema(description = "")
+  public Date getLastAuthorDate() {
+    return lastAuthorDate;
+  }
+
+  public void setLastAuthorDate(Date lastAuthorDate) {
+    this.lastAuthorDate = lastAuthorDate;
+  }
+
   public ContentsResponse lastCommitSha(String lastCommitSha) {
     this.lastCommitSha = lastCommitSha;
     return this;
@@ -204,6 +230,25 @@ public class ContentsResponse implements Serializable {
 
   public void setLastCommitSha(String lastCommitSha) {
     this.lastCommitSha = lastCommitSha;
+  }
+
+  public ContentsResponse lastCommitterDate(Date lastCommitterDate) {
+    this.lastCommitterDate = lastCommitterDate;
+    return this;
+  }
+
+  /**
+   * Get lastCommitterDate
+   *
+   * @return lastCommitterDate
+   */
+  @Schema(description = "")
+  public Date getLastCommitterDate() {
+    return lastCommitterDate;
+  }
+
+  public void setLastCommitterDate(Date lastCommitterDate) {
+    this.lastCommitterDate = lastCommitterDate;
   }
 
   public ContentsResponse name(String name) {
@@ -376,7 +421,9 @@ public class ContentsResponse implements Serializable {
         && Objects.equals(this.encoding, contentsResponse.encoding)
         && Objects.equals(this.gitUrl, contentsResponse.gitUrl)
         && Objects.equals(this.htmlUrl, contentsResponse.htmlUrl)
+        && Objects.equals(this.lastAuthorDate, contentsResponse.lastAuthorDate)
         && Objects.equals(this.lastCommitSha, contentsResponse.lastCommitSha)
+        && Objects.equals(this.lastCommitterDate, contentsResponse.lastCommitterDate)
         && Objects.equals(this.name, contentsResponse.name)
         && Objects.equals(this.path, contentsResponse.path)
         && Objects.equals(this.sha, contentsResponse.sha)
@@ -396,7 +443,9 @@ public class ContentsResponse implements Serializable {
         encoding,
         gitUrl,
         htmlUrl,
+        lastAuthorDate,
         lastCommitSha,
+        lastCommitterDate,
         name,
         path,
         sha,
@@ -418,7 +467,9 @@ public class ContentsResponse implements Serializable {
     sb.append("    encoding: ").append(toIndentedString(encoding)).append("\n");
     sb.append("    gitUrl: ").append(toIndentedString(gitUrl)).append("\n");
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
+    sb.append("    lastAuthorDate: ").append(toIndentedString(lastAuthorDate)).append("\n");
     sb.append("    lastCommitSha: ").append(toIndentedString(lastCommitSha)).append("\n");
+    sb.append("    lastCommitterDate: ").append(toIndentedString(lastCommitterDate)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    sha: ").append(toIndentedString(sha)).append("\n");

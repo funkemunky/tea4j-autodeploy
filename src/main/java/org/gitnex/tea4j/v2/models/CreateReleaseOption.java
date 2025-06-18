@@ -34,6 +34,9 @@ public class CreateReleaseOption implements Serializable {
   @SerializedName("prerelease")
   private Boolean prerelease = null;
 
+  @SerializedName("tag_message")
+  private String tagMessage = null;
+
   @SerializedName("tag_name")
   private String tagName = null;
 
@@ -116,6 +119,25 @@ public class CreateReleaseOption implements Serializable {
     this.prerelease = prerelease;
   }
 
+  public CreateReleaseOption tagMessage(String tagMessage) {
+    this.tagMessage = tagMessage;
+    return this;
+  }
+
+  /**
+   * Get tagMessage
+   *
+   * @return tagMessage
+   */
+  @Schema(description = "")
+  public String getTagMessage() {
+    return tagMessage;
+  }
+
+  public void setTagMessage(String tagMessage) {
+    this.tagMessage = tagMessage;
+  }
+
   public CreateReleaseOption tagName(String tagName) {
     this.tagName = tagName;
     return this;
@@ -167,13 +189,14 @@ public class CreateReleaseOption implements Serializable {
         && Objects.equals(this.draft, createReleaseOption.draft)
         && Objects.equals(this.name, createReleaseOption.name)
         && Objects.equals(this.prerelease, createReleaseOption.prerelease)
+        && Objects.equals(this.tagMessage, createReleaseOption.tagMessage)
         && Objects.equals(this.tagName, createReleaseOption.tagName)
         && Objects.equals(this.targetCommitish, createReleaseOption.targetCommitish);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(body, draft, name, prerelease, tagName, targetCommitish);
+    return Objects.hash(body, draft, name, prerelease, tagMessage, tagName, targetCommitish);
   }
 
   @Override
@@ -185,6 +208,7 @@ public class CreateReleaseOption implements Serializable {
     sb.append("    draft: ").append(toIndentedString(draft)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    prerelease: ").append(toIndentedString(prerelease)).append("\n");
+    sb.append("    tagMessage: ").append(toIndentedString(tagMessage)).append("\n");
     sb.append("    tagName: ").append(toIndentedString(tagName)).append("\n");
     sb.append("    targetCommitish: ").append(toIndentedString(targetCommitish)).append("\n");
     sb.append("}");

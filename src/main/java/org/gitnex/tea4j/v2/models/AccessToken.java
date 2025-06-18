@@ -16,6 +16,7 @@ import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
@@ -23,8 +24,14 @@ import java.util.Objects;
 public class AccessToken implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("created_at")
+  private Date createdAt = null;
+
   @SerializedName("id")
   private Long id = null;
+
+  @SerializedName("last_used_at")
+  private Date lastUsedAt = null;
 
   @SerializedName("name")
   private String name = null;
@@ -37,6 +44,25 @@ public class AccessToken implements Serializable {
 
   @SerializedName("token_last_eight")
   private String tokenLastEight = null;
+
+  public AccessToken createdAt(Date createdAt) {
+    this.createdAt = createdAt;
+    return this;
+  }
+
+  /**
+   * Get createdAt
+   *
+   * @return createdAt
+   */
+  @Schema(description = "")
+  public Date getCreatedAt() {
+    return createdAt;
+  }
+
+  public void setCreatedAt(Date createdAt) {
+    this.createdAt = createdAt;
+  }
 
   public AccessToken id(Long id) {
     this.id = id;
@@ -55,6 +81,25 @@ public class AccessToken implements Serializable {
 
   public void setId(Long id) {
     this.id = id;
+  }
+
+  public AccessToken lastUsedAt(Date lastUsedAt) {
+    this.lastUsedAt = lastUsedAt;
+    return this;
+  }
+
+  /**
+   * Get lastUsedAt
+   *
+   * @return lastUsedAt
+   */
+  @Schema(description = "")
+  public Date getLastUsedAt() {
+    return lastUsedAt;
+  }
+
+  public void setLastUsedAt(Date lastUsedAt) {
+    this.lastUsedAt = lastUsedAt;
   }
 
   public AccessToken name(String name) {
@@ -150,7 +195,9 @@ public class AccessToken implements Serializable {
       return false;
     }
     AccessToken accessToken = (AccessToken) o;
-    return Objects.equals(this.id, accessToken.id)
+    return Objects.equals(this.createdAt, accessToken.createdAt)
+        && Objects.equals(this.id, accessToken.id)
+        && Objects.equals(this.lastUsedAt, accessToken.lastUsedAt)
         && Objects.equals(this.name, accessToken.name)
         && Objects.equals(this.scopes, accessToken.scopes)
         && Objects.equals(this.sha1, accessToken.sha1)
@@ -159,7 +206,7 @@ public class AccessToken implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, scopes, sha1, tokenLastEight);
+    return Objects.hash(createdAt, id, lastUsedAt, name, scopes, sha1, tokenLastEight);
   }
 
   @Override
@@ -167,7 +214,9 @@ public class AccessToken implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class AccessToken {\n");
 
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    lastUsedAt: ").append(toIndentedString(lastUsedAt)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    scopes: ").append(toIndentedString(scopes)).append("\n");
     sb.append("    sha1: ").append(toIndentedString(sha1)).append("\n");

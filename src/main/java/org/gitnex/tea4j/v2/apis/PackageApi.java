@@ -25,6 +25,20 @@ public interface PackageApi {
       @retrofit2.http.Path("version") String version);
 
   /**
+   * Gets the latest version of a package
+   *
+   * @param owner owner of the package (required)
+   * @param type type of the package (required)
+   * @param name name of the package (required)
+   * @return Call&lt;ModelPackage&gt;
+   */
+  @GET("packages/{owner}/{type}/{name}/-/latest")
+  Call<ModelPackage> getLatestPackageVersion(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("type") String type,
+      @retrofit2.http.Path("name") String name);
+
+  /**
    * Gets a package
    *
    * @param owner owner of the package (required)
@@ -39,6 +53,22 @@ public interface PackageApi {
       @retrofit2.http.Path("type") String type,
       @retrofit2.http.Path("name") String name,
       @retrofit2.http.Path("version") String version);
+
+  /**
+   * Link a package to a repository
+   *
+   * @param owner owner of the package (required)
+   * @param type type of the package (required)
+   * @param name name of the package (required)
+   * @param repoName name of the repository to link. (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("packages/{owner}/{type}/{name}/-/link/{repo_name}")
+  Call<Void> linkPackage(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("type") String type,
+      @retrofit2.http.Path("name") String name,
+      @retrofit2.http.Path("repo_name") String repoName);
 
   /**
    * Gets all files of a package
@@ -57,6 +87,24 @@ public interface PackageApi {
       @retrofit2.http.Path("version") String version);
 
   /**
+   * Gets all versions of a package
+   *
+   * @param owner owner of the package (required)
+   * @param type type of the package (required)
+   * @param name name of the package (required)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;List&lt;ModelPackage&gt;&gt;
+   */
+  @GET("packages/{owner}/{type}/{name}")
+  Call<List<ModelPackage>> listPackageVersions(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("type") String type,
+      @retrofit2.http.Path("name") String name,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * Gets all packages of an owner
    *
    * @param owner owner of the packages (required)
@@ -73,4 +121,18 @@ public interface PackageApi {
       @retrofit2.http.Query("limit") Integer limit,
       @retrofit2.http.Query("type") String type,
       @retrofit2.http.Query("q") String q);
+
+  /**
+   * Unlink a package from a repository
+   *
+   * @param owner owner of the package (required)
+   * @param type type of the package (required)
+   * @param name name of the package (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("packages/{owner}/{type}/{name}/-/unlink")
+  Call<Void> unlinkPackage(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("type") String type,
+      @retrofit2.http.Path("name") String name);
 }

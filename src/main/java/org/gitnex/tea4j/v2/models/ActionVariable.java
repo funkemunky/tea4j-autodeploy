@@ -25,6 +25,9 @@ public class ActionVariable implements Serializable {
   @SerializedName("data")
   private String data = null;
 
+  @SerializedName("description")
+  private String description = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -51,6 +54,25 @@ public class ActionVariable implements Serializable {
 
   public void setData(String data) {
     this.data = data;
+  }
+
+  public ActionVariable description(String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * the description of the variable
+   *
+   * @return description
+   */
+  @Schema(description = "the description of the variable")
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
   }
 
   public ActionVariable name(String name) {
@@ -120,6 +142,7 @@ public class ActionVariable implements Serializable {
     }
     ActionVariable actionVariable = (ActionVariable) o;
     return Objects.equals(this.data, actionVariable.data)
+        && Objects.equals(this.description, actionVariable.description)
         && Objects.equals(this.name, actionVariable.name)
         && Objects.equals(this.ownerId, actionVariable.ownerId)
         && Objects.equals(this.repoId, actionVariable.repoId);
@@ -127,7 +150,7 @@ public class ActionVariable implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, name, ownerId, repoId);
+    return Objects.hash(data, description, name, ownerId, repoId);
   }
 
   @Override
@@ -136,6 +159,7 @@ public class ActionVariable implements Serializable {
     sb.append("class ActionVariable {\n");
 
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    ownerId: ").append(toIndentedString(ownerId)).append("\n");
     sb.append("    repoId: ").append(toIndentedString(repoId)).append("\n");

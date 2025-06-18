@@ -6,8 +6,11 @@ import java.util.List;
 import java.util.Map;
 import okhttp3.RequestBody;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
+import org.gitnex.tea4j.v2.models.ActionArtifact;
+import org.gitnex.tea4j.v2.models.ActionArtifactsResponse;
 import org.gitnex.tea4j.v2.models.ActionTaskResponse;
 import org.gitnex.tea4j.v2.models.ActionVariable;
+import org.gitnex.tea4j.v2.models.ActionWorkflow;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.AddCollaboratorOption;
 import org.gitnex.tea4j.v2.models.AnnotatedTag;
@@ -21,6 +24,7 @@ import org.gitnex.tea4j.v2.models.Commit;
 import org.gitnex.tea4j.v2.models.CommitStatus;
 import org.gitnex.tea4j.v2.models.Compare;
 import org.gitnex.tea4j.v2.models.ContentsResponse;
+import org.gitnex.tea4j.v2.models.CreateActionWorkflowDispatch;
 import org.gitnex.tea4j.v2.models.CreateBranchProtectionOption;
 import org.gitnex.tea4j.v2.models.CreateBranchRepoOption;
 import org.gitnex.tea4j.v2.models.CreateFileOptions;
@@ -53,6 +57,7 @@ import org.gitnex.tea4j.v2.models.FileDeleteResponse;
 import org.gitnex.tea4j.v2.models.FileResponse;
 import org.gitnex.tea4j.v2.models.FilesResponse;
 import org.gitnex.tea4j.v2.models.GenerateRepoOption;
+import org.gitnex.tea4j.v2.models.GetFilesOptions;
 import org.gitnex.tea4j.v2.models.GitBlobResponse;
 import org.gitnex.tea4j.v2.models.GitHook;
 import org.gitnex.tea4j.v2.models.GitTreeResponse;
@@ -114,6 +119,76 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
+   * Disable a workflow
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param workflowId id of the workflow (required)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable")
+  Call<Void> actionsDisableWorkflow(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("workflow_id") String workflowId);
+
+  /**
+   * Create a workflow dispatch event
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param workflowId id of the workflow (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches")
+  Call<Void> actionsDispatchWorkflow(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("workflow_id") String workflowId,
+      @retrofit2.http.Body CreateActionWorkflowDispatch body);
+
+  /**
+   * Enable a workflow
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param workflowId id of the workflow (required)
+   * @return Call&lt;Void&gt;
+   */
+  @PUT("repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable")
+  Call<Void> actionsEnableWorkflow(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("workflow_id") String workflowId);
+
+  /**
+   * Get a workflow
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param workflowId id of the workflow (required)
+   * @return Call&lt;ActionWorkflow&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/workflows/{workflow_id}")
+  Call<ActionWorkflow> actionsGetWorkflow(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("workflow_id") String workflowId);
+
+  /**
+   * List repository workflows
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;List&lt;ActionWorkflow&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/workflows")
+  Call<List<ActionWorkflow>> actionsListRepositoryWorkflows(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
    * Create a repository
    *
    * @param body (optional)
@@ -156,6 +231,48 @@ public interface RepositoryApi {
       @retrofit2.http.Body CreateVariableOption body);
 
   /**
+   * Delete a workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param run runid of the workflow run (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/actions/runs/{run}")
+  Call<Void> deleteActionRun(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("run") Integer run);
+
+  /**
+   * Deletes a specific artifact for a workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param artifactId id of the artifact (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/actions/artifacts/{artifact_id}")
+  Call<Void> deleteArtifact(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("artifact_id") String artifactId);
+
+  /**
+   * Delete an repo-level runner
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/actions/runners/{runner_id}")
+  Call<Void> deleteRepoRunner(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
    * Delete a secret in a repository
    *
    * @param owner owner of the repository (required)
@@ -182,6 +299,34 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Downloads the job logs for a workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param jobId id of the job (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/jobs/{job_id}/logs")
+  Call<Void> downloadActionsRunJobLogs(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("job_id") Integer jobId);
+
+  /**
+   * Downloads a specific artifact for a workflow run redirects to blob url
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param artifactId id of the artifact (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/artifacts/{artifact_id}/zip")
+  Call<Void> downloadArtifact(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("artifact_id") String artifactId);
 
   /**
    * Create a repository using a template
@@ -214,6 +359,50 @@ public interface RepositoryApi {
       @retrofit2.http.Path("sha") String sha);
 
   /**
+   * Gets a specific artifact for a workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param artifactId id of the artifact (required)
+   * @return Call&lt;ActionArtifact&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/artifacts/{artifact_id}")
+  Call<ActionArtifact> getArtifact(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("artifact_id") String artifactId);
+
+  /**
+   * Lists all artifacts for a repository
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param name name of the artifact (optional)
+   * @return Call&lt;ActionArtifactsResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/artifacts")
+  Call<ActionArtifactsResponse> getArtifacts(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("name") String name);
+
+  /**
+   * Lists all artifacts for a repository run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param run runid of the workflow run (required)
+   * @param name name of the artifact (optional)
+   * @return Call&lt;ActionArtifactsResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/runs/{run}/artifacts")
+  Call<ActionArtifactsResponse> getArtifactsOfRun(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("run") Integer run,
+      @retrofit2.http.Query("name") String name);
+
+  /**
    * Gets the blob of a repository.
    *
    * @param owner owner of the repo (required)
@@ -226,6 +415,31 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("sha") String sha);
+
+  /**
+   * Get an repo-level runner
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/runners/{runner_id}")
+  Call<Void> getRepoRunner(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
+   * Get repo-level runners
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/runners")
+  Call<Void> getRepoRunners(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
    * Get a repo-level variable
@@ -645,6 +859,17 @@ public interface RepositoryApi {
       @retrofit2.http.Path("id") Long id,
       @retrofit2.http.Body IdAssetsBody2 body,
       @retrofit2.http.Query("name") String name);
+
+  /**
+   * Get a repository&#x27;s actions runner registration token
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("repos/{owner}/{repo}/actions/runners/registration-token")
+  Call<Void> repoCreateRunnerRegistrationToken(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
    * Create a commit status
@@ -1218,6 +1443,8 @@ public interface RepositoryApi {
    * @param repo name of the repo (required)
    * @param sha SHA or branch to start listing commits from (usually &#x27;master&#x27;) (optional)
    * @param path filepath of a file/dir (optional)
+   * @param since Only commits after this date will be returned (ISO 8601 format) (optional)
+   * @param until Only commits before this date will be returned (ISO 8601 format) (optional)
    * @param stat include diff stats for every commit (disable for speedup, default &#x27;true&#x27;)
    *     (optional)
    * @param verification include verification for every commit (disable for speedup, default
@@ -1235,6 +1462,8 @@ public interface RepositoryApi {
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Query("sha") String sha,
       @retrofit2.http.Query("path") String path,
+      @retrofit2.http.Query("since") Date since,
+      @retrofit2.http.Query("until") Date until,
       @retrofit2.http.Query("stat") Boolean stat,
       @retrofit2.http.Query("verification") Boolean verification,
       @retrofit2.http.Query("files") Boolean files,
@@ -1344,8 +1573,8 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param filepath path of the dir, file, symlink or submodule in the repo (required)
-   * @param ref The name of the commit/branch/tag. Default the repository’s default branch (usually
-   *     master) (optional)
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch.
+   *     (optional)
    * @return Call&lt;ContentsResponse&gt;
    */
   @GET("repos/{owner}/{repo}/contents/{filepath}")
@@ -1360,8 +1589,8 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param ref The name of the commit/branch/tag. Default the repository’s default branch (usually
-   *     master) (optional)
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch.
+   *     (optional)
    * @return Call&lt;List&lt;ContentsResponse&gt;&gt;
    */
   @GET("repos/{owner}/{repo}/contents")
@@ -1376,8 +1605,8 @@ public interface RepositoryApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param filepath filepath of file to get (required)
-   * @param ref The name of the commit/branch/tag. Default the repository’s default branch (usually
-   *     master) (optional)
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch.
+   *     (optional)
    * @return Call&lt;Void&gt;
    */
   @GET("repos/{owner}/{repo}/editorconfig/{filepath}")
@@ -1385,6 +1614,47 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("filepath") String filepath,
+      @retrofit2.http.Query("ref") String ref);
+
+  /**
+   * Get the metadata and contents of requested files See the POST method. This GET method supports
+   * to use JSON encoded request body in query parameter.
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param body The JSON encoded body (see the POST request): {\&quot;files\&quot;:
+   *     [\&quot;filename1\&quot;, \&quot;filename2\&quot;]} (required)
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch.
+   *     (optional)
+   * @return Call&lt;List&lt;ContentsResponse&gt;&gt;
+   */
+  @GET("repos/{owner}/{repo}/file-contents")
+  Call<List<ContentsResponse>> repoGetFileContents(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("body") String body,
+      @retrofit2.http.Query("ref") String ref);
+
+  /**
+   * Get the metadata and contents of requested files Uses automatic pagination based on default
+   * page size and max response size and returns the maximum allowed number of files. Files which
+   * could not be retrieved are null. Files which are too large are being returned with
+   * &#x60;encoding &#x3D;&#x3D; null&#x60;, &#x60;content &#x3D;&#x3D; null&#x60; and &#x60;size
+   * &gt; 0&#x60;, they can be requested separately by using the &#x60;download_url&#x60;.
+   *
+   * @param body (required)
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch.
+   *     (optional)
+   * @return Call&lt;List&lt;ContentsResponse&gt;&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("repos/{owner}/{repo}/file-contents")
+  Call<List<ContentsResponse>> repoGetFileContentsPost(
+      @retrofit2.http.Body GetFilesOptions body,
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Query("ref") String ref);
 
   /**
@@ -2015,6 +2285,7 @@ public interface RepositoryApi {
    *
    * @param owner Owner of the repo (required)
    * @param repo Name of the repo (required)
+   * @param baseBranch Filter by target base branch of the pull request (optional)
    * @param state State of pull request (optional, default to open)
    * @param sort Type of sort (optional)
    * @param milestone ID of the milestone (optional)
@@ -2028,6 +2299,7 @@ public interface RepositoryApi {
   Call<List<PullRequest>> repoListPullRequests(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("base_branch") String baseBranch,
       @retrofit2.http.Query("state") String state,
       @retrofit2.http.Query("sort") String sort,
       @retrofit2.http.Query("milestone") Long milestone,
@@ -2386,6 +2658,17 @@ public interface RepositoryApi {
    */
   @GET("repos/{owner}/{repo}/signing-key.gpg")
   Call<String> repoSigningKey(
+      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * Get signing-key.pub for given repository
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @return Call&lt;String&gt;
+   */
+  @GET("repos/{owner}/{repo}/signing-key.pub")
+  Call<String> repoSigningKeySSH(
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**

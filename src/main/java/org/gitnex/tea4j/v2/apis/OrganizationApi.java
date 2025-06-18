@@ -21,6 +21,7 @@ import org.gitnex.tea4j.v2.models.InlineResponse200;
 import org.gitnex.tea4j.v2.models.Label;
 import org.gitnex.tea4j.v2.models.Organization;
 import org.gitnex.tea4j.v2.models.OrganizationPermissions;
+import org.gitnex.tea4j.v2.models.RenameOrgOption;
 import org.gitnex.tea4j.v2.models.Repository;
 import org.gitnex.tea4j.v2.models.Secret;
 import org.gitnex.tea4j.v2.models.Team;
@@ -71,6 +72,17 @@ public interface OrganizationApi {
       @retrofit2.http.Body CreateVariableOption body);
 
   /**
+   * Delete an org-level runner
+   *
+   * @param org name of the organization (required)
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("orgs/{org}/actions/runners/{runner_id}")
+  Call<Void> deleteOrgRunner(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
    * Delete a secret in an organization
    *
    * @param org name of organization (required)
@@ -92,6 +104,26 @@ public interface OrganizationApi {
   Call<ActionVariable> deleteOrgVariable(
       @retrofit2.http.Path("org") String org,
       @retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Get an org-level runner
+   *
+   * @param org name of the organization (required)
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("orgs/{org}/actions/runners/{runner_id}")
+  Call<Void> getOrgRunner(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
+   * Get org-level runners
+   *
+   * @param org name of the organization (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("orgs/{org}/actions/runners")
+  Call<Void> getOrgRunners(@retrofit2.http.Path("org") String org);
 
   /**
    * Get an org-level variable
@@ -188,6 +220,15 @@ public interface OrganizationApi {
   @POST("orgs/{org}/labels")
   Call<Label> orgCreateLabel(
       @retrofit2.http.Path("org") String org, @retrofit2.http.Body CreateLabelOption body);
+
+  /**
+   * Get an organization&#x27;s actions runner registration token
+   *
+   * @param org name of the organization (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("orgs/{org}/actions/runners/registration-token")
+  Call<Void> orgCreateRunnerRegistrationToken(@retrofit2.http.Path("org") String org);
 
   /**
    * Create a team
@@ -713,6 +754,18 @@ public interface OrganizationApi {
   @DELETE("orgs/{org}/blocks/{username}")
   Call<Void> organizationUnblockUser(
       @retrofit2.http.Path("org") String org, @retrofit2.http.Path("username") String username);
+
+  /**
+   * Rename an organization
+   *
+   * @param body (required)
+   * @param org existing org name (required)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @POST("orgs/{org}/rename")
+  Call<Void> renameOrg(
+      @retrofit2.http.Body RenameOrgOption body, @retrofit2.http.Path("org") String org);
 
   /**
    * Search for teams within an organization

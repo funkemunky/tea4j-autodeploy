@@ -26,6 +26,9 @@ public class Secret implements Serializable {
   @SerializedName("created_at")
   private Date createdAt = null;
 
+  @SerializedName("description")
+  private String description = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -46,6 +49,25 @@ public class Secret implements Serializable {
 
   public void setCreatedAt(Date createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public Secret description(String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * the secret&#x27;s description
+   *
+   * @return description
+   */
+  @Schema(description = "the secret's description")
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
   }
 
   public Secret name(String name) {
@@ -77,12 +99,13 @@ public class Secret implements Serializable {
     }
     Secret secret = (Secret) o;
     return Objects.equals(this.createdAt, secret.createdAt)
+        && Objects.equals(this.description, secret.description)
         && Objects.equals(this.name, secret.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, name);
+    return Objects.hash(createdAt, description, name);
   }
 
   @Override
@@ -91,6 +114,7 @@ public class Secret implements Serializable {
     sb.append("class Secret {\n");
 
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();

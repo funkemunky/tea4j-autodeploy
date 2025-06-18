@@ -22,8 +22,30 @@ import java.util.Objects;
 public class CreateVariableOption implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("description")
+  private String description = null;
+
   @SerializedName("value")
   private String value = null;
+
+  public CreateVariableOption description(String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * Description of the variable to create
+   *
+   * @return description
+   */
+  @Schema(description = "Description of the variable to create")
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
 
   public CreateVariableOption value(String value) {
     this.value = value;
@@ -53,12 +75,13 @@ public class CreateVariableOption implements Serializable {
       return false;
     }
     CreateVariableOption createVariableOption = (CreateVariableOption) o;
-    return Objects.equals(this.value, createVariableOption.value);
+    return Objects.equals(this.description, createVariableOption.description)
+        && Objects.equals(this.value, createVariableOption.value);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value);
+    return Objects.hash(description, value);
   }
 
   @Override
@@ -66,6 +89,7 @@ public class CreateVariableOption implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateVariableOption {\n");
 
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("}");
     return sb.toString();

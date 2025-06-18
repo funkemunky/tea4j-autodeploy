@@ -23,6 +23,7 @@ import org.gitnex.tea4j.v2.models.IssueDeadline;
 import org.gitnex.tea4j.v2.models.IssueLabelsOption;
 import org.gitnex.tea4j.v2.models.IssueMeta;
 import org.gitnex.tea4j.v2.models.Label;
+import org.gitnex.tea4j.v2.models.LockIssueOption;
 import org.gitnex.tea4j.v2.models.Milestone;
 import org.gitnex.tea4j.v2.models.Reaction;
 import org.gitnex.tea4j.v2.models.TimelineComment;
@@ -917,6 +918,23 @@ public interface IssueApi {
       @retrofit2.http.Query("limit") Integer limit);
 
   /**
+   * Lock an issue
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PUT("repos/{owner}/{repo}/issues/{index}/lock")
+  Call<Void> issueLockIssue(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Body LockIssueOption body);
+
+  /**
    * Add a reaction to a comment of an issue
    *
    * @param owner owner of the repo (required)
@@ -1151,6 +1169,20 @@ public interface IssueApi {
       @retrofit2.http.Query("before") Date before,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Unlock an issue
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param index index of the issue (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("repos/{owner}/{repo}/issues/{index}/lock")
+  Call<Void> issueUnlockIssue(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("index") Long index);
 
   /**
    * Moves the Pin to the given Position

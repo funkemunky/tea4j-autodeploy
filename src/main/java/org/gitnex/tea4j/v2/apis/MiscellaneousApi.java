@@ -58,6 +58,14 @@ public interface MiscellaneousApi {
   Call<String> getSigningKey();
 
   /**
+   * Get default signing-key.pub
+   *
+   * @return Call&lt;String&gt;
+   */
+  @GET("signing-key.pub")
+  Call<String> getSigningKeySSH();
+
+  /**
    * Returns the version of the Gitea application
    *
    * @return Call&lt;ServerVersion&gt;

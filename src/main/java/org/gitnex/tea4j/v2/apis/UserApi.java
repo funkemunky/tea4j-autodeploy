@@ -61,6 +61,15 @@ public interface UserApi {
       @retrofit2.http.Body CreateVariableOption body);
 
   /**
+   * Delete an user-level runner
+   *
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @DELETE("user/actions/runners/{runner_id}")
+  Call<Void> deleteUserRunner(@retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
    * Delete a secret in a user scope
    *
    * @param secretname name of the secret (required)
@@ -77,6 +86,23 @@ public interface UserApi {
    */
   @DELETE("user/actions/variables/{variablename}")
   Call<Void> deleteUserVariable(@retrofit2.http.Path("variablename") String variablename);
+
+  /**
+   * Get an user-level runner
+   *
+   * @param runnerId id of the runner (required)
+   * @return Call&lt;Void&gt;
+   */
+  @GET("user/actions/runners/{runner_id}")
+  Call<Void> getUserRunner(@retrofit2.http.Path("runner_id") String runnerId);
+
+  /**
+   * Get user-level runners
+   *
+   * @return Call&lt;Void&gt;
+   */
+  @GET("user/actions/runners")
+  Call<Void> getUserRunners();
 
   /**
    * Get user settings
@@ -212,6 +238,14 @@ public interface UserApi {
   @POST("user/applications/oauth2")
   Call<OAuth2Application> userCreateOAuth2Application(
       @retrofit2.http.Body CreateOAuth2ApplicationOptions body);
+
+  /**
+   * Get an user&#x27;s actions runner registration token
+   *
+   * @return Call&lt;Void&gt;
+   */
+  @POST("user/actions/runners/registration-token")
+  Call<Void> userCreateRunnerRegistrationToken();
 
   /**
    * Create an access token

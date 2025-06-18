@@ -12,8 +12,13 @@
 
 package org.gitnex.tea4j.v2.models;
 
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,8 +39,57 @@ public class CombinedStatus implements Serializable {
   @SerializedName("sha")
   private String sha = null;
 
+  /** Gets or Sets state */
+  @JsonAdapter(StateEnum.Adapter.class)
+  public enum StateEnum {
+    PENDING("pending"),
+    SUCCESS("success"),
+    ERROR("error"),
+    FAILURE("failure"),
+    WARNING("warning"),
+    SKIPPED("skipped");
+
+    private String value;
+
+    StateEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static StateEnum fromValue(String input) {
+      for (StateEnum b : StateEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<StateEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StateEnum enumeration)
+          throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public StateEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return StateEnum.fromValue((String) (value));
+      }
+    }
+  }
+
   @SerializedName("state")
-  private String state = null;
+  private StateEnum state = null;
 
   @SerializedName("statuses")
   private List<CommitStatus> statuses = null;
@@ -103,7 +157,7 @@ public class CombinedStatus implements Serializable {
     this.sha = sha;
   }
 
-  public CombinedStatus state(String state) {
+  public CombinedStatus state(StateEnum state) {
     this.state = state;
     return this;
   }
@@ -114,11 +168,11 @@ public class CombinedStatus implements Serializable {
    * @return state
    */
   @Schema(description = "")
-  public String getState() {
+  public StateEnum getState() {
     return state;
   }
 
-  public void setState(String state) {
+  public void setState(StateEnum state) {
     this.state = state;
   }
 

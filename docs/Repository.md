@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **allowFastForwardOnlyMerge** | **Boolean** |  |  [optional]
+**allowManualMerge** | **Boolean** |  |  [optional]
 **allowMergeCommits** | **Boolean** |  |  [optional]
 **allowRebase** | **Boolean** |  |  [optional]
 **allowRebaseExplicit** | **Boolean** |  |  [optional]
@@ -11,6 +12,7 @@ Name | Type | Description | Notes
 **allowSquashMerge** | **Boolean** |  |  [optional]
 **archived** | **Boolean** |  |  [optional]
 **archivedAt** | [**Date**](Date.md) |  |  [optional]
+**autodetectManualMerge** | **Boolean** |  |  [optional]
 **avatarUrl** | **String** |  |  [optional]
 **cloneUrl** | **String** |  |  [optional]
 **createdAt** | [**Date**](Date.md) |  |  [optional]

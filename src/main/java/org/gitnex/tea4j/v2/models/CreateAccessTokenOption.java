@@ -67,7 +67,10 @@ public class CreateAccessTokenOption implements Serializable {
    *
    * @return scopes
    */
-  @Schema(description = "")
+  @Schema(
+      example =
+          "[\"all\",\"read:activitypub\",\"read:issue\",\"write:misc\",\"read:notification\",\"read:organization\",\"read:package\",\"read:repository\",\"read:user\"]",
+      description = "")
   public List<String> getScopes() {
     return scopes;
   }

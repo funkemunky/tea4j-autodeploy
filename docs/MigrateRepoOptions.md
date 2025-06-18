@@ -38,3 +38,4 @@ GOGS | &quot;gogs&quot;
 ONEDEV | &quot;onedev&quot;
 GITBUCKET | &quot;gitbucket&quot;
 CODEBASE | &quot;codebase&quot;
+CODECOMMIT | &quot;codecommit&quot;

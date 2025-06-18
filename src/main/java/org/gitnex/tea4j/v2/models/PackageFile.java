@@ -22,9 +22,6 @@ import java.util.Objects;
 public class PackageFile implements Serializable {
   private static final long serialVersionUID = 1L;
 
-  @SerializedName("Size")
-  private Long size = null;
-
   @SerializedName("id")
   private Long id = null;
 
@@ -43,24 +40,8 @@ public class PackageFile implements Serializable {
   @SerializedName("sha512")
   private String sha512 = null;
 
-  public PackageFile size(Long size) {
-    this.size = size;
-    return this;
-  }
-
-  /**
-   * Get size
-   *
-   * @return size
-   */
-  @Schema(description = "")
-  public Long getSize() {
-    return size;
-  }
-
-  public void setSize(Long size) {
-    this.size = size;
-  }
+  @SerializedName("size")
+  private Long size = null;
 
   public PackageFile id(Long id) {
     this.id = id;
@@ -176,6 +157,25 @@ public class PackageFile implements Serializable {
     this.sha512 = sha512;
   }
 
+  public PackageFile size(Long size) {
+    this.size = size;
+    return this;
+  }
+
+  /**
+   * Get size
+   *
+   * @return size
+   */
+  @Schema(description = "")
+  public Long getSize() {
+    return size;
+  }
+
+  public void setSize(Long size) {
+    this.size = size;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -185,18 +185,18 @@ public class PackageFile implements Serializable {
       return false;
     }
     PackageFile packageFile = (PackageFile) o;
-    return Objects.equals(this.size, packageFile.size)
-        && Objects.equals(this.id, packageFile.id)
+    return Objects.equals(this.id, packageFile.id)
         && Objects.equals(this.md5, packageFile.md5)
         && Objects.equals(this.name, packageFile.name)
         && Objects.equals(this.sha1, packageFile.sha1)
         && Objects.equals(this.sha256, packageFile.sha256)
-        && Objects.equals(this.sha512, packageFile.sha512);
+        && Objects.equals(this.sha512, packageFile.sha512)
+        && Objects.equals(this.size, packageFile.size);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(size, id, md5, name, sha1, sha256, sha512);
+    return Objects.hash(id, md5, name, sha1, sha256, sha512, size);
   }
 
   @Override
@@ -204,13 +204,13 @@ public class PackageFile implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class PackageFile {\n");
 
-    sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    md5: ").append(toIndentedString(md5)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    sha1: ").append(toIndentedString(sha1)).append("\n");
     sb.append("    sha256: ").append(toIndentedString(sha256)).append("\n");
     sb.append("    sha512: ").append(toIndentedString(sha512)).append("\n");
+    sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("}");
     return sb.toString();
   }

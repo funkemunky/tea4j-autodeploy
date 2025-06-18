@@ -38,6 +38,9 @@ public class PublicKey implements Serializable {
   @SerializedName("key_type")
   private String keyType = null;
 
+  @SerializedName("last_used_at")
+  private Date lastUsedAt = null;
+
   @SerializedName("read_only")
   private Boolean readOnly = null;
 
@@ -145,6 +148,25 @@ public class PublicKey implements Serializable {
     this.keyType = keyType;
   }
 
+  public PublicKey lastUsedAt(Date lastUsedAt) {
+    this.lastUsedAt = lastUsedAt;
+    return this;
+  }
+
+  /**
+   * Get lastUsedAt
+   *
+   * @return lastUsedAt
+   */
+  @Schema(description = "")
+  public Date getLastUsedAt() {
+    return lastUsedAt;
+  }
+
+  public void setLastUsedAt(Date lastUsedAt) {
+    this.lastUsedAt = lastUsedAt;
+  }
+
   public PublicKey readOnly(Boolean readOnly) {
     this.readOnly = readOnly;
     return this;
@@ -235,6 +257,7 @@ public class PublicKey implements Serializable {
         && Objects.equals(this.id, publicKey.id)
         && Objects.equals(this.key, publicKey.key)
         && Objects.equals(this.keyType, publicKey.keyType)
+        && Objects.equals(this.lastUsedAt, publicKey.lastUsedAt)
         && Objects.equals(this.readOnly, publicKey.readOnly)
         && Objects.equals(this.title, publicKey.title)
         && Objects.equals(this.url, publicKey.url)
@@ -243,7 +266,8 @@ public class PublicKey implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, fingerprint, id, key, keyType, readOnly, title, url, user);
+    return Objects.hash(
+        createdAt, fingerprint, id, key, keyType, lastUsedAt, readOnly, title, url, user);
   }
 
   @Override
@@ -256,6 +280,7 @@ public class PublicKey implements Serializable {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    keyType: ").append(toIndentedString(keyType)).append("\n");
+    sb.append("    lastUsedAt: ").append(toIndentedString(lastUsedAt)).append("\n");
     sb.append("    readOnly: ").append(toIndentedString(readOnly)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");

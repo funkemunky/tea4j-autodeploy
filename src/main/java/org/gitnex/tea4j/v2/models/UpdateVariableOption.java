@@ -22,11 +22,33 @@ import java.util.Objects;
 public class UpdateVariableOption implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("description")
+  private String description = null;
+
   @SerializedName("name")
   private String name = null;
 
   @SerializedName("value")
   private String value = null;
+
+  public UpdateVariableOption description(String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * Description of the variable to update
+   *
+   * @return description
+   */
+  @Schema(description = "Description of the variable to update")
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
 
   public UpdateVariableOption name(String name) {
     this.name = name;
@@ -77,13 +99,14 @@ public class UpdateVariableOption implements Serializable {
       return false;
     }
     UpdateVariableOption updateVariableOption = (UpdateVariableOption) o;
-    return Objects.equals(this.name, updateVariableOption.name)
+    return Objects.equals(this.description, updateVariableOption.description)
+        && Objects.equals(this.name, updateVariableOption.name)
         && Objects.equals(this.value, updateVariableOption.value);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, value);
+    return Objects.hash(description, name, value);
   }
 
   @Override
@@ -91,6 +114,7 @@ public class UpdateVariableOption implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateVariableOption {\n");
 
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("}");

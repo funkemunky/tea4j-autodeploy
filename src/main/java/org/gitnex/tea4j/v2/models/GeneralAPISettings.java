@@ -28,6 +28,9 @@ public class GeneralAPISettings implements Serializable {
   @SerializedName("default_max_blob_size")
   private Long defaultMaxBlobSize = null;
 
+  @SerializedName("default_max_response_size")
+  private Long defaultMaxResponseSize = null;
+
   @SerializedName("default_paging_num")
   private Long defaultPagingNum = null;
 
@@ -70,6 +73,25 @@ public class GeneralAPISettings implements Serializable {
 
   public void setDefaultMaxBlobSize(Long defaultMaxBlobSize) {
     this.defaultMaxBlobSize = defaultMaxBlobSize;
+  }
+
+  public GeneralAPISettings defaultMaxResponseSize(Long defaultMaxResponseSize) {
+    this.defaultMaxResponseSize = defaultMaxResponseSize;
+    return this;
+  }
+
+  /**
+   * Get defaultMaxResponseSize
+   *
+   * @return defaultMaxResponseSize
+   */
+  @Schema(description = "")
+  public Long getDefaultMaxResponseSize() {
+    return defaultMaxResponseSize;
+  }
+
+  public void setDefaultMaxResponseSize(Long defaultMaxResponseSize) {
+    this.defaultMaxResponseSize = defaultMaxResponseSize;
   }
 
   public GeneralAPISettings defaultPagingNum(Long defaultPagingNum) {
@@ -121,6 +143,7 @@ public class GeneralAPISettings implements Serializable {
     GeneralAPISettings generalAPISettings = (GeneralAPISettings) o;
     return Objects.equals(this.defaultGitTreesPerPage, generalAPISettings.defaultGitTreesPerPage)
         && Objects.equals(this.defaultMaxBlobSize, generalAPISettings.defaultMaxBlobSize)
+        && Objects.equals(this.defaultMaxResponseSize, generalAPISettings.defaultMaxResponseSize)
         && Objects.equals(this.defaultPagingNum, generalAPISettings.defaultPagingNum)
         && Objects.equals(this.maxResponseItems, generalAPISettings.maxResponseItems);
   }
@@ -128,7 +151,11 @@ public class GeneralAPISettings implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
-        defaultGitTreesPerPage, defaultMaxBlobSize, defaultPagingNum, maxResponseItems);
+        defaultGitTreesPerPage,
+        defaultMaxBlobSize,
+        defaultMaxResponseSize,
+        defaultPagingNum,
+        maxResponseItems);
   }
 
   @Override
@@ -140,6 +167,9 @@ public class GeneralAPISettings implements Serializable {
         .append(toIndentedString(defaultGitTreesPerPage))
         .append("\n");
     sb.append("    defaultMaxBlobSize: ").append(toIndentedString(defaultMaxBlobSize)).append("\n");
+    sb.append("    defaultMaxResponseSize: ")
+        .append(toIndentedString(defaultMaxResponseSize))
+        .append("\n");
     sb.append("    defaultPagingNum: ").append(toIndentedString(defaultPagingNum)).append("\n");
     sb.append("    maxResponseItems: ").append(toIndentedString(maxResponseItems)).append("\n");
     sb.append("}");

@@ -5,6 +5,8 @@ import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.AccessToken;
 import org.gitnex.tea4j.v2.models.ActionVariable;
+import org.gitnex.tea4j.v2.models.ActionWorkflowJobsResponse;
+import org.gitnex.tea4j.v2.models.ActionWorkflowRunsResponse;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateAccessTokenOption;
 import org.gitnex.tea4j.v2.models.CreateEmailOption;
@@ -131,6 +133,44 @@ public interface UserApi {
   @GET("user/actions/variables")
   Call<List<ActionVariable>> getUserVariablesList(
       @retrofit2.http.Query("page") Integer page, @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Get workflow jobs
+   *
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionWorkflowJobsResponse&gt;
+   */
+  @GET("user/actions/jobs")
+  Call<ActionWorkflowJobsResponse> getUserWorkflowJobs(
+      @retrofit2.http.Query("status") String status,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Get workflow runs
+   *
+   * @param event workflow event name (optional)
+   * @param branch workflow branch (optional)
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param actor triggered by user (optional)
+   * @param headSha triggering sha of the workflow run (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionWorkflowRunsResponse&gt;
+   */
+  @GET("user/actions/runs")
+  Call<ActionWorkflowRunsResponse> getUserWorkflowRuns(
+      @retrofit2.http.Query("event") String event,
+      @retrofit2.http.Query("branch") String branch,
+      @retrofit2.http.Query("status") String status,
+      @retrofit2.http.Query("actor") String actor,
+      @retrofit2.http.Query("head_sha") String headSha,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
 
   /**
    * Get a Token to verify

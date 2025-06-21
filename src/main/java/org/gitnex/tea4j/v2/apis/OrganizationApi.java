@@ -4,6 +4,8 @@ import java.util.Date;
 import java.util.List;
 import org.gitnex.tea4j.v2.CollectionFormats.*;
 import org.gitnex.tea4j.v2.models.ActionVariable;
+import org.gitnex.tea4j.v2.models.ActionWorkflowJobsResponse;
+import org.gitnex.tea4j.v2.models.ActionWorkflowRunsResponse;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.CreateHookOption;
 import org.gitnex.tea4j.v2.models.CreateLabelOption;
@@ -148,6 +150,48 @@ public interface OrganizationApi {
   @GET("orgs/{org}/actions/variables")
   Call<List<ActionVariable>> getOrgVariablesList(
       @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Get org-level workflow jobs
+   *
+   * @param org name of the organization (required)
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionWorkflowJobsResponse&gt;
+   */
+  @GET("orgs/{org}/actions/jobs")
+  Call<ActionWorkflowJobsResponse> getOrgWorkflowJobs(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("status") String status,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Get org-level workflow runs
+   *
+   * @param org name of the organization (required)
+   * @param event workflow event name (optional)
+   * @param branch workflow branch (optional)
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param actor triggered by user (optional)
+   * @param headSha triggering sha of the workflow run (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionWorkflowRunsResponse&gt;
+   */
+  @GET("orgs/{org}/actions/runs")
+  Call<ActionWorkflowRunsResponse> getOrgWorkflowRuns(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Query("event") String event,
+      @retrofit2.http.Query("branch") String branch,
+      @retrofit2.http.Query("status") String status,
+      @retrofit2.http.Query("actor") String actor,
+      @retrofit2.http.Query("head_sha") String headSha,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

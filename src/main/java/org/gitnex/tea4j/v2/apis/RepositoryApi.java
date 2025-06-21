@@ -11,6 +11,9 @@ import org.gitnex.tea4j.v2.models.ActionArtifactsResponse;
 import org.gitnex.tea4j.v2.models.ActionTaskResponse;
 import org.gitnex.tea4j.v2.models.ActionVariable;
 import org.gitnex.tea4j.v2.models.ActionWorkflow;
+import org.gitnex.tea4j.v2.models.ActionWorkflowJob;
+import org.gitnex.tea4j.v2.models.ActionWorkflowJobsResponse;
+import org.gitnex.tea4j.v2.models.ActionWorkflowRun;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.AddCollaboratorOption;
 import org.gitnex.tea4j.v2.models.AnnotatedTag;
@@ -493,6 +496,61 @@ public interface RepositoryApi {
       @retrofit2.http.Query("per_page") Integer perPage);
 
   /**
+   * Gets a specific workflow job for a workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param jobId id of the job (required)
+   * @return Call&lt;ActionWorkflowJob&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/jobs/{job_id}")
+  Call<ActionWorkflowJob> getWorkflowJob(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("job_id") String jobId);
+
+  /**
+   * Gets a specific workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param run id of the run (required)
+   * @return Call&lt;ActionWorkflowRun&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/runs/{run}")
+  Call<ActionWorkflowRun> getWorkflowRun(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("run") String run);
+
+  /**
+   * Lists all runs for a repository run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param event workflow event name (optional)
+   * @param branch workflow branch (optional)
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param actor triggered by user (optional)
+   * @param headSha triggering sha of the workflow run (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionArtifactsResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/runs")
+  Call<ActionArtifactsResponse> getWorkflowRuns(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("event") String event,
+      @retrofit2.http.Query("branch") String branch,
+      @retrofit2.http.Query("status") String status,
+      @retrofit2.http.Query("actor") String actor,
+      @retrofit2.http.Query("head_sha") String headSha,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
    * List a repository&#x27;s action tasks
    *
    * @param owner owner of the repo (required)
@@ -521,6 +579,46 @@ public interface RepositoryApi {
   Call<List<Repository>> listForks(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Lists all jobs for a repository
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionWorkflowJobsResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/jobs")
+  Call<ActionWorkflowJobsResponse> listWorkflowJobs(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("status") String status,
+      @retrofit2.http.Query("page") Integer page,
+      @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Lists all jobs for a workflow run
+   *
+   * @param owner name of the owner (required)
+   * @param repo name of the repository (required)
+   * @param run runid of the workflow run (required)
+   * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
+   *     (optional)
+   * @param page page number of results to return (1-based) (optional)
+   * @param limit page size of results (optional)
+   * @return Call&lt;ActionWorkflowJobsResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/actions/runs/{run}/jobs")
+  Call<ActionWorkflowJobsResponse> listWorkflowRunJobs(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("run") Integer run,
+      @retrofit2.http.Query("status") String status,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
 

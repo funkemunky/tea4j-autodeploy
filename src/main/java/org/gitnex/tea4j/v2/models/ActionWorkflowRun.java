@@ -15,6 +15,7 @@ package org.gitnex.tea4j.v2.models;
 import com.google.gson.annotations.SerializedName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
+import java.util.Date;
 import java.util.Objects;
 
 /** ActionWorkflowRun represents a WorkflowRun */
@@ -22,14 +23,195 @@ import java.util.Objects;
 public class ActionWorkflowRun implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  @SerializedName("actor")
+  private User actor = null;
+
+  @SerializedName("completed_at")
+  private Date completedAt = null;
+
+  @SerializedName("conclusion")
+  private String conclusion = null;
+
+  @SerializedName("display_title")
+  private String displayTitle = null;
+
+  @SerializedName("event")
+  private String event = null;
+
+  @SerializedName("head_branch")
+  private String headBranch = null;
+
+  @SerializedName("head_repository")
+  private Repository headRepository = null;
+
   @SerializedName("head_sha")
   private String headSha = null;
+
+  @SerializedName("html_url")
+  private String htmlUrl = null;
 
   @SerializedName("id")
   private Long id = null;
 
+  @SerializedName("path")
+  private String path = null;
+
+  @SerializedName("repository")
+  private Repository repository = null;
+
   @SerializedName("repository_id")
   private Long repositoryId = null;
+
+  @SerializedName("run_attempt")
+  private Long runAttempt = null;
+
+  @SerializedName("run_number")
+  private Long runNumber = null;
+
+  @SerializedName("started_at")
+  private Date startedAt = null;
+
+  @SerializedName("status")
+  private String status = null;
+
+  @SerializedName("trigger_actor")
+  private User triggerActor = null;
+
+  @SerializedName("url")
+  private String url = null;
+
+  public ActionWorkflowRun actor(User actor) {
+    this.actor = actor;
+    return this;
+  }
+
+  /**
+   * Get actor
+   *
+   * @return actor
+   */
+  @Schema(description = "")
+  public User getActor() {
+    return actor;
+  }
+
+  public void setActor(User actor) {
+    this.actor = actor;
+  }
+
+  public ActionWorkflowRun completedAt(Date completedAt) {
+    this.completedAt = completedAt;
+    return this;
+  }
+
+  /**
+   * Get completedAt
+   *
+   * @return completedAt
+   */
+  @Schema(description = "")
+  public Date getCompletedAt() {
+    return completedAt;
+  }
+
+  public void setCompletedAt(Date completedAt) {
+    this.completedAt = completedAt;
+  }
+
+  public ActionWorkflowRun conclusion(String conclusion) {
+    this.conclusion = conclusion;
+    return this;
+  }
+
+  /**
+   * Get conclusion
+   *
+   * @return conclusion
+   */
+  @Schema(description = "")
+  public String getConclusion() {
+    return conclusion;
+  }
+
+  public void setConclusion(String conclusion) {
+    this.conclusion = conclusion;
+  }
+
+  public ActionWorkflowRun displayTitle(String displayTitle) {
+    this.displayTitle = displayTitle;
+    return this;
+  }
+
+  /**
+   * Get displayTitle
+   *
+   * @return displayTitle
+   */
+  @Schema(description = "")
+  public String getDisplayTitle() {
+    return displayTitle;
+  }
+
+  public void setDisplayTitle(String displayTitle) {
+    this.displayTitle = displayTitle;
+  }
+
+  public ActionWorkflowRun event(String event) {
+    this.event = event;
+    return this;
+  }
+
+  /**
+   * Get event
+   *
+   * @return event
+   */
+  @Schema(description = "")
+  public String getEvent() {
+    return event;
+  }
+
+  public void setEvent(String event) {
+    this.event = event;
+  }
+
+  public ActionWorkflowRun headBranch(String headBranch) {
+    this.headBranch = headBranch;
+    return this;
+  }
+
+  /**
+   * Get headBranch
+   *
+   * @return headBranch
+   */
+  @Schema(description = "")
+  public String getHeadBranch() {
+    return headBranch;
+  }
+
+  public void setHeadBranch(String headBranch) {
+    this.headBranch = headBranch;
+  }
+
+  public ActionWorkflowRun headRepository(Repository headRepository) {
+    this.headRepository = headRepository;
+    return this;
+  }
+
+  /**
+   * Get headRepository
+   *
+   * @return headRepository
+   */
+  @Schema(description = "")
+  public Repository getHeadRepository() {
+    return headRepository;
+  }
+
+  public void setHeadRepository(Repository headRepository) {
+    this.headRepository = headRepository;
+  }
 
   public ActionWorkflowRun headSha(String headSha) {
     this.headSha = headSha;
@@ -48,6 +230,25 @@ public class ActionWorkflowRun implements Serializable {
 
   public void setHeadSha(String headSha) {
     this.headSha = headSha;
+  }
+
+  public ActionWorkflowRun htmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
+    return this;
+  }
+
+  /**
+   * Get htmlUrl
+   *
+   * @return htmlUrl
+   */
+  @Schema(description = "")
+  public String getHtmlUrl() {
+    return htmlUrl;
+  }
+
+  public void setHtmlUrl(String htmlUrl) {
+    this.htmlUrl = htmlUrl;
   }
 
   public ActionWorkflowRun id(Long id) {
@@ -69,6 +270,44 @@ public class ActionWorkflowRun implements Serializable {
     this.id = id;
   }
 
+  public ActionWorkflowRun path(String path) {
+    this.path = path;
+    return this;
+  }
+
+  /**
+   * Get path
+   *
+   * @return path
+   */
+  @Schema(description = "")
+  public String getPath() {
+    return path;
+  }
+
+  public void setPath(String path) {
+    this.path = path;
+  }
+
+  public ActionWorkflowRun repository(Repository repository) {
+    this.repository = repository;
+    return this;
+  }
+
+  /**
+   * Get repository
+   *
+   * @return repository
+   */
+  @Schema(description = "")
+  public Repository getRepository() {
+    return repository;
+  }
+
+  public void setRepository(Repository repository) {
+    this.repository = repository;
+  }
+
   public ActionWorkflowRun repositoryId(Long repositoryId) {
     this.repositoryId = repositoryId;
     return this;
@@ -88,6 +327,120 @@ public class ActionWorkflowRun implements Serializable {
     this.repositoryId = repositoryId;
   }
 
+  public ActionWorkflowRun runAttempt(Long runAttempt) {
+    this.runAttempt = runAttempt;
+    return this;
+  }
+
+  /**
+   * Get runAttempt
+   *
+   * @return runAttempt
+   */
+  @Schema(description = "")
+  public Long getRunAttempt() {
+    return runAttempt;
+  }
+
+  public void setRunAttempt(Long runAttempt) {
+    this.runAttempt = runAttempt;
+  }
+
+  public ActionWorkflowRun runNumber(Long runNumber) {
+    this.runNumber = runNumber;
+    return this;
+  }
+
+  /**
+   * Get runNumber
+   *
+   * @return runNumber
+   */
+  @Schema(description = "")
+  public Long getRunNumber() {
+    return runNumber;
+  }
+
+  public void setRunNumber(Long runNumber) {
+    this.runNumber = runNumber;
+  }
+
+  public ActionWorkflowRun startedAt(Date startedAt) {
+    this.startedAt = startedAt;
+    return this;
+  }
+
+  /**
+   * Get startedAt
+   *
+   * @return startedAt
+   */
+  @Schema(description = "")
+  public Date getStartedAt() {
+    return startedAt;
+  }
+
+  public void setStartedAt(Date startedAt) {
+    this.startedAt = startedAt;
+  }
+
+  public ActionWorkflowRun status(String status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * Get status
+   *
+   * @return status
+   */
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public ActionWorkflowRun triggerActor(User triggerActor) {
+    this.triggerActor = triggerActor;
+    return this;
+  }
+
+  /**
+   * Get triggerActor
+   *
+   * @return triggerActor
+   */
+  @Schema(description = "")
+  public User getTriggerActor() {
+    return triggerActor;
+  }
+
+  public void setTriggerActor(User triggerActor) {
+    this.triggerActor = triggerActor;
+  }
+
+  public ActionWorkflowRun url(String url) {
+    this.url = url;
+    return this;
+  }
+
+  /**
+   * Get url
+   *
+   * @return url
+   */
+  @Schema(description = "")
+  public String getUrl() {
+    return url;
+  }
+
+  public void setUrl(String url) {
+    this.url = url;
+  }
+
   @Override
   public boolean equals(java.lang.Object o) {
     if (this == o) {
@@ -97,14 +450,49 @@ public class ActionWorkflowRun implements Serializable {
       return false;
     }
     ActionWorkflowRun actionWorkflowRun = (ActionWorkflowRun) o;
-    return Objects.equals(this.headSha, actionWorkflowRun.headSha)
+    return Objects.equals(this.actor, actionWorkflowRun.actor)
+        && Objects.equals(this.completedAt, actionWorkflowRun.completedAt)
+        && Objects.equals(this.conclusion, actionWorkflowRun.conclusion)
+        && Objects.equals(this.displayTitle, actionWorkflowRun.displayTitle)
+        && Objects.equals(this.event, actionWorkflowRun.event)
+        && Objects.equals(this.headBranch, actionWorkflowRun.headBranch)
+        && Objects.equals(this.headRepository, actionWorkflowRun.headRepository)
+        && Objects.equals(this.headSha, actionWorkflowRun.headSha)
+        && Objects.equals(this.htmlUrl, actionWorkflowRun.htmlUrl)
         && Objects.equals(this.id, actionWorkflowRun.id)
-        && Objects.equals(this.repositoryId, actionWorkflowRun.repositoryId);
+        && Objects.equals(this.path, actionWorkflowRun.path)
+        && Objects.equals(this.repository, actionWorkflowRun.repository)
+        && Objects.equals(this.repositoryId, actionWorkflowRun.repositoryId)
+        && Objects.equals(this.runAttempt, actionWorkflowRun.runAttempt)
+        && Objects.equals(this.runNumber, actionWorkflowRun.runNumber)
+        && Objects.equals(this.startedAt, actionWorkflowRun.startedAt)
+        && Objects.equals(this.status, actionWorkflowRun.status)
+        && Objects.equals(this.triggerActor, actionWorkflowRun.triggerActor)
+        && Objects.equals(this.url, actionWorkflowRun.url);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(headSha, id, repositoryId);
+    return Objects.hash(
+        actor,
+        completedAt,
+        conclusion,
+        displayTitle,
+        event,
+        headBranch,
+        headRepository,
+        headSha,
+        htmlUrl,
+        id,
+        path,
+        repository,
+        repositoryId,
+        runAttempt,
+        runNumber,
+        startedAt,
+        status,
+        triggerActor,
+        url);
   }
 
   @Override
@@ -112,9 +500,25 @@ public class ActionWorkflowRun implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class ActionWorkflowRun {\n");
 
+    sb.append("    actor: ").append(toIndentedString(actor)).append("\n");
+    sb.append("    completedAt: ").append(toIndentedString(completedAt)).append("\n");
+    sb.append("    conclusion: ").append(toIndentedString(conclusion)).append("\n");
+    sb.append("    displayTitle: ").append(toIndentedString(displayTitle)).append("\n");
+    sb.append("    event: ").append(toIndentedString(event)).append("\n");
+    sb.append("    headBranch: ").append(toIndentedString(headBranch)).append("\n");
+    sb.append("    headRepository: ").append(toIndentedString(headRepository)).append("\n");
     sb.append("    headSha: ").append(toIndentedString(headSha)).append("\n");
+    sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    path: ").append(toIndentedString(path)).append("\n");
+    sb.append("    repository: ").append(toIndentedString(repository)).append("\n");
     sb.append("    repositoryId: ").append(toIndentedString(repositoryId)).append("\n");
+    sb.append("    runAttempt: ").append(toIndentedString(runAttempt)).append("\n");
+    sb.append("    runNumber: ").append(toIndentedString(runNumber)).append("\n");
+    sb.append("    startedAt: ").append(toIndentedString(startedAt)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    triggerActor: ").append(toIndentedString(triggerActor)).append("\n");
+    sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("}");
     return sb.toString();
   }

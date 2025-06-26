@@ -28,6 +28,12 @@ public class GitBlobResponse implements Serializable {
   @SerializedName("encoding")
   private String encoding = null;
 
+  @SerializedName("lfs_oid")
+  private String lfsOid = null;
+
+  @SerializedName("lfs_size")
+  private Long lfsSize = null;
+
   @SerializedName("sha")
   private String sha = null;
 
@@ -73,6 +79,44 @@ public class GitBlobResponse implements Serializable {
 
   public void setEncoding(String encoding) {
     this.encoding = encoding;
+  }
+
+  public GitBlobResponse lfsOid(String lfsOid) {
+    this.lfsOid = lfsOid;
+    return this;
+  }
+
+  /**
+   * Get lfsOid
+   *
+   * @return lfsOid
+   */
+  @Schema(description = "")
+  public String getLfsOid() {
+    return lfsOid;
+  }
+
+  public void setLfsOid(String lfsOid) {
+    this.lfsOid = lfsOid;
+  }
+
+  public GitBlobResponse lfsSize(Long lfsSize) {
+    this.lfsSize = lfsSize;
+    return this;
+  }
+
+  /**
+   * Get lfsSize
+   *
+   * @return lfsSize
+   */
+  @Schema(description = "")
+  public Long getLfsSize() {
+    return lfsSize;
+  }
+
+  public void setLfsSize(Long lfsSize) {
+    this.lfsSize = lfsSize;
   }
 
   public GitBlobResponse sha(String sha) {
@@ -143,6 +187,8 @@ public class GitBlobResponse implements Serializable {
     GitBlobResponse gitBlobResponse = (GitBlobResponse) o;
     return Objects.equals(this.content, gitBlobResponse.content)
         && Objects.equals(this.encoding, gitBlobResponse.encoding)
+        && Objects.equals(this.lfsOid, gitBlobResponse.lfsOid)
+        && Objects.equals(this.lfsSize, gitBlobResponse.lfsSize)
         && Objects.equals(this.sha, gitBlobResponse.sha)
         && Objects.equals(this.size, gitBlobResponse.size)
         && Objects.equals(this.url, gitBlobResponse.url);
@@ -150,7 +196,7 @@ public class GitBlobResponse implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, encoding, sha, size, url);
+    return Objects.hash(content, encoding, lfsOid, lfsSize, sha, size, url);
   }
 
   @Override
@@ -160,6 +206,8 @@ public class GitBlobResponse implements Serializable {
 
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    encoding: ").append(toIndentedString(encoding)).append("\n");
+    sb.append("    lfsOid: ").append(toIndentedString(lfsOid)).append("\n");
+    sb.append("    lfsSize: ").append(toIndentedString(lfsSize)).append("\n");
     sb.append("    sha: ").append(toIndentedString(sha)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");

@@ -26,6 +26,7 @@ import org.gitnex.tea4j.v2.models.CombinedStatus;
 import org.gitnex.tea4j.v2.models.Commit;
 import org.gitnex.tea4j.v2.models.CommitStatus;
 import org.gitnex.tea4j.v2.models.Compare;
+import org.gitnex.tea4j.v2.models.ContentsExtResponse;
 import org.gitnex.tea4j.v2.models.ContentsResponse;
 import org.gitnex.tea4j.v2.models.CreateActionWorkflowDispatch;
 import org.gitnex.tea4j.v2.models.CreateBranchProtectionOption;
@@ -1666,7 +1667,8 @@ public interface RepositoryApi {
 
   /**
    * Gets the metadata and contents (if a file) of an entry in a repository, or a list of entries if
-   * a dir
+   * a dir. This API follows GitHub&#x27;s design, and it is not easy to use. Recommend users to use
+   * the \&quot;contents-ext\&quot; API instead.
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
@@ -1683,7 +1685,35 @@ public interface RepositoryApi {
       @retrofit2.http.Query("ref") String ref);
 
   /**
-   * Gets the metadata of all the entries of the root dir
+   * The extended \&quot;contents\&quot; API, to get file metadata and/or content, or list a
+   * directory. It guarantees that only one of the response fields is set if the request succeeds.
+   * Users can pass \&quot;includes&#x3D;file_content\&quot; or
+   * \&quot;includes&#x3D;lfs_metadata\&quot; to retrieve more fields.
+   * \&quot;includes&#x3D;file_content\&quot; only works for single file, if you need to retrieve
+   * file contents in batch, use \&quot;file-contents\&quot; API after listing the directory.
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param filepath path of the dir, file, symlink or submodule in the repo (required)
+   * @param ref the name of the commit/branch/tag, default to the repository’s default branch.
+   *     (optional)
+   * @param includes By default this API&#x27;s response only contains file&#x27;s metadata. Use
+   *     comma-separated \&quot;includes\&quot; options to retrieve more fields. Option
+   *     \&quot;file_content\&quot; will try to retrieve the file content, option
+   *     \&quot;lfs_metadata\&quot; will try to retrieve LFS metadata. (optional)
+   * @return Call&lt;ContentsExtResponse&gt;
+   */
+  @GET("repos/{owner}/{repo}/contents-ext/{filepath}")
+  Call<ContentsExtResponse> repoGetContentsExt(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("filepath") String filepath,
+      @retrofit2.http.Query("ref") String ref,
+      @retrofit2.http.Query("includes") String includes);
+
+  /**
+   * Gets the metadata of all the entries of the root dir. This API follows GitHub&#x27;s design,
+   * and it is not easy to use. Recommend users to use our \&quot;contents-ext\&quot; API instead.
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
@@ -1716,7 +1746,7 @@ public interface RepositoryApi {
 
   /**
    * Get the metadata and contents of requested files See the POST method. This GET method supports
-   * to use JSON encoded request body in query parameter.
+   * using JSON encoded request body in query parameter.
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
@@ -2001,7 +2031,7 @@ public interface RepositoryApi {
    * @param repo name of the repo (required)
    * @param filepath path of the file to get, it should be \&quot;{ref}/{filepath}\&quot;. If there
    *     is no ref could be inferred, it will be treated as the default branch (required)
-   * @param ref The name of the commit/branch/tag. Default the repository’s default branch
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch
    *     (optional)
    * @return Call&lt;File&gt;
    */
@@ -2019,7 +2049,7 @@ public interface RepositoryApi {
    * @param repo name of the repo (required)
    * @param filepath path of the file to get, it should be \&quot;{ref}/{filepath}\&quot;. If there
    *     is no ref could be inferred, it will be treated as the default branch (required)
-   * @param ref The name of the commit/branch/tag. Default the repository’s default branch
+   * @param ref The name of the commit/branch/tag. Default to the repository’s default branch
    *     (optional)
    * @return Call&lt;File&gt;
    */

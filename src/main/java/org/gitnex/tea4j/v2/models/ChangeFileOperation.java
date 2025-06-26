@@ -33,11 +33,18 @@ public class ChangeFileOperation implements Serializable {
   @SerializedName("from_path")
   private String fromPath = null;
 
-  /** indicates what to do with the file */
+  /**
+   * indicates what to do with the file: \&quot;create\&quot; for creating a new file,
+   * \&quot;update\&quot; for updating an existing file, \&quot;upload\&quot; for creating or
+   * updating a file, \&quot;rename\&quot; for renaming a file, and \&quot;delete\&quot; for
+   * deleting an existing file.
+   */
   @JsonAdapter(OperationEnum.Adapter.class)
   public enum OperationEnum {
     CREATE("create"),
     UPDATE("update"),
+    UPLOAD("upload"),
+    RENAME("rename"),
     DELETE("delete");
 
     private String value;
@@ -94,11 +101,11 @@ public class ChangeFileOperation implements Serializable {
   }
 
   /**
-   * new or updated file content, must be base64 encoded
+   * new or updated file content, it must be base64 encoded
    *
    * @return content
    */
-  @Schema(description = "new or updated file content, must be base64 encoded")
+  @Schema(description = "new or updated file content, it must be base64 encoded")
   public String getContent() {
     return content;
   }
@@ -132,11 +139,19 @@ public class ChangeFileOperation implements Serializable {
   }
 
   /**
-   * indicates what to do with the file
+   * indicates what to do with the file: \&quot;create\&quot; for creating a new file,
+   * \&quot;update\&quot; for updating an existing file, \&quot;upload\&quot; for creating or
+   * updating a file, \&quot;rename\&quot; for renaming a file, and \&quot;delete\&quot; for
+   * deleting an existing file.
    *
    * @return operation
    */
-  @Schema(required = true, description = "indicates what to do with the file")
+  @Schema(
+      required = true,
+      description =
+          "indicates what to do with the file: \"create\" for creating a new file, \"update\" for"
+              + " updating an existing file, \"upload\" for creating or updating a file, \"rename\""
+              + " for renaming a file, and \"delete\" for deleting an existing file.")
   public OperationEnum getOperation() {
     return operation;
   }
@@ -170,13 +185,14 @@ public class ChangeFileOperation implements Serializable {
   }
 
   /**
-   * sha is the SHA for the file that already exists, required for update or delete
+   * the blob ID (SHA) for the file that already exists, required for changing existing files
    *
    * @return sha
    */
   @Schema(
       description =
-          "sha is the SHA for the file that already exists, required for update or delete")
+          "the blob ID (SHA) for the file that already exists, required for changing existing"
+              + " files")
   public String getSha() {
     return sha;
   }

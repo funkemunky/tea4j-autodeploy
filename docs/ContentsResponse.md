@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **lastAuthorDate** | [**Date**](Date.md) |  |  [optional]
 **lastCommitSha** | **String** |  |  [optional]
 **lastCommitterDate** | [**Date**](Date.md) |  |  [optional]
+**lfsOid** | **String** |  |  [optional]
+**lfsSize** | **Long** |  |  [optional]
 **name** | **String** |  |  [optional]
 **path** | **String** |  |  [optional]
 **sha** | **String** |  |  [optional]

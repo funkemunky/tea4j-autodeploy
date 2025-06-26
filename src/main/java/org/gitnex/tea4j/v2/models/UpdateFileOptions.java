@@ -229,11 +229,15 @@ public class UpdateFileOptions implements Serializable {
   }
 
   /**
-   * sha is the SHA for the file that already exists
+   * the blob ID (SHA) for the file that already exists, it is required for changing existing files
    *
    * @return sha
    */
-  @Schema(required = true, description = "sha is the SHA for the file that already exists")
+  @Schema(
+      required = true,
+      description =
+          "the blob ID (SHA) for the file that already exists, it is required for changing existing"
+              + " files")
   public String getSha() {
     return sha;
   }

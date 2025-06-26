@@ -56,6 +56,12 @@ public class ContentsResponse implements Serializable {
   @SerializedName("last_committer_date")
   private Date lastCommitterDate = null;
 
+  @SerializedName("lfs_oid")
+  private String lfsOid = null;
+
+  @SerializedName("lfs_size")
+  private Long lfsSize = null;
+
   @SerializedName("name")
   private String name = null;
 
@@ -251,6 +257,44 @@ public class ContentsResponse implements Serializable {
     this.lastCommitterDate = lastCommitterDate;
   }
 
+  public ContentsResponse lfsOid(String lfsOid) {
+    this.lfsOid = lfsOid;
+    return this;
+  }
+
+  /**
+   * Get lfsOid
+   *
+   * @return lfsOid
+   */
+  @Schema(description = "")
+  public String getLfsOid() {
+    return lfsOid;
+  }
+
+  public void setLfsOid(String lfsOid) {
+    this.lfsOid = lfsOid;
+  }
+
+  public ContentsResponse lfsSize(Long lfsSize) {
+    this.lfsSize = lfsSize;
+    return this;
+  }
+
+  /**
+   * Get lfsSize
+   *
+   * @return lfsSize
+   */
+  @Schema(description = "")
+  public Long getLfsSize() {
+    return lfsSize;
+  }
+
+  public void setLfsSize(Long lfsSize) {
+    this.lfsSize = lfsSize;
+  }
+
   public ContentsResponse name(String name) {
     this.name = name;
     return this;
@@ -424,6 +468,8 @@ public class ContentsResponse implements Serializable {
         && Objects.equals(this.lastAuthorDate, contentsResponse.lastAuthorDate)
         && Objects.equals(this.lastCommitSha, contentsResponse.lastCommitSha)
         && Objects.equals(this.lastCommitterDate, contentsResponse.lastCommitterDate)
+        && Objects.equals(this.lfsOid, contentsResponse.lfsOid)
+        && Objects.equals(this.lfsSize, contentsResponse.lfsSize)
         && Objects.equals(this.name, contentsResponse.name)
         && Objects.equals(this.path, contentsResponse.path)
         && Objects.equals(this.sha, contentsResponse.sha)
@@ -446,6 +492,8 @@ public class ContentsResponse implements Serializable {
         lastAuthorDate,
         lastCommitSha,
         lastCommitterDate,
+        lfsOid,
+        lfsSize,
         name,
         path,
         sha,
@@ -470,6 +518,8 @@ public class ContentsResponse implements Serializable {
     sb.append("    lastAuthorDate: ").append(toIndentedString(lastAuthorDate)).append("\n");
     sb.append("    lastCommitSha: ").append(toIndentedString(lastCommitSha)).append("\n");
     sb.append("    lastCommitterDate: ").append(toIndentedString(lastCommitterDate)).append("\n");
+    sb.append("    lfsOid: ").append(toIndentedString(lfsOid)).append("\n");
+    sb.append("    lfsSize: ").append(toIndentedString(lfsSize)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    sha: ").append(toIndentedString(sha)).append("\n");

@@ -200,11 +200,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get username
+   * username of the organization
    *
    * @return username
    */
-  @Schema(required = true, description = "")
+  @Schema(required = true, description = "username of the organization")
   public String getUsername() {
     return username;
   }

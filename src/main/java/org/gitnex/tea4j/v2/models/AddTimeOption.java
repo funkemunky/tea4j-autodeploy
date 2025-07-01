@@ -76,11 +76,11 @@ public class AddTimeOption implements Serializable {
   }
 
   /**
-   * User who spent the time (optional)
+   * username of the user who spent the time working on the issue (optional)
    *
    * @return userName
    */
-  @Schema(description = "User who spent the time (optional)")
+  @Schema(description = "username of the user who spent the time working on the issue (optional)")
   public String getUserName() {
     return userName;
   }

@@ -228,7 +228,7 @@ IssueApi apiInstance = new IssueApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 Long index = 789L; // Long | index of the issue
-String user = "user_example"; // String | user to subscribe
+String user = "user_example"; // String | username of the user to subscribe the issue to
 try {
     Void result = apiInstance.issueAddSubscription(owner, repo, index, user);
     System.out.println(result);
@@ -245,7 +245,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **index** | **Long**| index of the issue |
- **user** | **String**| user to subscribe |
+ **user** | **String**| username of the user to subscribe the issue to |
 
 ### Return type
 
@@ -2258,7 +2258,7 @@ IssueApi apiInstance = new IssueApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 Long index = 789L; // Long | index of the issue
-String user = "user_example"; // String | user witch unsubscribe
+String user = "user_example"; // String | username of the user to unsubscribe from an issue
 try {
     Void result = apiInstance.issueDeleteSubscription(owner, repo, index, user);
     System.out.println(result);
@@ -2275,7 +2275,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **index** | **Long**| index of the issue |
- **user** | **String**| user witch unsubscribe |
+ **user** | **String**| username of the user to unsubscribe from an issue |
 
 ### Return type
 

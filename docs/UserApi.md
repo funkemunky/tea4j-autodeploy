@@ -1630,7 +1630,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | user to block
+String username = "username_example"; // String | username of the user to block
 String note = "note_example"; // String | optional note for the block
 try {
     Void result = apiInstance.userBlockUser(username, note);
@@ -1645,7 +1645,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| user to block |
+ **username** | **String**| username of the user to block |
  **note** | **String**| optional note for the block | [optional]
 
 ### Return type
@@ -1719,8 +1719,8 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of following user
-String target = "target_example"; // String | username of followed user
+String username = "username_example"; // String | username of the following user
+String target = "target_example"; // String | username of the followed user
 try {
     Void result = apiInstance.userCheckFollowing(username, target);
     System.out.println(result);
@@ -1734,8 +1734,8 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of following user |
- **target** | **String**| username of followed user |
+ **username** | **String**| username of the following user |
+ **target** | **String**| username of the followed user |
 
 ### Return type
 
@@ -1808,7 +1808,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | user to check
+String username = "username_example"; // String | username of the user to check
 try {
     Void result = apiInstance.userCheckUserBlock(username);
     System.out.println(result);
@@ -1822,7 +1822,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| user to check |
+ **username** | **String**| username of the user to check |
 
 ### Return type
 
@@ -2152,7 +2152,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose token is to be created
 CreateAccessTokenOption body = new CreateAccessTokenOption(); // CreateAccessTokenOption | 
 try {
     AccessToken result = apiInstance.userCreateToken(username, body);
@@ -2167,7 +2167,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose token is to be created |
  **body** | [**CreateAccessTokenOption**](CreateAccessTokenOption.md)|  | [optional]
 
 ### Return type
@@ -2241,7 +2241,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of followed user
+String username = "username_example"; // String | username of the user to check for authenticated followers
 try {
     Void result = apiInstance.userCurrentCheckFollowing(username);
     System.out.println(result);
@@ -2255,7 +2255,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of followed user |
+ **username** | **String**| username of the user to check for authenticated followers |
 
 ### Return type
 
@@ -2417,7 +2417,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user to unfollow
+String username = "username_example"; // String | username of the user to unfollow
 try {
     Void result = apiInstance.userCurrentDeleteFollow(username);
     System.out.println(result);
@@ -2431,7 +2431,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user to unfollow |
+ **username** | **String**| username of the user to unfollow |
 
 ### Return type
 
@@ -3740,7 +3740,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user to follow
+String username = "username_example"; // String | username of the user to follow
 try {
     Void result = apiInstance.userCurrentPutFollow(username);
     System.out.println(result);
@@ -3754,7 +3754,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user to follow |
+ **username** | **String**| username of the user to follow |
 
 ### Return type
 
@@ -4009,7 +4009,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose token is to be deleted
 String token = "token_example"; // String | token to be deleted, identified by ID and if not available by name
 try {
     Void result = apiInstance.userDeleteAccessToken(username, token);
@@ -4024,7 +4024,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose token is to be deleted |
  **token** | **String**| token to be deleted, identified by ID and if not available by name |
 
 ### Return type
@@ -4531,7 +4531,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user to get
+String username = "username_example"; // String | username of the user whose data is to be listed
 try {
     User result = apiInstance.userGet(username);
     System.out.println(result);
@@ -4545,7 +4545,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user to get |
+ **username** | **String**| username of the user whose data is to be listed |
 
 ### Return type
 
@@ -4701,7 +4701,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user to get
+String username = "username_example"; // String | username of the user whose heatmap is to be obtained
 try {
     List<UserHeatmapData> result = apiInstance.userGetHeatmapData(username);
     System.out.println(result);
@@ -4715,7 +4715,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user to get |
+ **username** | **String**| username of the user whose heatmap is to be obtained |
 
 ### Return type
 
@@ -5223,7 +5223,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of to user whose access tokens are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -5239,7 +5239,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of to user whose access tokens are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -5314,7 +5314,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose activity feeds are to be listed
 Boolean onlyPerformedBy = true; // Boolean | if true, only show actions performed by the requested user
 Date date = new Date(); // Date | the date of the activities to be found
 Integer page = 56; // Integer | page number of results to return (1-based)
@@ -5332,7 +5332,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose activity feeds are to be listed |
  **onlyPerformedBy** | **Boolean**| if true, only show actions performed by the requested user | [optional]
  **date** | **Date**| the date of the activities to be found | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
@@ -5581,7 +5581,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose followers are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -5597,7 +5597,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose followers are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -5672,7 +5672,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose followed users are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -5688,7 +5688,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose followed users are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -5763,7 +5763,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose GPG key list is to be obtained
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -5779,7 +5779,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose GPG key list is to be obtained |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -5943,7 +5943,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose public keys are to be listed
 String fingerprint = "fingerprint_example"; // String | fingerprint of the key
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
@@ -5960,7 +5960,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose public keys are to be listed |
  **fingerprint** | **String**| fingerprint of the key | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
@@ -6036,7 +6036,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose owned repos are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -6052,7 +6052,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose owned repos are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -6127,7 +6127,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose starred repos are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -6143,7 +6143,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose starred repos are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -6218,7 +6218,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user whose watched repos are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -6234,7 +6234,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user whose watched repos are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -6491,7 +6491,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 UserApi apiInstance = new UserApi();
-String username = "username_example"; // String | user to unblock
+String username = "username_example"; // String | username of the user to unblock
 try {
     Void result = apiInstance.userUnblockUser(username);
     System.out.println(result);
@@ -6505,7 +6505,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| user to unblock |
+ **username** | **String**| username of the user to unblock |
 
 ### Return type
 

@@ -33,7 +33,7 @@ public class CreateUserOption implements Serializable {
   private String fullName = null;
 
   @SerializedName("login_name")
-  private String loginName = null;
+  private String loginName = "empty";
 
   @SerializedName("must_change_password")
   private Boolean mustChangePassword = null;
@@ -124,11 +124,13 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get loginName
+   * identifier of the user, provided by the external authenticator (if configured)
    *
    * @return loginName
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "identifier of the user, provided by the external authenticator (if configured)")
   public String getLoginName() {
     return loginName;
   }
@@ -238,11 +240,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get username
+   * username of the user
    *
    * @return username
    */
-  @Schema(required = true, description = "")
+  @Schema(required = true, description = "username of the user")
   public String getUsername() {
     return username;
   }

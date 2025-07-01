@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **location** | **String** |  |  [optional]
 **name** | **String** |  |  [optional]
 **repoAdminChangeTeamAccess** | **Boolean** |  |  [optional]
-**username** | **String** | deprecated |  [optional]
+**username** | **String** | username of the organization deprecated |  [optional]
 **visibility** | **String** |  |  [optional]
 **website** | **String** |  |  [optional]

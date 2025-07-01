@@ -361,11 +361,11 @@ public class User implements Serializable {
   }
 
   /**
-   * the user&#x27;s username
+   * login of the user, same as &#x60;username&#x60;
    *
    * @return login
    */
-  @Schema(description = "the user's username")
+  @Schema(description = "login of the user, same as `username`")
   public String getLogin() {
     return login;
   }
@@ -380,11 +380,13 @@ public class User implements Serializable {
   }
 
   /**
-   * the user&#x27;s authentication sign-in name.
+   * identifier of the user, provided by the external authenticator (if configured)
    *
    * @return loginName
    */
-  @Schema(description = "the user's authentication sign-in name.")
+  @Schema(
+      description =
+          "identifier of the user, provided by the external authenticator (if configured)")
   public String getLoginName() {
     return loginName;
   }

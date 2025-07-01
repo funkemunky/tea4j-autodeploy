@@ -50,7 +50,7 @@ public class EditUserOption implements Serializable {
   private String location = null;
 
   @SerializedName("login_name")
-  private String loginName = null;
+  private String loginName = "empty";
 
   @SerializedName("max_repo_creation")
   private Long maxRepoCreation = null;
@@ -253,11 +253,14 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get loginName
+   * identifier of the user, provided by the external authenticator (if configured)
    *
    * @return loginName
    */
-  @Schema(required = true, description = "")
+  @Schema(
+      required = true,
+      description =
+          "identifier of the user, provided by the external authenticator (if configured)")
   public String getLoginName() {
     return loginName;
   }

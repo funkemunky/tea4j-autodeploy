@@ -1216,7 +1216,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 Long id = 789L; // Long | id of the team
-String username = "username_example"; // String | username of the user to add
+String username = "username_example"; // String | username of the user to add to a team
 try {
     Void result = apiInstance.orgAddTeamMember(id, username);
     System.out.println(result);
@@ -1231,7 +1231,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **Long**| id of the team |
- **username** | **String**| username of the user to add |
+ **username** | **String**| username of the user to add to a team |
 
 ### Return type
 
@@ -1396,7 +1396,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user whose membership is to be concealed
 try {
     Void result = apiInstance.orgConcealMember(org, username);
     System.out.println(result);
@@ -1411,7 +1411,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user whose membership is to be concealed |
 
 ### Return type
 
@@ -2278,7 +2278,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user to remove from the organization
 try {
     Void result = apiInstance.orgDeleteMember(org, username);
     System.out.println(result);
@@ -2293,7 +2293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user to remove from the organization |
 
 ### Return type
 
@@ -3341,7 +3341,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 OrganizationApi apiInstance = new OrganizationApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose permissions are to be obtained
 String org = "org_example"; // String | name of the organization
 try {
     OrganizationPermissions result = apiInstance.orgGetUserPermissions(username, org);
@@ -3356,7 +3356,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose permissions are to be obtained |
  **org** | **String**| name of the organization |
 
 ### Return type
@@ -3431,7 +3431,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user to check for an organization membership
 try {
     Void result = apiInstance.orgIsMember(org, username);
     System.out.println(result);
@@ -3446,7 +3446,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user to check for an organization membership |
 
 ### Return type
 
@@ -3520,7 +3520,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user to check for a public organization membership
 try {
     Void result = apiInstance.orgIsPublicMember(org, username);
     System.out.println(result);
@@ -3535,7 +3535,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user to check for a public organization membership |
 
 ### Return type
 
@@ -4430,7 +4430,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 Long id = 789L; // Long | id of the team
-String username = "username_example"; // String | username of the member to list
+String username = "username_example"; // String | username of the user whose data is to be listed
 try {
     User result = apiInstance.orgListTeamMember(id, username);
     System.out.println(result);
@@ -4445,7 +4445,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **Long**| id of the team |
- **username** | **String**| username of the member to list |
+ **username** | **String**| username of the user whose data is to be listed |
 
 ### Return type
 
@@ -4882,7 +4882,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 OrganizationApi apiInstance = new OrganizationApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose organizations are to be listed
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -4898,7 +4898,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose organizations are to be listed |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 
@@ -4974,7 +4974,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user whose membership is to be publicized
 try {
     Void result = apiInstance.orgPublicizeMember(org, username);
     System.out.println(result);
@@ -4989,7 +4989,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user whose membership is to be publicized |
 
 ### Return type
 
@@ -5063,7 +5063,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 Long id = 789L; // Long | id of the team
-String username = "username_example"; // String | username of the user to remove
+String username = "username_example"; // String | username of the user to remove from a team
 try {
     Void result = apiInstance.orgRemoveTeamMember(id, username);
     System.out.println(result);
@@ -5078,7 +5078,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **Long**| id of the team |
- **username** | **String**| username of the user to remove |
+ **username** | **String**| username of the user to remove from a team |
 
 ### Return type
 
@@ -5334,7 +5334,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | user to block
+String username = "username_example"; // String | username of the user to block
 String note = "note_example"; // String | optional note for the block
 try {
     Void result = apiInstance.organizationBlockUser(org, username, note);
@@ -5350,7 +5350,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| user to block |
+ **username** | **String**| username of the user to block |
  **note** | **String**| optional note for the block | [optional]
 
 ### Return type
@@ -5425,7 +5425,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | user to check
+String username = "username_example"; // String | username of the user to check
 try {
     Void result = apiInstance.organizationCheckUserBlock(org, username);
     System.out.println(result);
@@ -5440,7 +5440,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| user to check |
+ **username** | **String**| username of the user to check |
 
 ### Return type
 
@@ -5605,7 +5605,7 @@ Token.setApiKey("YOUR API KEY");
 
 OrganizationApi apiInstance = new OrganizationApi();
 String org = "org_example"; // String | name of the organization
-String username = "username_example"; // String | user to unblock
+String username = "username_example"; // String | username of the user to unblock
 try {
     Void result = apiInstance.organizationUnblockUser(org, username);
     System.out.println(result);
@@ -5620,7 +5620,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**| name of the organization |
- **username** | **String**| user to unblock |
+ **username** | **String**| username of the user to unblock |
 
 ### Return type
 

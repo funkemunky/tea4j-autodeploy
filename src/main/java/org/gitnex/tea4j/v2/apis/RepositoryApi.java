@@ -639,7 +639,7 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param collaborator username of the collaborator to add (required)
+   * @param collaborator username of the user to add or update as a collaborator (required)
    * @param body (optional)
    * @return Call&lt;Void&gt;
    */
@@ -743,7 +743,7 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param collaborator username of the collaborator (required)
+   * @param collaborator username of the user to check for being a collaborator (required)
    * @return Call&lt;Void&gt;
    */
   @GET("repos/{owner}/{repo}/collaborators/{collaborator}")
@@ -2109,7 +2109,8 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param collaborator username of the collaborator (required)
+   * @param collaborator username of the collaborator whose permissions are to be obtained
+   *     (required)
    * @return Call&lt;RepoCollaboratorPermission&gt;
    */
   @GET("repos/{owner}/{repo}/collaborators/{collaborator}/permission")
@@ -3082,7 +3083,7 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param user username of user (required)
+   * @param user username of the user whose tracked times are to be listed (required)
    * @return Call&lt;List&lt;TrackedTime&gt;&gt;
    */
   @GET("repos/{owner}/{repo}/times/{user}")

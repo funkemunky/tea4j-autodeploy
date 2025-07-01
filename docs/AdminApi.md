@@ -95,7 +95,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user to whom a badge is to be added
 UserBadgeOption body = new UserBadgeOption(); // UserBadgeOption | 
 try {
     Void result = apiInstance.adminAddUserBadges(username, body);
@@ -110,7 +110,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user to whom a badge is to be added |
  **body** | [**UserBadgeOption**](UserBadgeOption.md)|  | [optional]
 
 ### Return type
@@ -361,7 +361,7 @@ Token.setApiKey("YOUR API KEY");
 
 AdminApi apiInstance = new AdminApi();
 CreateOrgOption body = new CreateOrgOption(); // CreateOrgOption | 
-String username = "username_example"; // String | username of the user that will own the created organization
+String username = "username_example"; // String | username of the user who will own the created organization
 try {
     Organization result = apiInstance.adminCreateOrg(body, username);
     System.out.println(result);
@@ -376,7 +376,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **body** | [**CreateOrgOption**](CreateOrgOption.md)|  |
- **username** | **String**| username of the user that will own the created organization |
+ **username** | **String**| username of the user who will own the created organization |
 
 ### Return type
 
@@ -449,7 +449,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of the user
+String username = "username_example"; // String | username of the user who is to receive a public key
 CreateKeyOption body = new CreateKeyOption(); // CreateKeyOption | 
 try {
     PublicKey result = apiInstance.adminCreatePublicKey(username, body);
@@ -464,7 +464,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of the user |
+ **username** | **String**| username of the user who is to receive a public key |
  **body** | [**CreateKeyOption**](CreateKeyOption.md)|  | [optional]
 
 ### Return type
@@ -539,7 +539,7 @@ Token.setApiKey("YOUR API KEY");
 
 AdminApi apiInstance = new AdminApi();
 CreateRepoOption body = new CreateRepoOption(); // CreateRepoOption | 
-String username = "username_example"; // String | username of the user. This user will own the created repository
+String username = "username_example"; // String | username of the user who will own the created repository
 try {
     Repository result = apiInstance.adminCreateRepo(body, username);
     System.out.println(result);
@@ -554,7 +554,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **body** | [**CreateRepoOption**](CreateRepoOption.md)|  |
- **username** | **String**| username of the user. This user will own the created repository |
+ **username** | **String**| username of the user who will own the created repository |
 
 ### Return type
 
@@ -1149,7 +1149,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of user to delete
+String username = "username_example"; // String | username of the user to delete
 Boolean purge = true; // Boolean | purge the user from the system completely
 try {
     Void result = apiInstance.adminDeleteUser(username, purge);
@@ -1164,7 +1164,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user to delete |
+ **username** | **String**| username of the user to delete |
  **purge** | **Boolean**| purge the user from the system completely | [optional]
 
 ### Return type
@@ -1238,7 +1238,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose badge is to be deleted
 UserBadgeOption body = new UserBadgeOption(); // UserBadgeOption | 
 try {
     Void result = apiInstance.adminDeleteUserBadges(username, body);
@@ -1253,7 +1253,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose badge is to be deleted |
  **body** | [**UserBadgeOption**](UserBadgeOption.md)|  | [optional]
 
 ### Return type
@@ -1327,7 +1327,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose public key is to be deleted
 Long id = 789L; // Long | id of the key to delete
 try {
     Void result = apiInstance.adminDeleteUserPublicKey(username, id);
@@ -1342,7 +1342,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose public key is to be deleted |
  **id** | **Long**| id of the key to delete |
 
 ### Return type
@@ -1505,7 +1505,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of user to edit
+String username = "username_example"; // String | username of the user whose data is to be edited
 EditUserOption body = new EditUserOption(); // EditUserOption | 
 try {
     User result = apiInstance.adminEditUser(username, body);
@@ -1520,7 +1520,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user to edit |
+ **username** | **String**| username of the user whose data is to be edited |
  **body** | [**EditUserOption**](EditUserOption.md)|  | [optional]
 
 ### Return type
@@ -2033,7 +2033,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 AdminApi apiInstance = new AdminApi();
-String username = "username_example"; // String | username of user
+String username = "username_example"; // String | username of the user whose badges are to be listed
 try {
     List<Badge> result = apiInstance.adminListUserBadges(username);
     System.out.println(result);
@@ -2047,7 +2047,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **String**| username of user |
+ **username** | **String**| username of the user whose badges are to be listed |
 
 ### Return type
 
@@ -2121,7 +2121,7 @@ Token.setApiKey("YOUR API KEY");
 
 AdminApi apiInstance = new AdminApi();
 RenameUserOption body = new RenameUserOption(); // RenameUserOption | 
-String username = "username_example"; // String | existing username of user
+String username = "username_example"; // String | current username of the user
 try {
     Void result = apiInstance.adminRenameUser(body, username);
     System.out.println(result);
@@ -2136,7 +2136,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **body** | [**RenameUserOption**](RenameUserOption.md)|  |
- **username** | **String**| existing username of user |
+ **username** | **String**| current username of the user |
 
 ### Return type
 
@@ -2301,7 +2301,7 @@ Token.setApiKey("YOUR API KEY");
 
 AdminApi apiInstance = new AdminApi();
 Long sourceId = 789L; // Long | ID of the user's login source to search for
-String loginName = "loginName_example"; // String | user's login name to search for
+String loginName = "loginName_example"; // String | identifier of the user, provided by the external authenticator
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
@@ -2318,7 +2318,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sourceId** | **Long**| ID of the user&#x27;s login source to search for | [optional]
- **loginName** | **String**| user&#x27;s login name to search for | [optional]
+ **loginName** | **String**| identifier of the user, provided by the external authenticator | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
 

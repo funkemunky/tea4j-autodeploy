@@ -164,11 +164,11 @@ public class TrackedTime implements Serializable {
   }
 
   /**
-   * Get userName
+   * username of the user
    *
    * @return userName
    */
-  @Schema(description = "")
+  @Schema(description = "username of the user")
   public String getUserName() {
     return userName;
   }

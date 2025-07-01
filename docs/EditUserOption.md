@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **email** | **String** |  |  [optional]
 **fullName** | **String** |  |  [optional]
 **location** | **String** |  |  [optional]
-**loginName** | **String** |  | 
+**loginName** | **String** | identifier of the user, provided by the external authenticator (if configured) | 
 **maxRepoCreation** | **Long** |  |  [optional]
 **mustChangePassword** | **Boolean** |  |  [optional]
 **password** | **String** |  |  [optional]

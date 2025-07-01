@@ -28,7 +28,7 @@ public interface AdminApi {
   /**
    * Add a badge to a user
    *
-   * @param username username of user (required)
+   * @param username username of the user to whom a badge is to be added (required)
    * @param body (optional)
    * @return Call&lt;Void&gt;
    */
@@ -62,7 +62,7 @@ public interface AdminApi {
    * Create an organization
    *
    * @param body (required)
-   * @param username username of the user that will own the created organization (required)
+   * @param username username of the user who will own the created organization (required)
    * @return Call&lt;Organization&gt;
    */
   @Headers({"Content-Type:application/json"})
@@ -73,7 +73,7 @@ public interface AdminApi {
   /**
    * Add a public key on behalf of a user
    *
-   * @param username username of the user (required)
+   * @param username username of the user who is to receive a public key (required)
    * @param body (optional)
    * @return Call&lt;PublicKey&gt;
    */
@@ -86,7 +86,7 @@ public interface AdminApi {
    * Create a repository on behalf of a user
    *
    * @param body (required)
-   * @param username username of the user. This user will own the created repository (required)
+   * @param username username of the user who will own the created repository (required)
    * @return Call&lt;Repository&gt;
    */
   @Headers({"Content-Type:application/json"})
@@ -155,7 +155,7 @@ public interface AdminApi {
   /**
    * Delete a user
    *
-   * @param username username of user to delete (required)
+   * @param username username of the user to delete (required)
    * @param purge purge the user from the system completely (optional)
    * @return Call&lt;Void&gt;
    */
@@ -167,7 +167,7 @@ public interface AdminApi {
   /**
    * Remove a badge from a user
    *
-   * @param username username of user (required)
+   * @param username username of the user whose badge is to be deleted (required)
    * @param body (optional)
    * @return Call&lt;Void&gt;
    */
@@ -179,7 +179,7 @@ public interface AdminApi {
   /**
    * Delete a user&#x27;s public key
    *
-   * @param username username of user (required)
+   * @param username username of the user whose public key is to be deleted (required)
    * @param id id of the key to delete (required)
    * @return Call&lt;Void&gt;
    */
@@ -202,7 +202,7 @@ public interface AdminApi {
   /**
    * Edit an existing user
    *
-   * @param username username of user to edit (required)
+   * @param username username of the user whose data is to be edited (required)
    * @param body (optional)
    * @return Call&lt;User&gt;
    */
@@ -267,7 +267,7 @@ public interface AdminApi {
   /**
    * List a user&#x27;s badges
    *
-   * @param username username of user (required)
+   * @param username username of the user whose badges are to be listed (required)
    * @return Call&lt;List&lt;Badge&gt;&gt;
    */
   @GET("admin/users/{username}/badges")
@@ -277,7 +277,7 @@ public interface AdminApi {
    * Rename a user
    *
    * @param body (required)
-   * @param username existing username of user (required)
+   * @param username current username of the user (required)
    * @return Call&lt;Void&gt;
    */
   @Headers({"Content-Type:application/json"})
@@ -303,7 +303,7 @@ public interface AdminApi {
    * Search users according filter conditions
    *
    * @param sourceId ID of the user&#x27;s login source to search for (optional)
-   * @param loginName user&#x27;s login name to search for (optional)
+   * @param loginName identifier of the user, provided by the external authenticator (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;User&gt;&gt;

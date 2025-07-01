@@ -213,11 +213,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * deprecated
+   * username of the organization deprecated
    *
    * @return username
    */
-  @Schema(description = "deprecated")
+  @Schema(description = "username of the organization deprecated")
   public String getUsername() {
     return username;
   }

@@ -57,7 +57,7 @@ public interface IssueApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param index index of the issue (required)
-   * @param user user to subscribe (required)
+   * @param user username of the user to subscribe the issue to (required)
    * @return Call&lt;Void&gt;
    */
   @PUT("repos/{owner}/{repo}/issues/{index}/subscriptions/{user}")
@@ -405,7 +405,7 @@ public interface IssueApi {
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
    * @param index index of the issue (required)
-   * @param user user witch unsubscribe (required)
+   * @param user username of the user to unsubscribe from an issue (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("repos/{owner}/{repo}/issues/{index}/subscriptions/{user}")

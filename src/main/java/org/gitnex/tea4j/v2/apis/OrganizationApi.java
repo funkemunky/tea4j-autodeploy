@@ -199,7 +199,7 @@ public interface OrganizationApi {
    * Add a team member
    *
    * @param id id of the team (required)
-   * @param username username of the user to add (required)
+   * @param username username of the user to add to a team (required)
    * @return Call&lt;Void&gt;
    */
   @PUT("teams/{id}/members/{username}")
@@ -224,7 +224,7 @@ public interface OrganizationApi {
    * Conceal a user&#x27;s membership
    *
    * @param org name of the organization (required)
-   * @param username username of the user (required)
+   * @param username username of the user whose membership is to be concealed (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("orgs/{org}/public_members/{username}")
@@ -330,7 +330,7 @@ public interface OrganizationApi {
    * Remove a member from an organization
    *
    * @param org name of the organization (required)
-   * @param username username of the user (required)
+   * @param username username of the user to remove from the organization (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("orgs/{org}/members/{username}")
@@ -462,7 +462,7 @@ public interface OrganizationApi {
   /**
    * Get user permissions in organization
    *
-   * @param username username of user (required)
+   * @param username username of the user whose permissions are to be obtained (required)
    * @param org name of the organization (required)
    * @return Call&lt;OrganizationPermissions&gt;
    */
@@ -474,7 +474,7 @@ public interface OrganizationApi {
    * Check if a user is a member of an organization
    *
    * @param org name of the organization (required)
-   * @param username username of the user (required)
+   * @param username username of the user to check for an organization membership (required)
    * @return Call&lt;Void&gt;
    */
   @GET("orgs/{org}/members/{username}")
@@ -485,7 +485,7 @@ public interface OrganizationApi {
    * Check if a user is a public member of an organization
    *
    * @param org name of the organization (required)
-   * @param username username of the user (required)
+   * @param username username of the user to check for a public organization membership (required)
    * @return Call&lt;Void&gt;
    */
   @GET("orgs/{org}/public_members/{username}")
@@ -623,7 +623,7 @@ public interface OrganizationApi {
    * List a particular member of team
    *
    * @param id id of the team (required)
-   * @param username username of the member to list (required)
+   * @param username username of the user whose data is to be listed (required)
    * @return Call&lt;User&gt;
    */
   @GET("teams/{id}/members/{username}")
@@ -689,7 +689,7 @@ public interface OrganizationApi {
   /**
    * List a user&#x27;s organizations
    *
-   * @param username username of user (required)
+   * @param username username of the user whose organizations are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;Organization&gt;&gt;
@@ -704,7 +704,7 @@ public interface OrganizationApi {
    * Publicize a user&#x27;s membership
    *
    * @param org name of the organization (required)
-   * @param username username of the user (required)
+   * @param username username of the user whose membership is to be publicized (required)
    * @return Call&lt;Void&gt;
    */
   @PUT("orgs/{org}/public_members/{username}")
@@ -715,7 +715,7 @@ public interface OrganizationApi {
    * Remove a team member
    *
    * @param id id of the team (required)
-   * @param username username of the user to remove (required)
+   * @param username username of the user to remove from a team (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("teams/{id}/members/{username}")
@@ -753,7 +753,7 @@ public interface OrganizationApi {
    * Block a user
    *
    * @param org name of the organization (required)
-   * @param username user to block (required)
+   * @param username username of the user to block (required)
    * @param note optional note for the block (optional)
    * @return Call&lt;Void&gt;
    */
@@ -767,7 +767,7 @@ public interface OrganizationApi {
    * Check if a user is blocked by the organization
    *
    * @param org name of the organization (required)
-   * @param username user to check (required)
+   * @param username username of the user to check (required)
    * @return Call&lt;Void&gt;
    */
   @GET("orgs/{org}/blocks/{username}")
@@ -792,7 +792,7 @@ public interface OrganizationApi {
    * Unblock a user
    *
    * @param org name of the organization (required)
-   * @param username user to unblock (required)
+   * @param username username of the user to unblock (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("orgs/{org}/blocks/{username}")

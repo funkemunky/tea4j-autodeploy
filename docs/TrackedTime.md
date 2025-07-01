@@ -9,4 +9,4 @@ Name | Type | Description | Notes
 **issueId** | **Long** | deprecated (only for backwards compatibility) |  [optional]
 **time** | **Long** | Time in seconds |  [optional]
 **userId** | **Long** | deprecated (only for backwards compatibility) |  [optional]
-**userName** | **String** |  |  [optional]
+**userName** | **String** | username of the user |  [optional]

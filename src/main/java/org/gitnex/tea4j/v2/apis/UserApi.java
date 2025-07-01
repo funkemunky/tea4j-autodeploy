@@ -229,7 +229,7 @@ public interface UserApi {
   /**
    * Block a user
    *
-   * @param username user to block (required)
+   * @param username username of the user to block (required)
    * @param note optional note for the block (optional)
    * @return Call&lt;Void&gt;
    */
@@ -240,8 +240,8 @@ public interface UserApi {
   /**
    * Check if one user is following another user
    *
-   * @param username username of following user (required)
-   * @param target username of followed user (required)
+   * @param username username of the following user (required)
+   * @param target username of the followed user (required)
    * @return Call&lt;Void&gt;
    */
   @GET("users/{username}/following/{target}")
@@ -252,7 +252,7 @@ public interface UserApi {
   /**
    * Check if a user is blocked by the authenticated user
    *
-   * @param username user to check (required)
+   * @param username username of the user to check (required)
    * @return Call&lt;Void&gt;
    */
   @GET("user/blocks/{username}")
@@ -290,7 +290,7 @@ public interface UserApi {
   /**
    * Create an access token
    *
-   * @param username username of user (required)
+   * @param username username of the user whose token is to be created (required)
    * @param body (optional)
    * @return Call&lt;AccessToken&gt;
    */
@@ -303,7 +303,7 @@ public interface UserApi {
   /**
    * Check whether a user is followed by the authenticated user
    *
-   * @param username username of followed user (required)
+   * @param username username of the user to check for authenticated followers (required)
    * @return Call&lt;Void&gt;
    */
   @GET("user/following/{username}")
@@ -323,7 +323,7 @@ public interface UserApi {
   /**
    * Unfollow a user
    *
-   * @param username username of user to unfollow (required)
+   * @param username username of the user to unfollow (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("user/following/{username}")
@@ -479,7 +479,7 @@ public interface UserApi {
   /**
    * Follow a user
    *
-   * @param username username of user to follow (required)
+   * @param username username of the user to follow (required)
    * @return Call&lt;Void&gt;
    */
   @PUT("user/following/{username}")
@@ -517,7 +517,7 @@ public interface UserApi {
   /**
    * delete an access token
    *
-   * @param username username of user (required)
+   * @param username username of the user whose token is to be deleted (required)
    * @param token token to be deleted, identified by ID and if not available by name (required)
    * @return Call&lt;Void&gt;
    */
@@ -576,7 +576,7 @@ public interface UserApi {
   /**
    * Get a user
    *
-   * @param username username of user to get (required)
+   * @param username username of the user whose data is to be listed (required)
    * @return Call&lt;User&gt;
    */
   @GET("users/{username}")
@@ -593,7 +593,7 @@ public interface UserApi {
   /**
    * Get a user&#x27;s heatmap
    *
-   * @param username username of user to get (required)
+   * @param username username of the user whose heatmap is to be obtained (required)
    * @return Call&lt;List&lt;UserHeatmapData&gt;&gt;
    */
   @GET("users/{username}/heatmap")
@@ -650,7 +650,7 @@ public interface UserApi {
   /**
    * List the authenticated user&#x27;s access tokens
    *
-   * @param username username of user (required)
+   * @param username username of to user whose access tokens are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;AccessToken&gt;&gt;
@@ -664,7 +664,7 @@ public interface UserApi {
   /**
    * List a user&#x27;s activity feeds
    *
-   * @param username username of user (required)
+   * @param username username of the user whose activity feeds are to be listed (required)
    * @param onlyPerformedBy if true, only show actions performed by the requested user (optional)
    * @param date the date of the activities to be found (optional)
    * @param page page number of results to return (1-based) (optional)
@@ -701,7 +701,7 @@ public interface UserApi {
   /**
    * List the given user&#x27;s followers
    *
-   * @param username username of user (required)
+   * @param username username of the user whose followers are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;User&gt;&gt;
@@ -715,7 +715,7 @@ public interface UserApi {
   /**
    * List the users that the given user is following
    *
-   * @param username username of user (required)
+   * @param username username of the user whose followed users are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;User&gt;&gt;
@@ -729,7 +729,7 @@ public interface UserApi {
   /**
    * List the given user&#x27;s GPG keys
    *
-   * @param username username of user (required)
+   * @param username username of the user whose GPG key list is to be obtained (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;GPGKey&gt;&gt;
@@ -754,7 +754,7 @@ public interface UserApi {
   /**
    * List the given user&#x27;s public keys
    *
-   * @param username username of user (required)
+   * @param username username of the user whose public keys are to be listed (required)
    * @param fingerprint fingerprint of the key (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
@@ -770,7 +770,7 @@ public interface UserApi {
   /**
    * List the repos owned by the given user
    *
-   * @param username username of user (required)
+   * @param username username of the user whose owned repos are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;Repository&gt;&gt;
@@ -784,7 +784,7 @@ public interface UserApi {
   /**
    * The repos that the given user has starred
    *
-   * @param username username of user (required)
+   * @param username username of the user whose starred repos are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;Repository&gt;&gt;
@@ -798,7 +798,7 @@ public interface UserApi {
   /**
    * List the repositories watched by a user
    *
-   * @param username username of the user (required)
+   * @param username username of the user whose watched repos are to be listed (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
    * @return Call&lt;List&lt;Repository&gt;&gt;
@@ -839,7 +839,7 @@ public interface UserApi {
   /**
    * Unblock a user
    *
-   * @param username user to unblock (required)
+   * @param username username of the user to unblock (required)
    * @return Call&lt;Void&gt;
    */
   @DELETE("user/blocks/{username}")

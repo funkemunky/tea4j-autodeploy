@@ -75,11 +75,11 @@ public class PayloadUser implements Serializable {
   }
 
   /**
-   * Get username
+   * username of the user
    *
    * @return username
    */
-  @Schema(description = "")
+  @Schema(description = "username of the user")
   public String getUsername() {
     return username;
   }

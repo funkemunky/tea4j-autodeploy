@@ -1694,13 +1694,17 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param filepath path of the dir, file, symlink or submodule in the repo (required)
+   * @param filepath path of the dir, file, symlink or submodule in the repo. Swagger requires path
+   *     parameter to be \&quot;required\&quot;, you can leave it empty or pass a single dot
+   *     (\&quot;.\&quot;) to get the root directory. (required)
    * @param ref the name of the commit/branch/tag, default to the repository’s default branch.
    *     (optional)
    * @param includes By default this API&#x27;s response only contains file&#x27;s metadata. Use
    *     comma-separated \&quot;includes\&quot; options to retrieve more fields. Option
-   *     \&quot;file_content\&quot; will try to retrieve the file content, option
-   *     \&quot;lfs_metadata\&quot; will try to retrieve LFS metadata. (optional)
+   *     \&quot;file_content\&quot; will try to retrieve the file content,
+   *     \&quot;lfs_metadata\&quot; will try to retrieve LFS metadata, \&quot;commit_metadata\&quot;
+   *     will try to retrieve commit metadata, and \&quot;commit_message\&quot; will try to retrieve
+   *     commit message. (optional)
    * @return Call&lt;ContentsExtResponse&gt;
    */
   @GET("repos/{owner}/{repo}/contents-ext/{filepath}")

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **gitUrl** | **String** |  |  [optional]
 **htmlUrl** | **String** |  |  [optional]
 **lastAuthorDate** | [**Date**](Date.md) |  |  [optional]
+**lastCommitMessage** | **String** |  |  [optional]
 **lastCommitSha** | **String** |  |  [optional]
 **lastCommitterDate** | [**Date**](Date.md) |  |  [optional]
 **lfsOid** | **String** |  |  [optional]

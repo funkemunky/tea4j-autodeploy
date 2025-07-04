@@ -9725,9 +9725,9 @@ Token.setApiKey("YOUR API KEY");
 RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
-String filepath = "filepath_example"; // String | path of the dir, file, symlink or submodule in the repo
+String filepath = "filepath_example"; // String | path of the dir, file, symlink or submodule in the repo. Swagger requires path parameter to be \"required\", you can leave it empty or pass a single dot (\".\") to get the root directory.
 String ref = "ref_example"; // String | the name of the commit/branch/tag, default to the repository’s default branch.
-String includes = "includes_example"; // String | By default this API's response only contains file's metadata. Use comma-separated \"includes\" options to retrieve more fields. Option \"file_content\" will try to retrieve the file content, option \"lfs_metadata\" will try to retrieve LFS metadata.
+String includes = "includes_example"; // String | By default this API's response only contains file's metadata. Use comma-separated \"includes\" options to retrieve more fields. Option \"file_content\" will try to retrieve the file content, \"lfs_metadata\" will try to retrieve LFS metadata, \"commit_metadata\" will try to retrieve commit metadata, and \"commit_message\" will try to retrieve commit message.
 try {
     ContentsExtResponse result = apiInstance.repoGetContentsExt(owner, repo, filepath, ref, includes);
     System.out.println(result);
@@ -9743,9 +9743,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
- **filepath** | **String**| path of the dir, file, symlink or submodule in the repo |
+ **filepath** | **String**| path of the dir, file, symlink or submodule in the repo. Swagger requires path parameter to be \&quot;required\&quot;, you can leave it empty or pass a single dot (\&quot;.\&quot;) to get the root directory. |
  **ref** | **String**| the name of the commit/branch/tag, default to the repository’s default branch. | [optional]
- **includes** | **String**| By default this API&#x27;s response only contains file&#x27;s metadata. Use comma-separated \&quot;includes\&quot; options to retrieve more fields. Option \&quot;file_content\&quot; will try to retrieve the file content, option \&quot;lfs_metadata\&quot; will try to retrieve LFS metadata. | [optional]
+ **includes** | **String**| By default this API&#x27;s response only contains file&#x27;s metadata. Use comma-separated \&quot;includes\&quot; options to retrieve more fields. Option \&quot;file_content\&quot; will try to retrieve the file content, \&quot;lfs_metadata\&quot; will try to retrieve LFS metadata, \&quot;commit_metadata\&quot; will try to retrieve commit metadata, and \&quot;commit_message\&quot; will try to retrieve commit message. | [optional]
 
 ### Return type
 

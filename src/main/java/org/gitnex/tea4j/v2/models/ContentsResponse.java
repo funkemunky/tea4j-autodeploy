@@ -50,6 +50,9 @@ public class ContentsResponse implements Serializable {
   @SerializedName("last_author_date")
   private Date lastAuthorDate = null;
 
+  @SerializedName("last_commit_message")
+  private String lastCommitMessage = null;
+
   @SerializedName("last_commit_sha")
   private String lastCommitSha = null;
 
@@ -217,6 +220,25 @@ public class ContentsResponse implements Serializable {
 
   public void setLastAuthorDate(Date lastAuthorDate) {
     this.lastAuthorDate = lastAuthorDate;
+  }
+
+  public ContentsResponse lastCommitMessage(String lastCommitMessage) {
+    this.lastCommitMessage = lastCommitMessage;
+    return this;
+  }
+
+  /**
+   * Get lastCommitMessage
+   *
+   * @return lastCommitMessage
+   */
+  @Schema(description = "")
+  public String getLastCommitMessage() {
+    return lastCommitMessage;
+  }
+
+  public void setLastCommitMessage(String lastCommitMessage) {
+    this.lastCommitMessage = lastCommitMessage;
   }
 
   public ContentsResponse lastCommitSha(String lastCommitSha) {
@@ -466,6 +488,7 @@ public class ContentsResponse implements Serializable {
         && Objects.equals(this.gitUrl, contentsResponse.gitUrl)
         && Objects.equals(this.htmlUrl, contentsResponse.htmlUrl)
         && Objects.equals(this.lastAuthorDate, contentsResponse.lastAuthorDate)
+        && Objects.equals(this.lastCommitMessage, contentsResponse.lastCommitMessage)
         && Objects.equals(this.lastCommitSha, contentsResponse.lastCommitSha)
         && Objects.equals(this.lastCommitterDate, contentsResponse.lastCommitterDate)
         && Objects.equals(this.lfsOid, contentsResponse.lfsOid)
@@ -490,6 +513,7 @@ public class ContentsResponse implements Serializable {
         gitUrl,
         htmlUrl,
         lastAuthorDate,
+        lastCommitMessage,
         lastCommitSha,
         lastCommitterDate,
         lfsOid,
@@ -516,6 +540,7 @@ public class ContentsResponse implements Serializable {
     sb.append("    gitUrl: ").append(toIndentedString(gitUrl)).append("\n");
     sb.append("    htmlUrl: ").append(toIndentedString(htmlUrl)).append("\n");
     sb.append("    lastAuthorDate: ").append(toIndentedString(lastAuthorDate)).append("\n");
+    sb.append("    lastCommitMessage: ").append(toIndentedString(lastCommitMessage)).append("\n");
     sb.append("    lastCommitSha: ").append(toIndentedString(lastCommitSha)).append("\n");
     sb.append("    lastCommitterDate: ").append(toIndentedString(lastCommitterDate)).append("\n");
     sb.append("    lfsOid: ").append(toIndentedString(lfsOid)).append("\n");

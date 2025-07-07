@@ -1,6 +1,6 @@
 # IssueApi
 
-All URIs are relative to *https://{{AppSubUrl | JSEscape}}/api/v1*
+All URIs are relative to *https://{{.SwaggerAppSubUrl}}/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------

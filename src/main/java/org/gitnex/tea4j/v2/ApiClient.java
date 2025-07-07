@@ -117,7 +117,7 @@ public class ApiClient {
     json = new JSON();
     okBuilder = new OkHttpClient.Builder();
 
-    String baseUrl = "https://{{AppSubUrl | JSEscape}}/api/v1";
+    String baseUrl = "https://{{.SwaggerAppSubUrl}}/api/v1";
     if (!baseUrl.endsWith("/")) baseUrl = baseUrl + "/";
 
     adapterBuilder =

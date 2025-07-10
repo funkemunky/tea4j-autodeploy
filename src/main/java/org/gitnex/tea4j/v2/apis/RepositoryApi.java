@@ -13,6 +13,7 @@ import org.gitnex.tea4j.v2.models.ActionVariable;
 import org.gitnex.tea4j.v2.models.ActionWorkflow;
 import org.gitnex.tea4j.v2.models.ActionWorkflowJob;
 import org.gitnex.tea4j.v2.models.ActionWorkflowJobsResponse;
+import org.gitnex.tea4j.v2.models.ActionWorkflowResponse;
 import org.gitnex.tea4j.v2.models.ActionWorkflowRun;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.AddCollaboratorOption;
@@ -186,10 +187,10 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @return Call&lt;List&lt;ActionWorkflow&gt;&gt;
+   * @return Call&lt;ActionWorkflowResponse&gt;
    */
   @GET("repos/{owner}/{repo}/actions/workflows")
-  Call<List<ActionWorkflow>> actionsListRepositoryWorkflows(
+  Call<ActionWorkflowResponse> actionsListRepositoryWorkflows(
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**

@@ -2841,7 +2841,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorkflowRuns"></a>
 # **getWorkflowRuns**
-> ActionArtifactsResponse getWorkflowRuns(owner, repo, event, branch, status, actor, headSha, page, limit)
+> ActionWorkflowRunsResponse getWorkflowRuns(owner, repo, event, branch, status, actor, headSha, page, limit)
 
 Lists all runs for a repository run
 
@@ -2907,7 +2907,7 @@ String headSha = "headSha_example"; // String | triggering sha of the workflow r
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
 try {
-    ActionArtifactsResponse result = apiInstance.getWorkflowRuns(owner, repo, event, branch, status, actor, headSha, page, limit);
+    ActionWorkflowRunsResponse result = apiInstance.getWorkflowRuns(owner, repo, event, branch, status, actor, headSha, page, limit);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#getWorkflowRuns");
@@ -2931,7 +2931,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ActionArtifactsResponse**](ActionArtifactsResponse.md)
+[**ActionWorkflowRunsResponse**](ActionWorkflowRunsResponse.md)
 
 ### Authorization
 

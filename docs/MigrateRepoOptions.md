@@ -21,9 +21,9 @@ Name | Type | Description | Notes
 **pullRequests** | **Boolean** |  |  [optional]
 **releases** | **Boolean** |  |  [optional]
 **repoName** | **String** |  | 
-**repoOwner** | **String** | Name of User or Organisation who will own Repo after migration |  [optional]
+**repoOwner** | **String** | the organization&#x27;s name or individual user&#x27;s name who will own the migrated repository |  [optional]
 **service** | [**ServiceEnum**](#ServiceEnum) |  |  [optional]
-**uid** | **Long** | deprecated (only for backwards compatibility) |  [optional]
+**uid** | **Long** | deprecated (only for backwards compatibility, use repo_owner instead) |  [optional]
 **wiki** | **Boolean** |  |  [optional]
 
 <a name="ServiceEnum"></a>

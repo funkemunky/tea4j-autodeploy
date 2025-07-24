@@ -498,11 +498,14 @@ public class MigrateRepoOptions implements Serializable {
   }
 
   /**
-   * Name of User or Organisation who will own Repo after migration
+   * the organization&#x27;s name or individual user&#x27;s name who will own the migrated
+   * repository
    *
    * @return repoOwner
    */
-  @Schema(description = "Name of User or Organisation who will own Repo after migration")
+  @Schema(
+      description =
+          "the organization's name or individual user's name who will own the migrated repository")
   public String getRepoOwner() {
     return repoOwner;
   }
@@ -536,11 +539,11 @@ public class MigrateRepoOptions implements Serializable {
   }
 
   /**
-   * deprecated (only for backwards compatibility)
+   * deprecated (only for backwards compatibility, use repo_owner instead)
    *
    * @return uid
    */
-  @Schema(description = "deprecated (only for backwards compatibility)")
+  @Schema(description = "deprecated (only for backwards compatibility, use repo_owner instead)")
   public Long getUid() {
     return uid;
   }

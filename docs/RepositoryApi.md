@@ -976,7 +976,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String variablename = "variablename_example"; // String | name of the variable
 CreateVariableOption body = new CreateVariableOption(); // CreateVariableOption | 
@@ -993,7 +993,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **variablename** | **String**| name of the variable |
  **body** | [**CreateVariableOption**](CreateVariableOption.md)|  | [optional]
@@ -1069,7 +1069,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 Integer run = 56; // Integer | runid of the workflow run
 try {
@@ -1085,7 +1085,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **run** | **Integer**| runid of the workflow run |
 
@@ -1160,7 +1160,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String artifactId = "artifactId_example"; // String | id of the artifact
 try {
@@ -1176,7 +1176,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **artifactId** | **String**| id of the artifact |
 
@@ -1433,7 +1433,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String variablename = "variablename_example"; // String | name of the variable
 try {
@@ -1449,7 +1449,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **variablename** | **String**| name of the variable |
 
@@ -1524,7 +1524,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 Integer jobId = 56; // Integer | id of the job
 try {
@@ -1540,7 +1540,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **jobId** | **Integer**| id of the job |
 
@@ -1615,7 +1615,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String artifactId = "artifactId_example"; // String | id of the artifact
 try {
@@ -1631,7 +1631,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **artifactId** | **String**| id of the artifact |
 
@@ -1706,7 +1706,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String templateOwner = "templateOwner_example"; // String | name of the template repository owner
+String templateOwner = "templateOwner_example"; // String | owner of the template repository
 String templateRepo = "templateRepo_example"; // String | name of the template repository
 GenerateRepoOption body = new GenerateRepoOption(); // GenerateRepoOption | 
 try {
@@ -1722,7 +1722,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **templateOwner** | **String**| name of the template repository owner |
+ **templateOwner** | **String**| owner of the template repository |
  **templateRepo** | **String**| name of the template repository |
  **body** | [**GenerateRepoOption**](GenerateRepoOption.md)|  | [optional]
 
@@ -1888,7 +1888,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String artifactId = "artifactId_example"; // String | id of the artifact
 try {
@@ -1904,7 +1904,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **artifactId** | **String**| id of the artifact |
 
@@ -1979,7 +1979,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String name = "name_example"; // String | name of the artifact
 try {
@@ -1995,7 +1995,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **name** | **String**| name of the artifact | [optional]
 
@@ -2070,7 +2070,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 Integer run = 56; // Integer | runid of the workflow run
 String name = "name_example"; // String | name of the artifact
@@ -2087,7 +2087,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **run** | **Integer**| runid of the workflow run |
  **name** | **String**| name of the artifact | [optional]
@@ -2434,7 +2434,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String variablename = "variablename_example"; // String | name of the variable
 try {
@@ -2450,7 +2450,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **variablename** | **String**| name of the variable |
 
@@ -2525,7 +2525,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
@@ -2542,7 +2542,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
@@ -2715,7 +2715,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String jobId = "jobId_example"; // String | id of the job
 try {
@@ -2731,7 +2731,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **jobId** | **String**| id of the job |
 
@@ -2806,7 +2806,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String run = "run_example"; // String | id of the run
 try {
@@ -2822,7 +2822,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **run** | **String**| id of the run |
 
@@ -2897,7 +2897,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String event = "event_example"; // String | workflow event name
 String branch = "branch_example"; // String | workflow branch
@@ -2919,7 +2919,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **event** | **String**| workflow event name | [optional]
  **branch** | **String**| workflow branch | [optional]
@@ -3186,7 +3186,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String status = "status_example"; // String | workflow status (pending, queued, in_progress, failure, success, skipped)
 Integer page = 56; // Integer | page number of results to return (1-based)
@@ -3204,7 +3204,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **status** | **String**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
@@ -3281,7 +3281,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 Integer run = 56; // Integer | runid of the workflow run
 String status = "status_example"; // String | workflow status (pending, queued, in_progress, failure, success, skipped)
@@ -3300,7 +3300,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **run** | **Integer**| runid of the workflow run |
  **status** | **String**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional]
@@ -12952,7 +12952,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | owner of the repository
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
@@ -12969,7 +12969,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| owner of the repository |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
@@ -14052,7 +14052,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | Owner of the repo
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | Name of the repo
 String baseBranch = "baseBranch_example"; // String | Filter by target base branch of the pull request
 String state = "open"; // String | State of pull request
@@ -14075,7 +14075,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| Owner of the repo |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| Name of the repo |
  **baseBranch** | **String**| Filter by target base branch of the pull request | [optional]
  **state** | **String**| State of pull request | [optional] [default to open] [enum: open, closed, all]
@@ -17503,7 +17503,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-String owner = "owner_example"; // String | name of the owner
+String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repository
 String variablename = "variablename_example"; // String | name of the variable
 UpdateVariableOption body = new UpdateVariableOption(); // UpdateVariableOption | 
@@ -17520,7 +17520,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **owner** | **String**| name of the owner |
+ **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repository |
  **variablename** | **String**| name of the variable |
  **body** | [**UpdateVariableOption**](UpdateVariableOption.md)|  | [optional]

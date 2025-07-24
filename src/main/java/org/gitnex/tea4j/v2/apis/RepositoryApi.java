@@ -222,7 +222,7 @@ public interface RepositoryApi {
   /**
    * Create a repo-level variable
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param variablename name of the variable (required)
    * @param body (optional)
@@ -239,7 +239,7 @@ public interface RepositoryApi {
   /**
    * Delete a workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param run runid of the workflow run (required)
    * @return Call&lt;Void&gt;
@@ -253,7 +253,7 @@ public interface RepositoryApi {
   /**
    * Deletes a specific artifact for a workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param artifactId id of the artifact (required)
    * @return Call&lt;Void&gt;
@@ -295,7 +295,7 @@ public interface RepositoryApi {
   /**
    * Delete a repo-level variable
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param variablename name of the variable (required)
    * @return Call&lt;ActionVariable&gt;
@@ -309,7 +309,7 @@ public interface RepositoryApi {
   /**
    * Downloads the job logs for a workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param jobId id of the job (required)
    * @return Call&lt;Void&gt;
@@ -323,7 +323,7 @@ public interface RepositoryApi {
   /**
    * Downloads a specific artifact for a workflow run redirects to blob url
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param artifactId id of the artifact (required)
    * @return Call&lt;Void&gt;
@@ -337,7 +337,7 @@ public interface RepositoryApi {
   /**
    * Create a repository using a template
    *
-   * @param templateOwner name of the template repository owner (required)
+   * @param templateOwner owner of the template repository (required)
    * @param templateRepo name of the template repository (required)
    * @param body (optional)
    * @return Call&lt;Repository&gt;
@@ -367,7 +367,7 @@ public interface RepositoryApi {
   /**
    * Gets a specific artifact for a workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param artifactId id of the artifact (required)
    * @return Call&lt;ActionArtifact&gt;
@@ -381,7 +381,7 @@ public interface RepositoryApi {
   /**
    * Lists all artifacts for a repository
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param name name of the artifact (optional)
    * @return Call&lt;ActionArtifactsResponse&gt;
@@ -395,7 +395,7 @@ public interface RepositoryApi {
   /**
    * Lists all artifacts for a repository run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param run runid of the workflow run (required)
    * @param name name of the artifact (optional)
@@ -450,7 +450,7 @@ public interface RepositoryApi {
   /**
    * Get a repo-level variable
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param variablename name of the variable (required)
    * @return Call&lt;ActionVariable&gt;
@@ -464,7 +464,7 @@ public interface RepositoryApi {
   /**
    * Get repo-level variables list
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
@@ -501,7 +501,7 @@ public interface RepositoryApi {
   /**
    * Gets a specific workflow job for a workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param jobId id of the job (required)
    * @return Call&lt;ActionWorkflowJob&gt;
@@ -515,7 +515,7 @@ public interface RepositoryApi {
   /**
    * Gets a specific workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param run id of the run (required)
    * @return Call&lt;ActionWorkflowRun&gt;
@@ -529,7 +529,7 @@ public interface RepositoryApi {
   /**
    * Lists all runs for a repository run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param event workflow event name (optional)
    * @param branch workflow branch (optional)
@@ -588,7 +588,7 @@ public interface RepositoryApi {
   /**
    * Lists all jobs for a repository
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
    *     (optional)
@@ -607,7 +607,7 @@ public interface RepositoryApi {
   /**
    * Lists all jobs for a workflow run
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param run runid of the workflow run (required)
    * @param status workflow status (pending, queued, in_progress, failure, success, skipped)
@@ -2247,7 +2247,7 @@ public interface RepositoryApi {
   /**
    * List an repo&#x27;s actions secrets
    *
-   * @param owner owner of the repository (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
@@ -2418,7 +2418,7 @@ public interface RepositoryApi {
   /**
    * List a repo&#x27;s pull requests
    *
-   * @param owner Owner of the repo (required)
+   * @param owner owner of the repo (required)
    * @param repo Name of the repo (required)
    * @param baseBranch Filter by target base branch of the pull request (optional)
    * @param state State of pull request (optional, default to open)
@@ -3037,7 +3037,7 @@ public interface RepositoryApi {
   /**
    * Update a repo-level variable
    *
-   * @param owner name of the owner (required)
+   * @param owner owner of the repo (required)
    * @param repo name of the repository (required)
    * @param variablename name of the variable (required)
    * @param body (optional)

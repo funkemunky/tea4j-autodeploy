@@ -17,8 +17,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 import java.util.Objects;
 
-/** GenerateRepoOption options when creating repository using a template */
-@Schema(description = "GenerateRepoOption options when creating repository using a template")
+/** GenerateRepoOption options when creating a repository using a template */
+@Schema(description = "GenerateRepoOption options when creating a repository using a template")
 public class GenerateRepoOption implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -178,11 +178,11 @@ public class GenerateRepoOption implements Serializable {
   }
 
   /**
-   * Name of the repository to create
+   * Get name
    *
    * @return name
    */
-  @Schema(required = true, description = "Name of the repository to create")
+  @Schema(required = true, description = "")
   public String getName() {
     return name;
   }
@@ -197,13 +197,14 @@ public class GenerateRepoOption implements Serializable {
   }
 
   /**
-   * The organization or person who will own the new repository
+   * the organization&#x27;s name or individual user&#x27;s name who will own the new repository
    *
    * @return owner
    */
   @Schema(
       required = true,
-      description = "The organization or person who will own the new repository")
+      description =
+          "the organization's name or individual user's name who will own the new repository")
   public String getOwner() {
     return owner;
   }

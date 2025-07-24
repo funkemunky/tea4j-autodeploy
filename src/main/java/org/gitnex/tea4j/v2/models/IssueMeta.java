@@ -56,11 +56,11 @@ public class IssueMeta implements Serializable {
   }
 
   /**
-   * Get owner
+   * owner of the issue&#x27;s repo
    *
    * @return owner
    */
-  @Schema(description = "")
+  @Schema(description = "owner of the issue's repo")
   public String getOwner() {
     return owner;
   }

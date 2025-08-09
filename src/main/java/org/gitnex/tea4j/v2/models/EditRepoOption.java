@@ -76,6 +76,9 @@ public class EditRepoOption implements Serializable {
   @SerializedName("has_actions")
   private Boolean hasActions = null;
 
+  @SerializedName("has_code")
+  private Boolean hasCode = null;
+
   @SerializedName("has_issues")
   private Boolean hasIssues = null;
 
@@ -494,6 +497,26 @@ public class EditRepoOption implements Serializable {
     this.hasActions = hasActions;
   }
 
+  public EditRepoOption hasCode(Boolean hasCode) {
+    this.hasCode = hasCode;
+    return this;
+  }
+
+  /**
+   * either &#x60;true&#x60; to enable code for this repository or &#x60;false&#x60; to disable it.
+   *
+   * @return hasCode
+   */
+  @Schema(
+      description = "either `true` to enable code for this repository or `false` to disable it.")
+  public Boolean isHasCode() {
+    return hasCode;
+  }
+
+  public void setHasCode(Boolean hasCode) {
+    this.hasCode = hasCode;
+  }
+
   public EditRepoOption hasIssues(Boolean hasIssues) {
     this.hasIssues = hasIssues;
     return this;
@@ -812,6 +835,7 @@ public class EditRepoOption implements Serializable {
         && Objects.equals(this.externalTracker, editRepoOption.externalTracker)
         && Objects.equals(this.externalWiki, editRepoOption.externalWiki)
         && Objects.equals(this.hasActions, editRepoOption.hasActions)
+        && Objects.equals(this.hasCode, editRepoOption.hasCode)
         && Objects.equals(this.hasIssues, editRepoOption.hasIssues)
         && Objects.equals(this.hasPackages, editRepoOption.hasPackages)
         && Objects.equals(this.hasProjects, editRepoOption.hasProjects)
@@ -849,6 +873,7 @@ public class EditRepoOption implements Serializable {
         externalTracker,
         externalWiki,
         hasActions,
+        hasCode,
         hasIssues,
         hasPackages,
         hasProjects,
@@ -898,6 +923,7 @@ public class EditRepoOption implements Serializable {
     sb.append("    externalTracker: ").append(toIndentedString(externalTracker)).append("\n");
     sb.append("    externalWiki: ").append(toIndentedString(externalWiki)).append("\n");
     sb.append("    hasActions: ").append(toIndentedString(hasActions)).append("\n");
+    sb.append("    hasCode: ").append(toIndentedString(hasCode)).append("\n");
     sb.append("    hasIssues: ").append(toIndentedString(hasIssues)).append("\n");
     sb.append("    hasPackages: ").append(toIndentedString(hasPackages)).append("\n");
     sb.append("    hasProjects: ").append(toIndentedString(hasProjects)).append("\n");

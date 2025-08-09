@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **forksCount** | **Long** |  |  [optional]
 **fullName** | **String** |  |  [optional]
 **hasActions** | **Boolean** |  |  [optional]
+**hasCode** | **Boolean** |  |  [optional]
 **hasIssues** | **Boolean** |  |  [optional]
 **hasPackages** | **Boolean** |  |  [optional]
 **hasProjects** | **Boolean** |  |  [optional]

@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **externalTracker** | [**ExternalTracker**](ExternalTracker.md) |  |  [optional]
 **externalWiki** | [**ExternalWiki**](ExternalWiki.md) |  |  [optional]
 **hasActions** | **Boolean** | either &#x60;true&#x60; to enable actions unit, or &#x60;false&#x60; to disable them. |  [optional]
+**hasCode** | **Boolean** | either &#x60;true&#x60; to enable code for this repository or &#x60;false&#x60; to disable it. |  [optional]
 **hasIssues** | **Boolean** | either &#x60;true&#x60; to enable issues for this repository or &#x60;false&#x60; to disable them. |  [optional]
 **hasPackages** | **Boolean** | either &#x60;true&#x60; to enable packages unit, or &#x60;false&#x60; to disable them. |  [optional]
 **hasProjects** | **Boolean** | either &#x60;true&#x60; to enable project unit, or &#x60;false&#x60; to disable them. |  [optional]

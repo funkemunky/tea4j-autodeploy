@@ -105,6 +105,9 @@ public class Repository implements Serializable {
   @SerializedName("has_actions")
   private Boolean hasActions = null;
 
+  @SerializedName("has_code")
+  private Boolean hasCode = null;
+
   @SerializedName("has_issues")
   private Boolean hasIssues = null;
 
@@ -740,6 +743,25 @@ public class Repository implements Serializable {
 
   public void setHasActions(Boolean hasActions) {
     this.hasActions = hasActions;
+  }
+
+  public Repository hasCode(Boolean hasCode) {
+    this.hasCode = hasCode;
+    return this;
+  }
+
+  /**
+   * Get hasCode
+   *
+   * @return hasCode
+   */
+  @Schema(description = "")
+  public Boolean isHasCode() {
+    return hasCode;
+  }
+
+  public void setHasCode(Boolean hasCode) {
+    this.hasCode = hasCode;
   }
 
   public Repository hasIssues(Boolean hasIssues) {
@@ -1534,6 +1556,7 @@ public class Repository implements Serializable {
         && Objects.equals(this.forksCount, repository.forksCount)
         && Objects.equals(this.fullName, repository.fullName)
         && Objects.equals(this.hasActions, repository.hasActions)
+        && Objects.equals(this.hasCode, repository.hasCode)
         && Objects.equals(this.hasIssues, repository.hasIssues)
         && Objects.equals(this.hasPackages, repository.hasPackages)
         && Objects.equals(this.hasProjects, repository.hasProjects)
@@ -1603,6 +1626,7 @@ public class Repository implements Serializable {
         forksCount,
         fullName,
         hasActions,
+        hasCode,
         hasIssues,
         hasPackages,
         hasProjects,
@@ -1684,6 +1708,7 @@ public class Repository implements Serializable {
     sb.append("    forksCount: ").append(toIndentedString(forksCount)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    hasActions: ").append(toIndentedString(hasActions)).append("\n");
+    sb.append("    hasCode: ").append(toIndentedString(hasCode)).append("\n");
     sb.append("    hasIssues: ").append(toIndentedString(hasIssues)).append("\n");
     sb.append("    hasPackages: ").append(toIndentedString(hasPackages)).append("\n");
     sb.append("    hasProjects: ").append(toIndentedString(hasProjects)).append("\n");

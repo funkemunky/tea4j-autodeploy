@@ -86,6 +86,7 @@ import org.gitnex.tea4j.v2.models.PullReviewRequestOptions;
 import org.gitnex.tea4j.v2.models.PushMirror;
 import org.gitnex.tea4j.v2.models.Reference;
 import org.gitnex.tea4j.v2.models.Release;
+import org.gitnex.tea4j.v2.models.RenameBranchRepoOption;
 import org.gitnex.tea4j.v2.models.RepoCollaboratorPermission;
 import org.gitnex.tea4j.v2.models.RepoTopicOptions;
 import org.gitnex.tea4j.v2.models.Repository;
@@ -100,7 +101,6 @@ import org.gitnex.tea4j.v2.models.TopicResponse;
 import org.gitnex.tea4j.v2.models.TrackedTime;
 import org.gitnex.tea4j.v2.models.TransferRepoOption;
 import org.gitnex.tea4j.v2.models.UpdateBranchProtectionPriories;
-import org.gitnex.tea4j.v2.models.UpdateBranchRepoOption;
 import org.gitnex.tea4j.v2.models.UpdateFileOptions;
 import org.gitnex.tea4j.v2.models.UpdateRepoAvatarOption;
 import org.gitnex.tea4j.v2.models.UpdateVariableOption;
@@ -2732,6 +2732,23 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
+   * Rename a branch
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param branch name of the branch (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("repos/{owner}/{repo}/branches/{branch}")
+  Call<Void> repoRenameBranch(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("branch") String branch,
+      @retrofit2.http.Body RenameBranchRepoOption body);
+
+  /**
    * Search for repositories
    *
    * @param q keyword (optional)
@@ -2911,23 +2928,6 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Body UpdateRepoAvatarOption body);
-
-  /**
-   * Update a branch
-   *
-   * @param owner owner of the repo (required)
-   * @param repo name of the repo (required)
-   * @param branch name of the branch (required)
-   * @param body (optional)
-   * @return Call&lt;Void&gt;
-   */
-  @Headers({"Content-Type:application/json"})
-  @PATCH("repos/{owner}/{repo}/branches/{branch}")
-  Call<Void> repoUpdateBranch(
-      @retrofit2.http.Path("owner") String owner,
-      @retrofit2.http.Path("repo") String repo,
-      @retrofit2.http.Path("branch") String branch,
-      @retrofit2.http.Body UpdateBranchRepoOption body);
 
   /**
    * Update the priorities of branch protections for a repository.

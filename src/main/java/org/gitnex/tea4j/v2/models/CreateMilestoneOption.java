@@ -91,11 +91,11 @@ public class CreateMilestoneOption implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides details about the milestone
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides details about the milestone")
   public String getDescription() {
     return description;
   }
@@ -148,11 +148,11 @@ public class CreateMilestoneOption implements Serializable {
   }
 
   /**
-   * Get title
+   * Title is the title of the new milestone
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "Title is the title of the new milestone")
   public String getTitle() {
     return title;
   }

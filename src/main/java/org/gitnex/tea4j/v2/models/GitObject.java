@@ -36,11 +36,11 @@ public class GitObject implements Serializable {
   }
 
   /**
-   * Get sha
+   * The SHA hash of the Git object
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA hash of the Git object")
   public String getSha() {
     return sha;
   }
@@ -55,11 +55,11 @@ public class GitObject implements Serializable {
   }
 
   /**
-   * Get type
+   * The type of the Git object (e.g., commit, tag, tree, blob)
    *
    * @return type
    */
-  @Schema(description = "")
+  @Schema(description = "The type of the Git object (e.g., commit, tag, tree, blob)")
   public String getType() {
     return type;
   }
@@ -74,11 +74,11 @@ public class GitObject implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL to access this Git object
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to access this Git object")
   public String getUrl() {
     return url;
   }

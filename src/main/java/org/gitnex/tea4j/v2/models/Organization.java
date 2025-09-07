@@ -61,11 +61,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get avatarUrl
+   * The URL of the organization&#x27;s avatar
    *
    * @return avatarUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL of the organization's avatar")
   public String getAvatarUrl() {
     return avatarUrl;
   }
@@ -80,11 +80,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get description
+   * The description of the organization
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "The description of the organization")
   public String getDescription() {
     return description;
   }
@@ -99,11 +99,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get email
+   * The email address of the organization
    *
    * @return email
    */
-  @Schema(description = "")
+  @Schema(description = "The email address of the organization")
   public String getEmail() {
     return email;
   }
@@ -118,11 +118,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get fullName
+   * The full display name of the organization
    *
    * @return fullName
    */
-  @Schema(description = "")
+  @Schema(description = "The full display name of the organization")
   public String getFullName() {
     return fullName;
   }
@@ -137,11 +137,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the organization
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the organization")
   public Long getId() {
     return id;
   }
@@ -156,11 +156,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get location
+   * The location of the organization
    *
    * @return location
    */
-  @Schema(description = "")
+  @Schema(description = "The location of the organization")
   public String getLocation() {
     return location;
   }
@@ -175,11 +175,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the organization
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the organization")
   public String getName() {
     return name;
   }
@@ -194,11 +194,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get repoAdminChangeTeamAccess
+   * Whether repository administrators can change team access
    *
    * @return repoAdminChangeTeamAccess
    */
-  @Schema(description = "")
+  @Schema(description = "Whether repository administrators can change team access")
   public Boolean isRepoAdminChangeTeamAccess() {
     return repoAdminChangeTeamAccess;
   }
@@ -232,11 +232,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get visibility
+   * The visibility level of the organization (public, limited, private)
    *
    * @return visibility
    */
-  @Schema(description = "")
+  @Schema(description = "The visibility level of the organization (public, limited, private)")
   public String getVisibility() {
     return visibility;
   }
@@ -251,11 +251,11 @@ public class Organization implements Serializable {
   }
 
   /**
-   * Get website
+   * The website URL of the organization
    *
    * @return website
    */
-  @Schema(description = "")
+  @Schema(description = "The website URL of the organization")
   public String getWebsite() {
     return website;
   }

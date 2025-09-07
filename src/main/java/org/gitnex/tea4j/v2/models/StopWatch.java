@@ -69,11 +69,11 @@ public class StopWatch implements Serializable {
   }
 
   /**
-   * Get duration
+   * Duration is a human-readable duration string
    *
    * @return duration
    */
-  @Schema(description = "")
+  @Schema(description = "Duration is a human-readable duration string")
   public String getDuration() {
     return duration;
   }
@@ -88,11 +88,11 @@ public class StopWatch implements Serializable {
   }
 
   /**
-   * Get issueIndex
+   * IssueIndex is the index number of the associated issue
    *
    * @return issueIndex
    */
-  @Schema(description = "")
+  @Schema(description = "IssueIndex is the index number of the associated issue")
   public Long getIssueIndex() {
     return issueIndex;
   }
@@ -107,11 +107,11 @@ public class StopWatch implements Serializable {
   }
 
   /**
-   * Get issueTitle
+   * IssueTitle is the title of the associated issue
    *
    * @return issueTitle
    */
-  @Schema(description = "")
+  @Schema(description = "IssueTitle is the title of the associated issue")
   public String getIssueTitle() {
     return issueTitle;
   }
@@ -126,11 +126,11 @@ public class StopWatch implements Serializable {
   }
 
   /**
-   * Get repoName
+   * RepoName is the name of the repository
    *
    * @return repoName
    */
-  @Schema(description = "")
+  @Schema(description = "RepoName is the name of the repository")
   public String getRepoName() {
     return repoName;
   }
@@ -145,11 +145,11 @@ public class StopWatch implements Serializable {
   }
 
   /**
-   * Get repoOwnerName
+   * RepoOwnerName is the name of the repository owner
    *
    * @return repoOwnerName
    */
-  @Schema(description = "")
+  @Schema(description = "RepoOwnerName is the name of the repository owner")
   public String getRepoOwnerName() {
     return repoOwnerName;
   }
@@ -164,11 +164,11 @@ public class StopWatch implements Serializable {
   }
 
   /**
-   * Get seconds
+   * Seconds is the total elapsed time in seconds
    *
    * @return seconds
    */
-  @Schema(description = "")
+  @Schema(description = "Seconds is the total elapsed time in seconds")
   public Long getSeconds() {
     return seconds;
   }

@@ -83,11 +83,11 @@ public class RepoCommit implements Serializable {
   }
 
   /**
-   * Get message
+   * Message is the commit message
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "Message is the commit message")
   public String getMessage() {
     return message;
   }
@@ -121,11 +121,11 @@ public class RepoCommit implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for the commit
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for the commit")
   public String getUrl() {
     return url;
   }

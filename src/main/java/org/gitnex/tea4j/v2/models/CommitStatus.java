@@ -43,7 +43,15 @@ public class CommitStatus implements Serializable {
   @SerializedName("id")
   private Long id = null;
 
-  /** Gets or Sets status */
+  /**
+   * State represents the status state (pending, success, error, failure) pending
+   * CommitStatusPending CommitStatusPending is for when the CommitStatus is Pending success
+   * CommitStatusSuccess CommitStatusSuccess is for when the CommitStatus is Success error
+   * CommitStatusError CommitStatusError is for when the CommitStatus is Error failure
+   * CommitStatusFailure CommitStatusFailure is for when the CommitStatus is Failure warning
+   * CommitStatusWarning CommitStatusWarning is for when the CommitStatus is Warning skipped
+   * CommitStatusSkipped CommitStatusSkipped is for when CommitStatus is Skipped
+   */
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
     PENDING("pending"),
@@ -110,11 +118,11 @@ public class CommitStatus implements Serializable {
   }
 
   /**
-   * Get context
+   * Context is the unique context identifier for the status
    *
    * @return context
    */
-  @Schema(description = "")
+  @Schema(description = "Context is the unique context identifier for the status")
   public String getContext() {
     return context;
   }
@@ -167,11 +175,11 @@ public class CommitStatus implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides a brief description of the status
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides a brief description of the status")
   public String getDescription() {
     return description;
   }
@@ -186,11 +194,11 @@ public class CommitStatus implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the commit status
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the commit status")
   public Long getId() {
     return id;
   }
@@ -205,11 +213,26 @@ public class CommitStatus implements Serializable {
   }
 
   /**
-   * Get status
+   * State represents the status state (pending, success, error, failure) pending
+   * CommitStatusPending CommitStatusPending is for when the CommitStatus is Pending success
+   * CommitStatusSuccess CommitStatusSuccess is for when the CommitStatus is Success error
+   * CommitStatusError CommitStatusError is for when the CommitStatus is Error failure
+   * CommitStatusFailure CommitStatusFailure is for when the CommitStatus is Failure warning
+   * CommitStatusWarning CommitStatusWarning is for when the CommitStatus is Warning skipped
+   * CommitStatusSkipped CommitStatusSkipped is for when CommitStatus is Skipped
    *
    * @return status
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "State represents the status state (pending, success, error, failure) pending"
+              + " CommitStatusPending  CommitStatusPending is for when the CommitStatus is Pending"
+              + " success CommitStatusSuccess  CommitStatusSuccess is for when the CommitStatus is"
+              + " Success error CommitStatusError  CommitStatusError is for when the CommitStatus"
+              + " is Error failure CommitStatusFailure  CommitStatusFailure is for when the"
+              + " CommitStatus is Failure warning CommitStatusWarning  CommitStatusWarning is for"
+              + " when the CommitStatus is Warning skipped CommitStatusSkipped  CommitStatusSkipped"
+              + " is for when CommitStatus is Skipped")
   public StatusEnum getStatus() {
     return status;
   }
@@ -224,11 +247,11 @@ public class CommitStatus implements Serializable {
   }
 
   /**
-   * Get targetUrl
+   * TargetURL is the URL to link to for more details
    *
    * @return targetUrl
    */
-  @Schema(description = "")
+  @Schema(description = "TargetURL is the URL to link to for more details")
   public String getTargetUrl() {
     return targetUrl;
   }
@@ -262,11 +285,11 @@ public class CommitStatus implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this status
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this status")
   public String getUrl() {
     return url;
   }

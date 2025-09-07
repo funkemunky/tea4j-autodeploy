@@ -53,11 +53,11 @@ public class Identity implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the person&#x27;s name
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the person's name")
   public String getName() {
     return name;
   }

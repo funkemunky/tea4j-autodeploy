@@ -43,11 +43,11 @@ public class PRBranchInfo implements Serializable {
   }
 
   /**
-   * Get label
+   * The display name of the branch
    *
    * @return label
    */
-  @Schema(description = "")
+  @Schema(description = "The display name of the branch")
   public String getLabel() {
     return label;
   }
@@ -62,11 +62,11 @@ public class PRBranchInfo implements Serializable {
   }
 
   /**
-   * Get ref
+   * The git reference of the branch
    *
    * @return ref
    */
-  @Schema(description = "")
+  @Schema(description = "The git reference of the branch")
   public String getRef() {
     return ref;
   }
@@ -100,11 +100,11 @@ public class PRBranchInfo implements Serializable {
   }
 
   /**
-   * Get repoId
+   * The unique identifier of the repository
    *
    * @return repoId
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the repository")
   public Long getRepoId() {
     return repoId;
   }
@@ -119,11 +119,11 @@ public class PRBranchInfo implements Serializable {
   }
 
   /**
-   * Get sha
+   * The commit SHA of the branch head
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "The commit SHA of the branch head")
   public String getSha() {
     return sha;
   }

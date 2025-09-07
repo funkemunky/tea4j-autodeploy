@@ -43,11 +43,11 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
   }
 
   /**
-   * Get confidentialClient
+   * Whether the client is confidential
    *
    * @return confidentialClient
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the client is confidential")
   public Boolean isConfidentialClient() {
     return confidentialClient;
   }
@@ -62,11 +62,11 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the OAuth2 application
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the OAuth2 application")
   public String getName() {
     return name;
   }
@@ -89,11 +89,11 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
   }
 
   /**
-   * Get redirectUris
+   * The list of allowed redirect URIs
    *
    * @return redirectUris
    */
-  @Schema(description = "")
+  @Schema(description = "The list of allowed redirect URIs")
   public List<String> getRedirectUris() {
     return redirectUris;
   }
@@ -109,11 +109,11 @@ public class CreateOAuth2ApplicationOptions implements Serializable {
   }
 
   /**
-   * Get skipSecondaryAuthorization
+   * Whether to skip secondary authorization
    *
    * @return skipSecondaryAuthorization
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to skip secondary authorization")
   public Boolean isSkipSecondaryAuthorization() {
     return skipSecondaryAuthorization;
   }

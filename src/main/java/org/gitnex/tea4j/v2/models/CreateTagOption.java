@@ -37,11 +37,11 @@ public class CreateTagOption implements Serializable {
   }
 
   /**
-   * Get message
+   * The message to associate with the tag
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "The message to associate with the tag")
   public String getMessage() {
     return message;
   }
@@ -75,11 +75,11 @@ public class CreateTagOption implements Serializable {
   }
 
   /**
-   * Get target
+   * The target commit SHA or branch name for the tag
    *
    * @return target
    */
-  @Schema(description = "")
+  @Schema(description = "The target commit SHA or branch name for the tag")
   public String getTarget() {
     return target;
   }

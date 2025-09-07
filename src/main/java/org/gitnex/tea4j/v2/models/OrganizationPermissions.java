@@ -43,11 +43,11 @@ public class OrganizationPermissions implements Serializable {
   }
 
   /**
-   * Get canCreateRepository
+   * Whether the user can create repositories in the organization
    *
    * @return canCreateRepository
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user can create repositories in the organization")
   public Boolean isCanCreateRepository() {
     return canCreateRepository;
   }
@@ -62,11 +62,11 @@ public class OrganizationPermissions implements Serializable {
   }
 
   /**
-   * Get canRead
+   * Whether the user can read the organization
    *
    * @return canRead
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user can read the organization")
   public Boolean isCanRead() {
     return canRead;
   }
@@ -81,11 +81,11 @@ public class OrganizationPermissions implements Serializable {
   }
 
   /**
-   * Get canWrite
+   * Whether the user can write to the organization
    *
    * @return canWrite
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user can write to the organization")
   public Boolean isCanWrite() {
     return canWrite;
   }
@@ -100,11 +100,11 @@ public class OrganizationPermissions implements Serializable {
   }
 
   /**
-   * Get isAdmin
+   * Whether the user is an admin of the organization
    *
    * @return isAdmin
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user is an admin of the organization")
   public Boolean isIsAdmin() {
     return isAdmin;
   }
@@ -119,11 +119,11 @@ public class OrganizationPermissions implements Serializable {
   }
 
   /**
-   * Get isOwner
+   * Whether the user is an owner of the organization
    *
    * @return isOwner
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user is an owner of the organization")
   public Boolean isIsOwner() {
     return isOwner;
   }

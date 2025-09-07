@@ -34,11 +34,11 @@ public class CommitAffectedFiles implements Serializable {
   }
 
   /**
-   * Get filename
+   * Filename is the path of the affected file
    *
    * @return filename
    */
-  @Schema(description = "")
+  @Schema(description = "Filename is the path of the affected file")
   public String getFilename() {
     return filename;
   }
@@ -53,11 +53,11 @@ public class CommitAffectedFiles implements Serializable {
   }
 
   /**
-   * Get status
+   * Status indicates how the file was affected (added, modified, deleted)
    *
    * @return status
    */
-  @Schema(description = "")
+  @Schema(description = "Status indicates how the file was affected (added, modified, deleted)")
   public String getStatus() {
     return status;
   }

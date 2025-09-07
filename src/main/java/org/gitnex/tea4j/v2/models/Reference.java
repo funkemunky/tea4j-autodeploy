@@ -55,11 +55,11 @@ public class Reference implements Serializable {
   }
 
   /**
-   * Get ref
+   * The name of the Git reference (e.g., refs/heads/main)
    *
    * @return ref
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the Git reference (e.g., refs/heads/main)")
   public String getRef() {
     return ref;
   }
@@ -74,11 +74,11 @@ public class Reference implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL to access this Git reference
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to access this Git reference")
   public String getUrl() {
     return url;
   }

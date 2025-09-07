@@ -51,11 +51,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get createdAt
+   * The timestamp when the token was created
    *
    * @return createdAt
    */
-  @Schema(description = "")
+  @Schema(description = "The timestamp when the token was created")
   public Date getCreatedAt() {
     return createdAt;
   }
@@ -70,11 +70,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the access token
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the access token")
   public Long getId() {
     return id;
   }
@@ -89,11 +89,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get lastUsedAt
+   * The timestamp when the token was last used
    *
    * @return lastUsedAt
    */
-  @Schema(description = "")
+  @Schema(description = "The timestamp when the token was last used")
   public Date getLastUsedAt() {
     return lastUsedAt;
   }
@@ -108,11 +108,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the access token
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the access token")
   public String getName() {
     return name;
   }
@@ -135,11 +135,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get scopes
+   * The scopes granted to this access token
    *
    * @return scopes
    */
-  @Schema(description = "")
+  @Schema(description = "The scopes granted to this access token")
   public List<String> getScopes() {
     return scopes;
   }
@@ -154,11 +154,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get sha1
+   * The SHA1 hash of the access token
    *
    * @return sha1
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA1 hash of the access token")
   public String getSha1() {
     return sha1;
   }
@@ -173,11 +173,11 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Get tokenLastEight
+   * The last eight characters of the token
    *
    * @return tokenLastEight
    */
-  @Schema(description = "")
+  @Schema(description = "The last eight characters of the token")
   public String getTokenLastEight() {
     return tokenLastEight;
   }

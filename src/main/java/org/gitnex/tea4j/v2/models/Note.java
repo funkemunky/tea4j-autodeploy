@@ -53,11 +53,11 @@ public class Note implements Serializable {
   }
 
   /**
-   * Get message
+   * The content message of the git note
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "The content message of the git note")
   public String getMessage() {
     return message;
   }

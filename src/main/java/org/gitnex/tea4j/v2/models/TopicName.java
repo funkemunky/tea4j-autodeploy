@@ -41,11 +41,11 @@ public class TopicName implements Serializable {
   }
 
   /**
-   * Get topics
+   * List of topic names
    *
    * @return topics
    */
-  @Schema(description = "")
+  @Schema(description = "List of topic names")
   public List<String> getTopics() {
     return topics;
   }

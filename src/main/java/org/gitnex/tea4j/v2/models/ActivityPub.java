@@ -31,11 +31,11 @@ public class ActivityPub implements Serializable {
   }
 
   /**
-   * Get _atContext
+   * Context defines the JSON-LD context for ActivityPub
    *
    * @return _atContext
    */
-  @Schema(description = "")
+  @Schema(description = "Context defines the JSON-LD context for ActivityPub")
   public String getAtContext() {
     return _atContext;
   }

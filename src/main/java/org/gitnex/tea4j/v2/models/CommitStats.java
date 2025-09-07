@@ -37,11 +37,11 @@ public class CommitStats implements Serializable {
   }
 
   /**
-   * Get additions
+   * Additions is the number of lines added
    *
    * @return additions
    */
-  @Schema(description = "")
+  @Schema(description = "Additions is the number of lines added")
   public Long getAdditions() {
     return additions;
   }
@@ -56,11 +56,11 @@ public class CommitStats implements Serializable {
   }
 
   /**
-   * Get deletions
+   * Deletions is the number of lines deleted
    *
    * @return deletions
    */
-  @Schema(description = "")
+  @Schema(description = "Deletions is the number of lines deleted")
   public Long getDeletions() {
     return deletions;
   }
@@ -75,11 +75,11 @@ public class CommitStats implements Serializable {
   }
 
   /**
-   * Get total
+   * Total is the total number of lines changed
    *
    * @return total
    */
-  @Schema(description = "")
+  @Schema(description = "Total is the total number of lines changed")
   public Long getTotal() {
     return total;
   }

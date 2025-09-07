@@ -31,11 +31,11 @@ public class EditReactionOption implements Serializable {
   }
 
   /**
-   * Get content
+   * The reaction content (e.g., emoji or reaction type)
    *
    * @return content
    */
-  @Schema(description = "")
+  @Schema(description = "The reaction content (e.g., emoji or reaction type)")
   public String getContent() {
     return content;
   }

@@ -52,11 +52,11 @@ public class WikiPage implements Serializable {
   }
 
   /**
-   * Get commitCount
+   * The number of commits that modified this page
    *
    * @return commitCount
    */
-  @Schema(description = "")
+  @Schema(description = "The number of commits that modified this page")
   public Long getCommitCount() {
     return commitCount;
   }
@@ -90,11 +90,11 @@ public class WikiPage implements Serializable {
   }
 
   /**
-   * Get footer
+   * The footer content for the wiki page
    *
    * @return footer
    */
-  @Schema(description = "")
+  @Schema(description = "The footer content for the wiki page")
   public String getFooter() {
     return footer;
   }
@@ -109,11 +109,11 @@ public class WikiPage implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * The HTML URL to view the wiki page
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The HTML URL to view the wiki page")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -147,11 +147,11 @@ public class WikiPage implements Serializable {
   }
 
   /**
-   * Get sidebar
+   * The sidebar content for the wiki page
    *
    * @return sidebar
    */
-  @Schema(description = "")
+  @Schema(description = "The sidebar content for the wiki page")
   public String getSidebar() {
     return sidebar;
   }
@@ -166,11 +166,11 @@ public class WikiPage implements Serializable {
   }
 
   /**
-   * Get subUrl
+   * The sub URL path for the wiki page
    *
    * @return subUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The sub URL path for the wiki page")
   public String getSubUrl() {
     return subUrl;
   }
@@ -185,11 +185,11 @@ public class WikiPage implements Serializable {
   }
 
   /**
-   * Get title
+   * The title of the wiki page
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "The title of the wiki page")
   public String getTitle() {
     return title;
   }

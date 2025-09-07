@@ -37,11 +37,11 @@ public class FileLinksResponse implements Serializable {
   }
 
   /**
-   * Get git
+   * GitURL is the Git API URL for this file
    *
    * @return git
    */
-  @Schema(description = "")
+  @Schema(description = "GitURL is the Git API URL for this file")
   public String getGit() {
     return git;
   }
@@ -56,11 +56,11 @@ public class FileLinksResponse implements Serializable {
   }
 
   /**
-   * Get html
+   * HTMLURL is the web URL for this file
    *
    * @return html
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for this file")
   public String getHtml() {
     return html;
   }
@@ -75,11 +75,11 @@ public class FileLinksResponse implements Serializable {
   }
 
   /**
-   * Get self
+   * Self is the API URL for this file
    *
    * @return self
    */
-  @Schema(description = "")
+  @Schema(description = "Self is the API URL for this file")
   public String getSelf() {
     return self;
   }

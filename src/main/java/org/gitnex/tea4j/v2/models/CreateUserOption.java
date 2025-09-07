@@ -105,11 +105,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get fullName
+   * The full display name of the user
    *
    * @return fullName
    */
-  @Schema(description = "")
+  @Schema(description = "The full display name of the user")
   public String getFullName() {
     return fullName;
   }
@@ -145,11 +145,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get mustChangePassword
+   * Whether the user must change password on first login
    *
    * @return mustChangePassword
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user must change password on first login")
   public Boolean isMustChangePassword() {
     return mustChangePassword;
   }
@@ -164,11 +164,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get password
+   * The plain text password for the user
    *
    * @return password
    */
-  @Schema(description = "")
+  @Schema(description = "The plain text password for the user")
   public String getPassword() {
     return password;
   }
@@ -183,11 +183,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get restricted
+   * Whether the user has restricted access privileges
    *
    * @return restricted
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user has restricted access privileges")
   public Boolean isRestricted() {
     return restricted;
   }
@@ -202,11 +202,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get sendNotify
+   * Whether to send welcome notification email to the user
    *
    * @return sendNotify
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to send welcome notification email to the user")
   public Boolean isSendNotify() {
     return sendNotify;
   }
@@ -221,11 +221,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get sourceId
+   * The authentication source ID to associate with the user
    *
    * @return sourceId
    */
-  @Schema(description = "")
+  @Schema(description = "The authentication source ID to associate with the user")
   public Long getSourceId() {
     return sourceId;
   }
@@ -259,11 +259,11 @@ public class CreateUserOption implements Serializable {
   }
 
   /**
-   * Get visibility
+   * User visibility level: public, limited, or private
    *
    * @return visibility
    */
-  @Schema(description = "")
+  @Schema(description = "User visibility level: public, limited, or private")
   public String getVisibility() {
     return visibility;
   }

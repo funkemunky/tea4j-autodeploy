@@ -54,11 +54,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get clientId
+   * The client ID of the OAuth2 application
    *
    * @return clientId
    */
-  @Schema(description = "")
+  @Schema(description = "The client ID of the OAuth2 application")
   public String getClientId() {
     return clientId;
   }
@@ -73,11 +73,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get clientSecret
+   * The client secret of the OAuth2 application
    *
    * @return clientSecret
    */
-  @Schema(description = "")
+  @Schema(description = "The client secret of the OAuth2 application")
   public String getClientSecret() {
     return clientSecret;
   }
@@ -92,11 +92,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get confidentialClient
+   * Whether the client is confidential
    *
    * @return confidentialClient
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the client is confidential")
   public Boolean isConfidentialClient() {
     return confidentialClient;
   }
@@ -111,11 +111,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get created
+   * The timestamp when the application was created
    *
    * @return created
    */
-  @Schema(description = "")
+  @Schema(description = "The timestamp when the application was created")
   public Date getCreated() {
     return created;
   }
@@ -130,11 +130,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the OAuth2 application
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the OAuth2 application")
   public Long getId() {
     return id;
   }
@@ -149,11 +149,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the OAuth2 application
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the OAuth2 application")
   public String getName() {
     return name;
   }
@@ -176,11 +176,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get redirectUris
+   * The list of allowed redirect URIs
    *
    * @return redirectUris
    */
-  @Schema(description = "")
+  @Schema(description = "The list of allowed redirect URIs")
   public List<String> getRedirectUris() {
     return redirectUris;
   }
@@ -195,11 +195,11 @@ public class OAuth2Application implements Serializable {
   }
 
   /**
-   * Get skipSecondaryAuthorization
+   * Whether to skip secondary authorization
    *
    * @return skipSecondaryAuthorization
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to skip secondary authorization")
   public Boolean isSkipSecondaryAuthorization() {
     return skipSecondaryAuthorization;
   }

@@ -46,11 +46,11 @@ public class EditReleaseOption implements Serializable {
   }
 
   /**
-   * Get body
+   * The new release notes or description
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "The new release notes or description")
   public String getBody() {
     return body;
   }
@@ -65,11 +65,11 @@ public class EditReleaseOption implements Serializable {
   }
 
   /**
-   * Get draft
+   * Whether to change the draft status
    *
    * @return draft
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to change the draft status")
   public Boolean isDraft() {
     return draft;
   }
@@ -84,11 +84,11 @@ public class EditReleaseOption implements Serializable {
   }
 
   /**
-   * Get name
+   * The new display title of the release
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The new display title of the release")
   public String getName() {
     return name;
   }
@@ -103,11 +103,11 @@ public class EditReleaseOption implements Serializable {
   }
 
   /**
-   * Get prerelease
+   * Whether to change the prerelease status
    *
    * @return prerelease
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to change the prerelease status")
   public Boolean isPrerelease() {
     return prerelease;
   }
@@ -122,11 +122,11 @@ public class EditReleaseOption implements Serializable {
   }
 
   /**
-   * Get tagName
+   * The new name of the git tag
    *
    * @return tagName
    */
-  @Schema(description = "")
+  @Schema(description = "The new name of the git tag")
   public String getTagName() {
     return tagName;
   }
@@ -141,11 +141,11 @@ public class EditReleaseOption implements Serializable {
   }
 
   /**
-   * Get targetCommitish
+   * The new target commitish for the release
    *
    * @return targetCommitish
    */
-  @Schema(description = "")
+  @Schema(description = "The new target commitish for the release")
   public String getTargetCommitish() {
     return targetCommitish;
   }

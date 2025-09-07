@@ -37,11 +37,11 @@ public class RepoCollaboratorPermission implements Serializable {
   }
 
   /**
-   * Get permission
+   * Permission level of the collaborator
    *
    * @return permission
    */
-  @Schema(description = "")
+  @Schema(description = "Permission level of the collaborator")
   public String getPermission() {
     return permission;
   }
@@ -56,11 +56,11 @@ public class RepoCollaboratorPermission implements Serializable {
   }
 
   /**
-   * Get roleName
+   * RoleName is the name of the permission role
    *
    * @return roleName
    */
-  @Schema(description = "")
+  @Schema(description = "RoleName is the name of the permission role")
   public String getRoleName() {
     return roleName;
   }

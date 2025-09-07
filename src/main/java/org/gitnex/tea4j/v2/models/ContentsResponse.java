@@ -133,11 +133,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get downloadUrl
+   * DownloadURL is the direct download URL for this file
    *
    * @return downloadUrl
    */
-  @Schema(description = "")
+  @Schema(description = "DownloadURL is the direct download URL for this file")
   public String getDownloadUrl() {
     return downloadUrl;
   }
@@ -171,11 +171,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get gitUrl
+   * GitURL is the Git API URL for this blob or tree
    *
    * @return gitUrl
    */
-  @Schema(description = "")
+  @Schema(description = "GitURL is the Git API URL for this blob or tree")
   public String getGitUrl() {
     return gitUrl;
   }
@@ -190,11 +190,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for this file or directory
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for this file or directory")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -228,11 +228,12 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get lastCommitMessage
+   * LastCommitMessage is the message of the last commit that affected this file
    *
    * @return lastCommitMessage
    */
-  @Schema(description = "")
+  @Schema(
+      description = "LastCommitMessage is the message of the last commit that affected this file")
   public String getLastCommitMessage() {
     return lastCommitMessage;
   }
@@ -247,11 +248,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get lastCommitSha
+   * LastCommitSHA is the SHA of the last commit that affected this file
    *
    * @return lastCommitSha
    */
-  @Schema(description = "")
+  @Schema(description = "LastCommitSHA is the SHA of the last commit that affected this file")
   public String getLastCommitSha() {
     return lastCommitSha;
   }
@@ -285,11 +286,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get lfsOid
+   * LfsOid is the Git LFS object ID if this file is stored in LFS
    *
    * @return lfsOid
    */
-  @Schema(description = "")
+  @Schema(description = "LfsOid is the Git LFS object ID if this file is stored in LFS")
   public String getLfsOid() {
     return lfsOid;
   }
@@ -304,11 +305,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get lfsSize
+   * LfsSize is the file size if this file is stored in LFS
    *
    * @return lfsSize
    */
-  @Schema(description = "")
+  @Schema(description = "LfsSize is the file size if this file is stored in LFS")
   public Long getLfsSize() {
     return lfsSize;
   }
@@ -323,11 +324,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the file or directory name
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the file or directory name")
   public String getName() {
     return name;
   }
@@ -342,11 +343,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get path
+   * Path is the full path to the file or directory
    *
    * @return path
    */
-  @Schema(description = "")
+  @Schema(description = "Path is the full path to the file or directory")
   public String getPath() {
     return path;
   }
@@ -361,11 +362,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get sha
+   * SHA is the Git blob or tree SHA
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "SHA is the Git blob or tree SHA")
   public String getSha() {
     return sha;
   }
@@ -380,11 +381,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get size
+   * Size is the file size in bytes
    *
    * @return size
    */
-  @Schema(description = "")
+  @Schema(description = "Size is the file size in bytes")
   public Long getSize() {
     return size;
   }
@@ -459,11 +460,11 @@ public class ContentsResponse implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this file or directory
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this file or directory")
   public String getUrl() {
     return url;
   }

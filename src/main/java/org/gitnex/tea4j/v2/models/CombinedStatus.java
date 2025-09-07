@@ -39,7 +39,15 @@ public class CombinedStatus implements Serializable {
   @SerializedName("sha")
   private String sha = null;
 
-  /** Gets or Sets state */
+  /**
+   * State is the overall combined status state pending CommitStatusPending CommitStatusPending is
+   * for when the CommitStatus is Pending success CommitStatusSuccess CommitStatusSuccess is for
+   * when the CommitStatus is Success error CommitStatusError CommitStatusError is for when the
+   * CommitStatus is Error failure CommitStatusFailure CommitStatusFailure is for when the
+   * CommitStatus is Failure warning CommitStatusWarning CommitStatusWarning is for when the
+   * CommitStatus is Warning skipped CommitStatusSkipped CommitStatusSkipped is for when
+   * CommitStatus is Skipped
+   */
   @JsonAdapter(StateEnum.Adapter.class)
   public enum StateEnum {
     PENDING("pending"),
@@ -106,11 +114,11 @@ public class CombinedStatus implements Serializable {
   }
 
   /**
-   * Get commitUrl
+   * CommitURL is the API URL for the commit
    *
    * @return commitUrl
    */
-  @Schema(description = "")
+  @Schema(description = "CommitURL is the API URL for the commit")
   public String getCommitUrl() {
     return commitUrl;
   }
@@ -144,11 +152,11 @@ public class CombinedStatus implements Serializable {
   }
 
   /**
-   * Get sha
+   * SHA is the commit SHA this status applies to
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "SHA is the commit SHA this status applies to")
   public String getSha() {
     return sha;
   }
@@ -163,11 +171,26 @@ public class CombinedStatus implements Serializable {
   }
 
   /**
-   * Get state
+   * State is the overall combined status state pending CommitStatusPending CommitStatusPending is
+   * for when the CommitStatus is Pending success CommitStatusSuccess CommitStatusSuccess is for
+   * when the CommitStatus is Success error CommitStatusError CommitStatusError is for when the
+   * CommitStatus is Error failure CommitStatusFailure CommitStatusFailure is for when the
+   * CommitStatus is Failure warning CommitStatusWarning CommitStatusWarning is for when the
+   * CommitStatus is Warning skipped CommitStatusSkipped CommitStatusSkipped is for when
+   * CommitStatus is Skipped
    *
    * @return state
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "State is the overall combined status state pending CommitStatusPending "
+              + " CommitStatusPending is for when the CommitStatus is Pending success"
+              + " CommitStatusSuccess  CommitStatusSuccess is for when the CommitStatus is Success"
+              + " error CommitStatusError  CommitStatusError is for when the CommitStatus is Error"
+              + " failure CommitStatusFailure  CommitStatusFailure is for when the CommitStatus is"
+              + " Failure warning CommitStatusWarning  CommitStatusWarning is for when the"
+              + " CommitStatus is Warning skipped CommitStatusSkipped  CommitStatusSkipped is for"
+              + " when CommitStatus is Skipped")
   public StateEnum getState() {
     return state;
   }
@@ -190,11 +213,11 @@ public class CombinedStatus implements Serializable {
   }
 
   /**
-   * Get statuses
+   * Statuses contains all individual commit statuses
    *
    * @return statuses
    */
-  @Schema(description = "")
+  @Schema(description = "Statuses contains all individual commit statuses")
   public List<CommitStatus> getStatuses() {
     return statuses;
   }
@@ -209,11 +232,11 @@ public class CombinedStatus implements Serializable {
   }
 
   /**
-   * Get totalCount
+   * TotalCount is the total number of statuses
    *
    * @return totalCount
    */
-  @Schema(description = "")
+  @Schema(description = "TotalCount is the total number of statuses")
   public Long getTotalCount() {
     return totalCount;
   }
@@ -228,11 +251,11 @@ public class CombinedStatus implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this combined status
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this combined status")
   public String getUrl() {
     return url;
   }

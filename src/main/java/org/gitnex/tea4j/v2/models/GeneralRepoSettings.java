@@ -46,11 +46,11 @@ public class GeneralRepoSettings implements Serializable {
   }
 
   /**
-   * Get httpGitDisabled
+   * HTTPGitDisabled indicates if HTTP Git operations are disabled
    *
    * @return httpGitDisabled
    */
-  @Schema(description = "")
+  @Schema(description = "HTTPGitDisabled indicates if HTTP Git operations are disabled")
   public Boolean isHttpGitDisabled() {
     return httpGitDisabled;
   }
@@ -65,11 +65,11 @@ public class GeneralRepoSettings implements Serializable {
   }
 
   /**
-   * Get lfsDisabled
+   * LFSDisabled indicates if Git LFS support is disabled
    *
    * @return lfsDisabled
    */
-  @Schema(description = "")
+  @Schema(description = "LFSDisabled indicates if Git LFS support is disabled")
   public Boolean isLfsDisabled() {
     return lfsDisabled;
   }
@@ -84,11 +84,11 @@ public class GeneralRepoSettings implements Serializable {
   }
 
   /**
-   * Get migrationsDisabled
+   * MigrationsDisabled indicates if repository migrations are disabled
    *
    * @return migrationsDisabled
    */
-  @Schema(description = "")
+  @Schema(description = "MigrationsDisabled indicates if repository migrations are disabled")
   public Boolean isMigrationsDisabled() {
     return migrationsDisabled;
   }
@@ -103,11 +103,11 @@ public class GeneralRepoSettings implements Serializable {
   }
 
   /**
-   * Get mirrorsDisabled
+   * MirrorsDisabled indicates if repository mirroring is disabled
    *
    * @return mirrorsDisabled
    */
-  @Schema(description = "")
+  @Schema(description = "MirrorsDisabled indicates if repository mirroring is disabled")
   public Boolean isMirrorsDisabled() {
     return mirrorsDisabled;
   }
@@ -122,11 +122,11 @@ public class GeneralRepoSettings implements Serializable {
   }
 
   /**
-   * Get starsDisabled
+   * StarsDisabled indicates if repository starring is disabled
    *
    * @return starsDisabled
    */
-  @Schema(description = "")
+  @Schema(description = "StarsDisabled indicates if repository starring is disabled")
   public Boolean isStarsDisabled() {
     return starsDisabled;
   }
@@ -141,11 +141,11 @@ public class GeneralRepoSettings implements Serializable {
   }
 
   /**
-   * Get timeTrackingDisabled
+   * TimeTrackingDisabled indicates if time tracking is disabled
    *
    * @return timeTrackingDisabled
    */
-  @Schema(description = "")
+  @Schema(description = "TimeTrackingDisabled indicates if time tracking is disabled")
   public Boolean isTimeTrackingDisabled() {
     return timeTrackingDisabled;
   }

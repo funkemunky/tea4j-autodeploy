@@ -37,11 +37,11 @@ public class GitHook implements Serializable {
   }
 
   /**
-   * Get content
+   * Content contains the script content of the hook
    *
    * @return content
    */
-  @Schema(description = "")
+  @Schema(description = "Content contains the script content of the hook")
   public String getContent() {
     return content;
   }
@@ -56,11 +56,11 @@ public class GitHook implements Serializable {
   }
 
   /**
-   * Get isActive
+   * IsActive indicates if the hook is active
    *
    * @return isActive
    */
-  @Schema(description = "")
+  @Schema(description = "IsActive indicates if the hook is active")
   public Boolean isIsActive() {
     return isActive;
   }
@@ -75,11 +75,11 @@ public class GitHook implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the name of the Git hook
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the name of the Git hook")
   public String getName() {
     return name;
   }

@@ -57,11 +57,11 @@ public class FileDeleteResponse implements Serializable {
   }
 
   /**
-   * Get content
+   * Content is always null for delete operations
    *
    * @return content
    */
-  @Schema(description = "")
+  @Schema(description = "Content is always null for delete operations")
   public Object getContent() {
     return content;
   }

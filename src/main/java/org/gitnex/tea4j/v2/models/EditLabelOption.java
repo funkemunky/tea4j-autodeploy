@@ -62,11 +62,11 @@ public class EditLabelOption implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides additional context about the label&#x27;s purpose
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides additional context about the label's purpose")
   public String getDescription() {
     return description;
   }
@@ -119,11 +119,11 @@ public class EditLabelOption implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the new display name for the label
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the new display name for the label")
   public String getName() {
     return name;
   }

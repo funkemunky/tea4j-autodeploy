@@ -34,11 +34,11 @@ public class GitignoreTemplateInfo implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the name of the gitignore template
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the name of the gitignore template")
   public String getName() {
     return name;
   }
@@ -53,11 +53,11 @@ public class GitignoreTemplateInfo implements Serializable {
   }
 
   /**
-   * Get source
+   * Source contains the content of the gitignore template
    *
    * @return source
    */
-  @Schema(description = "")
+  @Schema(description = "Source contains the content of the gitignore template")
   public String getSource() {
     return source;
   }

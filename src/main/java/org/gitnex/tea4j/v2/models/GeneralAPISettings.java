@@ -43,11 +43,11 @@ public class GeneralAPISettings implements Serializable {
   }
 
   /**
-   * Get defaultGitTreesPerPage
+   * DefaultGitTreesPerPage is the default number of Git tree items per page
    *
    * @return defaultGitTreesPerPage
    */
-  @Schema(description = "")
+  @Schema(description = "DefaultGitTreesPerPage is the default number of Git tree items per page")
   public Long getDefaultGitTreesPerPage() {
     return defaultGitTreesPerPage;
   }
@@ -62,11 +62,11 @@ public class GeneralAPISettings implements Serializable {
   }
 
   /**
-   * Get defaultMaxBlobSize
+   * DefaultMaxBlobSize is the default maximum blob size for API responses
    *
    * @return defaultMaxBlobSize
    */
-  @Schema(description = "")
+  @Schema(description = "DefaultMaxBlobSize is the default maximum blob size for API responses")
   public Long getDefaultMaxBlobSize() {
     return defaultMaxBlobSize;
   }
@@ -81,11 +81,11 @@ public class GeneralAPISettings implements Serializable {
   }
 
   /**
-   * Get defaultMaxResponseSize
+   * DefaultMaxResponseSize is the default maximum response size
    *
    * @return defaultMaxResponseSize
    */
-  @Schema(description = "")
+  @Schema(description = "DefaultMaxResponseSize is the default maximum response size")
   public Long getDefaultMaxResponseSize() {
     return defaultMaxResponseSize;
   }
@@ -100,11 +100,11 @@ public class GeneralAPISettings implements Serializable {
   }
 
   /**
-   * Get defaultPagingNum
+   * DefaultPagingNum is the default number of items per page
    *
    * @return defaultPagingNum
    */
-  @Schema(description = "")
+  @Schema(description = "DefaultPagingNum is the default number of items per page")
   public Long getDefaultPagingNum() {
     return defaultPagingNum;
   }
@@ -119,11 +119,11 @@ public class GeneralAPISettings implements Serializable {
   }
 
   /**
-   * Get maxResponseItems
+   * MaxResponseItems is the maximum number of items returned in API responses
    *
    * @return maxResponseItems
    */
-  @Schema(description = "")
+  @Schema(description = "MaxResponseItems is the maximum number of items returned in API responses")
   public Long getMaxResponseItems() {
     return maxResponseItems;
   }

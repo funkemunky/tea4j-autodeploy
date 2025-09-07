@@ -43,11 +43,11 @@ public class LicenseTemplateInfo implements Serializable {
   }
 
   /**
-   * Get body
+   * Body contains the full text of the license
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "Body contains the full text of the license")
   public String getBody() {
     return body;
   }
@@ -62,11 +62,11 @@ public class LicenseTemplateInfo implements Serializable {
   }
 
   /**
-   * Get implementation
+   * Implementation contains license implementation details
    *
    * @return implementation
    */
-  @Schema(description = "")
+  @Schema(description = "Implementation contains license implementation details")
   public String getImplementation() {
     return implementation;
   }
@@ -81,11 +81,11 @@ public class LicenseTemplateInfo implements Serializable {
   }
 
   /**
-   * Get key
+   * Key is the unique identifier for the license template
    *
    * @return key
    */
-  @Schema(description = "")
+  @Schema(description = "Key is the unique identifier for the license template")
   public String getKey() {
     return key;
   }
@@ -100,11 +100,11 @@ public class LicenseTemplateInfo implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the display name of the license
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the display name of the license")
   public String getName() {
     return name;
   }
@@ -119,11 +119,11 @@ public class LicenseTemplateInfo implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the reference URL for the license
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the reference URL for the license")
   public String getUrl() {
     return url;
   }

@@ -76,11 +76,13 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get effectiveBranchProtectionName
+   * EffectiveBranchProtectionName is the name of the effective branch protection rule
    *
    * @return effectiveBranchProtectionName
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "EffectiveBranchProtectionName is the name of the effective branch protection rule")
   public String getEffectiveBranchProtectionName() {
     return effectiveBranchProtectionName;
   }
@@ -95,11 +97,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get enableStatusCheck
+   * EnableStatusCheck indicates if status checks are enabled
    *
    * @return enableStatusCheck
    */
-  @Schema(description = "")
+  @Schema(description = "EnableStatusCheck indicates if status checks are enabled")
   public Boolean isEnableStatusCheck() {
     return enableStatusCheck;
   }
@@ -114,11 +116,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the branch name
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the branch name")
   public String getName() {
     return name;
   }
@@ -133,11 +135,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get _protected
+   * Protected indicates if the branch is protected
    *
    * @return _protected
    */
-  @Schema(description = "")
+  @Schema(description = "Protected indicates if the branch is protected")
   public Boolean isProtected() {
     return _protected;
   }
@@ -152,11 +154,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get requiredApprovals
+   * RequiredApprovals is the number of required approvals for pull requests
    *
    * @return requiredApprovals
    */
-  @Schema(description = "")
+  @Schema(description = "RequiredApprovals is the number of required approvals for pull requests")
   public Long getRequiredApprovals() {
     return requiredApprovals;
   }
@@ -179,11 +181,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get statusCheckContexts
+   * StatusCheckContexts contains the list of required status check contexts
    *
    * @return statusCheckContexts
    */
-  @Schema(description = "")
+  @Schema(description = "StatusCheckContexts contains the list of required status check contexts")
   public List<String> getStatusCheckContexts() {
     return statusCheckContexts;
   }
@@ -198,11 +200,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get userCanMerge
+   * UserCanMerge indicates if the current user can merge to this branch
    *
    * @return userCanMerge
    */
-  @Schema(description = "")
+  @Schema(description = "UserCanMerge indicates if the current user can merge to this branch")
   public Boolean isUserCanMerge() {
     return userCanMerge;
   }
@@ -217,11 +219,11 @@ public class Branch implements Serializable {
   }
 
   /**
-   * Get userCanPush
+   * UserCanPush indicates if the current user can push to this branch
    *
    * @return userCanPush
    */
-  @Schema(description = "")
+  @Schema(description = "UserCanPush indicates if the current user can push to this branch")
   public Boolean isUserCanPush() {
     return userCanPush;
   }

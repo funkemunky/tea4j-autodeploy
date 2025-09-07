@@ -87,11 +87,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get displayTitle
+   * DisplayTitle is the display title for the workflow run
    *
    * @return displayTitle
    */
-  @Schema(description = "")
+  @Schema(description = "DisplayTitle is the display title for the workflow run")
   public String getDisplayTitle() {
     return displayTitle;
   }
@@ -106,11 +106,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get event
+   * Event is the type of event that triggered the workflow
    *
    * @return event
    */
-  @Schema(description = "")
+  @Schema(description = "Event is the type of event that triggered the workflow")
   public String getEvent() {
     return event;
   }
@@ -125,11 +125,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get headBranch
+   * HeadBranch is the branch that triggered the workflow
    *
    * @return headBranch
    */
-  @Schema(description = "")
+  @Schema(description = "HeadBranch is the branch that triggered the workflow")
   public String getHeadBranch() {
     return headBranch;
   }
@@ -144,11 +144,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get headSha
+   * HeadSHA is the commit SHA that triggered the workflow
    *
    * @return headSha
    */
-  @Schema(description = "")
+  @Schema(description = "HeadSHA is the commit SHA that triggered the workflow")
   public String getHeadSha() {
     return headSha;
   }
@@ -163,11 +163,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the action task
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the action task")
   public Long getId() {
     return id;
   }
@@ -182,11 +182,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the name of the workflow
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the name of the workflow")
   public String getName() {
     return name;
   }
@@ -201,11 +201,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get runNumber
+   * RunNumber is the sequential number of the workflow run
    *
    * @return runNumber
    */
-  @Schema(description = "")
+  @Schema(description = "RunNumber is the sequential number of the workflow run")
   public Long getRunNumber() {
     return runNumber;
   }
@@ -239,11 +239,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get status
+   * Status indicates the current status of the workflow run
    *
    * @return status
    */
-  @Schema(description = "")
+  @Schema(description = "Status indicates the current status of the workflow run")
   public String getStatus() {
     return status;
   }
@@ -277,11 +277,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this workflow run
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this workflow run")
   public String getUrl() {
     return url;
   }
@@ -296,11 +296,11 @@ public class ActionTask implements Serializable {
   }
 
   /**
-   * Get workflowId
+   * WorkflowID is the identifier of the workflow
    *
    * @return workflowId
    */
-  @Schema(description = "")
+  @Schema(description = "WorkflowID is the identifier of the workflow")
   public String getWorkflowId() {
     return workflowId;
   }

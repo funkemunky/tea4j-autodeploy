@@ -104,11 +104,11 @@ public class EditTeamOption implements Serializable {
   }
 
   /**
-   * Get canCreateOrgRepo
+   * Whether the team can create repositories in the organization
    *
    * @return canCreateOrgRepo
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the team can create repositories in the organization")
   public Boolean isCanCreateOrgRepo() {
     return canCreateOrgRepo;
   }
@@ -123,11 +123,11 @@ public class EditTeamOption implements Serializable {
   }
 
   /**
-   * Get description
+   * The description of the team
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "The description of the team")
   public String getDescription() {
     return description;
   }
@@ -142,11 +142,11 @@ public class EditTeamOption implements Serializable {
   }
 
   /**
-   * Get includesAllRepositories
+   * Whether the team has access to all repositories in the organization
    *
    * @return includesAllRepositories
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the team has access to all repositories in the organization")
   public Boolean isIncludesAllRepositories() {
     return includesAllRepositories;
   }

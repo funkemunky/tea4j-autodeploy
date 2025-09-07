@@ -597,11 +597,11 @@ public class BranchProtection implements Serializable {
   }
 
   /**
-   * Get priority
+   * Priority is the priority of this branch protection rule
    *
    * @return priority
    */
-  @Schema(description = "")
+  @Schema(description = "Priority is the priority of this branch protection rule")
   public Long getPriority() {
     return priority;
   }
@@ -746,11 +746,11 @@ public class BranchProtection implements Serializable {
   }
 
   /**
-   * Get ruleName
+   * RuleName is the name of the branch protection rule
    *
    * @return ruleName
    */
-  @Schema(description = "")
+  @Schema(description = "RuleName is the name of the branch protection rule")
   public String getRuleName() {
     return ruleName;
   }

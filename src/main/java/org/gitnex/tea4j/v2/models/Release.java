@@ -87,11 +87,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get assets
+   * The files attached to the release
    *
    * @return assets
    */
-  @Schema(description = "")
+  @Schema(description = "The files attached to the release")
   public List<Attachment> getAssets() {
     return assets;
   }
@@ -125,11 +125,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get body
+   * The release notes or description
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "The release notes or description")
   public String getBody() {
     return body;
   }
@@ -163,11 +163,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get draft
+   * Whether the release is a draft
    *
    * @return draft
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the release is a draft")
   public Boolean isDraft() {
     return draft;
   }
@@ -182,11 +182,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * The HTML URL to view the release
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The HTML URL to view the release")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -201,11 +201,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the release
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the release")
   public Long getId() {
     return id;
   }
@@ -220,11 +220,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get name
+   * The display title of the release
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The display title of the release")
   public String getName() {
     return name;
   }
@@ -239,11 +239,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get prerelease
+   * Whether the release is a prerelease
    *
    * @return prerelease
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the release is a prerelease")
   public Boolean isPrerelease() {
     return prerelease;
   }
@@ -277,11 +277,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get tagName
+   * The name of the git tag associated with the release
    *
    * @return tagName
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the git tag associated with the release")
   public String getTagName() {
     return tagName;
   }
@@ -296,11 +296,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get tarballUrl
+   * The URL to download the tarball archive
    *
    * @return tarballUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to download the tarball archive")
   public String getTarballUrl() {
     return tarballUrl;
   }
@@ -315,11 +315,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get targetCommitish
+   * The target commitish for the release
    *
    * @return targetCommitish
    */
-  @Schema(description = "")
+  @Schema(description = "The target commitish for the release")
   public String getTargetCommitish() {
     return targetCommitish;
   }
@@ -334,11 +334,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get uploadUrl
+   * The URL template for uploading release assets
    *
    * @return uploadUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL template for uploading release assets")
   public String getUploadUrl() {
     return uploadUrl;
   }
@@ -353,11 +353,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get url
+   * The API URL of the release
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The API URL of the release")
   public String getUrl() {
     return url;
   }
@@ -372,11 +372,11 @@ public class Release implements Serializable {
   }
 
   /**
-   * Get zipballUrl
+   * The URL to download the zip archive
    *
    * @return zipballUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to download the zip archive")
   public String getZipballUrl() {
     return zipballUrl;
   }

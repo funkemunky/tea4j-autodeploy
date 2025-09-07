@@ -59,11 +59,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get badgeUrl
+   * BadgeURL is the URL for the workflow badge
    *
    * @return badgeUrl
    */
-  @Schema(description = "")
+  @Schema(description = "BadgeURL is the URL for the workflow badge")
   public String getBadgeUrl() {
     return badgeUrl;
   }
@@ -116,11 +116,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for viewing the workflow
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for viewing the workflow")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -135,11 +135,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the workflow
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the workflow")
   public String getId() {
     return id;
   }
@@ -154,11 +154,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the name of the workflow
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the name of the workflow")
   public String getName() {
     return name;
   }
@@ -173,11 +173,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get path
+   * Path is the file path of the workflow
    *
    * @return path
    */
-  @Schema(description = "")
+  @Schema(description = "Path is the file path of the workflow")
   public String getPath() {
     return path;
   }
@@ -192,11 +192,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get state
+   * State indicates if the workflow is active or disabled
    *
    * @return state
    */
-  @Schema(description = "")
+  @Schema(description = "State indicates if the workflow is active or disabled")
   public String getState() {
     return state;
   }
@@ -230,11 +230,11 @@ public class ActionWorkflow implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this workflow
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this workflow")
   public String getUrl() {
     return url;
   }

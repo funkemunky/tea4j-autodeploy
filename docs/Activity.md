@@ -4,18 +4,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **actUser** | [**User**](User.md) |  |  [optional]
-**actUserId** | **Long** |  |  [optional]
+**actUserId** | **Long** | The ID of the user who performed the action |  [optional]
 **comment** | [**Comment**](Comment.md) |  |  [optional]
-**commentId** | **Long** |  |  [optional]
-**content** | **String** |  |  [optional]
-**created** | [**Date**](Date.md) |  |  [optional]
-**id** | **Long** |  |  [optional]
-**isPrivate** | **Boolean** |  |  [optional]
+**commentId** | **Long** | The ID of the comment associated with the activity (if applicable) |  [optional]
+**content** | **String** | Additional content or details about the activity |  [optional]
+**created** | [**Date**](Date.md) | The date and time when the activity occurred |  [optional]
+**id** | **Long** | The unique identifier of the activity |  [optional]
+**isPrivate** | **Boolean** | Whether this activity is from a private repository |  [optional]
 **opType** | [**OpTypeEnum**](#OpTypeEnum) | the type of action |  [optional]
-**refName** | **String** |  |  [optional]
+**refName** | **String** | The name of the git reference (branch/tag) associated with the activity |  [optional]
 **repo** | [**Repository**](Repository.md) |  |  [optional]
-**repoId** | **Long** |  |  [optional]
-**userId** | **Long** |  |  [optional]
+**repoId** | **Long** | The ID of the repository associated with the activity |  [optional]
+**userId** | **Long** | The ID of the user who receives/sees this activity |  [optional]
 
 <a name="OpTypeEnum"></a>
 ## Enum: OpTypeEnum

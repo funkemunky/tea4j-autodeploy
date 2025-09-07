@@ -31,11 +31,11 @@ public class ServerVersion implements Serializable {
   }
 
   /**
-   * Get version
+   * Version is the server version string
    *
    * @return version
    */
-  @Schema(description = "")
+  @Schema(description = "Version is the server version string")
   public String getVersion() {
     return version;
   }

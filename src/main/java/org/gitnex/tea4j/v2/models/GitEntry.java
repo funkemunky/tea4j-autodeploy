@@ -46,11 +46,11 @@ public class GitEntry implements Serializable {
   }
 
   /**
-   * Get mode
+   * Mode is the file mode (permissions)
    *
    * @return mode
    */
-  @Schema(description = "")
+  @Schema(description = "Mode is the file mode (permissions)")
   public String getMode() {
     return mode;
   }
@@ -65,11 +65,11 @@ public class GitEntry implements Serializable {
   }
 
   /**
-   * Get path
+   * Path is the file or directory path
    *
    * @return path
    */
-  @Schema(description = "")
+  @Schema(description = "Path is the file or directory path")
   public String getPath() {
     return path;
   }
@@ -84,11 +84,11 @@ public class GitEntry implements Serializable {
   }
 
   /**
-   * Get sha
+   * SHA is the Git object SHA
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "SHA is the Git object SHA")
   public String getSha() {
     return sha;
   }
@@ -103,11 +103,11 @@ public class GitEntry implements Serializable {
   }
 
   /**
-   * Get size
+   * Size is the file size in bytes
    *
    * @return size
    */
-  @Schema(description = "")
+  @Schema(description = "Size is the file size in bytes")
   public Long getSize() {
     return size;
   }
@@ -122,11 +122,11 @@ public class GitEntry implements Serializable {
   }
 
   /**
-   * Get type
+   * Type indicates if this is a file, directory, or symlink
    *
    * @return type
    */
-  @Schema(description = "")
+  @Schema(description = "Type indicates if this is a file, directory, or symlink")
   public String getType() {
     return type;
   }
@@ -141,11 +141,11 @@ public class GitEntry implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this tree entry
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this tree entry")
   public String getUrl() {
     return url;
   }

@@ -50,11 +50,11 @@ public class NotificationThread implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the notification thread
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the notification thread")
   public Long getId() {
     return id;
   }
@@ -69,11 +69,11 @@ public class NotificationThread implements Serializable {
   }
 
   /**
-   * Get pinned
+   * Pinned indicates if the notification is pinned
    *
    * @return pinned
    */
-  @Schema(description = "")
+  @Schema(description = "Pinned indicates if the notification is pinned")
   public Boolean isPinned() {
     return pinned;
   }
@@ -126,11 +126,11 @@ public class NotificationThread implements Serializable {
   }
 
   /**
-   * Get unread
+   * Unread indicates if the notification has been read
    *
    * @return unread
    */
-  @Schema(description = "")
+  @Schema(description = "Unread indicates if the notification has been read")
   public Boolean isUnread() {
     return unread;
   }
@@ -145,11 +145,11 @@ public class NotificationThread implements Serializable {
   }
 
   /**
-   * Get updatedAt
+   * UpdatedAt is the time when the notification was last updated
    *
    * @return updatedAt
    */
-  @Schema(description = "")
+  @Schema(description = "UpdatedAt is the time when the notification was last updated")
   public Date getUpdatedAt() {
     return updatedAt;
   }
@@ -164,11 +164,11 @@ public class NotificationThread implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this notification thread
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this notification thread")
   public String getUrl() {
     return url;
   }

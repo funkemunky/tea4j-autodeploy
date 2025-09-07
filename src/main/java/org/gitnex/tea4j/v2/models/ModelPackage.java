@@ -94,11 +94,11 @@ public class ModelPackage implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * The HTML URL to view the package
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The HTML URL to view the package")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -113,11 +113,11 @@ public class ModelPackage implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the package
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the package")
   public Long getId() {
     return id;
   }
@@ -132,11 +132,11 @@ public class ModelPackage implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the package
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the package")
   public String getName() {
     return name;
   }
@@ -189,11 +189,11 @@ public class ModelPackage implements Serializable {
   }
 
   /**
-   * Get type
+   * The type of the package (e.g., npm, maven, docker)
    *
    * @return type
    */
-  @Schema(description = "")
+  @Schema(description = "The type of the package (e.g., npm, maven, docker)")
   public String getType() {
     return type;
   }
@@ -208,11 +208,11 @@ public class ModelPackage implements Serializable {
   }
 
   /**
-   * Get version
+   * The version of the package
    *
    * @return version
    */
-  @Schema(description = "")
+  @Schema(description = "The version of the package")
   public String getVersion() {
     return version;
   }

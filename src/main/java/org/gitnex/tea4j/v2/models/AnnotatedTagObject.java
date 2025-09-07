@@ -37,11 +37,11 @@ public class AnnotatedTagObject implements Serializable {
   }
 
   /**
-   * Get sha
+   * The SHA hash of the tagged object
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA hash of the tagged object")
   public String getSha() {
     return sha;
   }
@@ -56,11 +56,11 @@ public class AnnotatedTagObject implements Serializable {
   }
 
   /**
-   * Get type
+   * The type of the tagged object (e.g., commit, tree)
    *
    * @return type
    */
-  @Schema(description = "")
+  @Schema(description = "The type of the tagged object (e.g., commit, tree)")
   public String getType() {
     return type;
   }
@@ -75,11 +75,11 @@ public class AnnotatedTagObject implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL to access the tagged object
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to access the tagged object")
   public String getUrl() {
     return url;
   }

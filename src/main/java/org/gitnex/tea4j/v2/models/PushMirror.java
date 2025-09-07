@@ -72,11 +72,11 @@ public class PushMirror implements Serializable {
   }
 
   /**
-   * Get interval
+   * The sync interval for automatic updates
    *
    * @return interval
    */
-  @Schema(description = "")
+  @Schema(description = "The sync interval for automatic updates")
   public String getInterval() {
     return interval;
   }
@@ -91,11 +91,11 @@ public class PushMirror implements Serializable {
   }
 
   /**
-   * Get lastError
+   * The last error message encountered during sync
    *
    * @return lastError
    */
-  @Schema(description = "")
+  @Schema(description = "The last error message encountered during sync")
   public String getLastError() {
     return lastError;
   }
@@ -129,11 +129,11 @@ public class PushMirror implements Serializable {
   }
 
   /**
-   * Get remoteAddress
+   * The remote repository URL being mirrored to
    *
    * @return remoteAddress
    */
-  @Schema(description = "")
+  @Schema(description = "The remote repository URL being mirrored to")
   public String getRemoteAddress() {
     return remoteAddress;
   }
@@ -148,11 +148,11 @@ public class PushMirror implements Serializable {
   }
 
   /**
-   * Get remoteName
+   * The name of the remote in the git configuration
    *
    * @return remoteName
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the remote in the git configuration")
   public String getRemoteName() {
     return remoteName;
   }
@@ -167,11 +167,11 @@ public class PushMirror implements Serializable {
   }
 
   /**
-   * Get repoName
+   * The name of the source repository
    *
    * @return repoName
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the source repository")
   public String getRepoName() {
     return repoName;
   }
@@ -186,11 +186,11 @@ public class PushMirror implements Serializable {
   }
 
   /**
-   * Get syncOnCommit
+   * Whether to sync on every commit
    *
    * @return syncOnCommit
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to sync on every commit")
   public Boolean isSyncOnCommit() {
     return syncOnCommit;
   }

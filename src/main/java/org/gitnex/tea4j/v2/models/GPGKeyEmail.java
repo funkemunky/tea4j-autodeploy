@@ -34,11 +34,11 @@ public class GPGKeyEmail implements Serializable {
   }
 
   /**
-   * Get email
+   * The email address associated with the GPG key
    *
    * @return email
    */
-  @Schema(description = "")
+  @Schema(description = "The email address associated with the GPG key")
   public String getEmail() {
     return email;
   }
@@ -53,11 +53,11 @@ public class GPGKeyEmail implements Serializable {
   }
 
   /**
-   * Get verified
+   * Whether the email address has been verified
    *
    * @return verified
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the email address has been verified")
   public Boolean isVerified() {
     return verified;
   }

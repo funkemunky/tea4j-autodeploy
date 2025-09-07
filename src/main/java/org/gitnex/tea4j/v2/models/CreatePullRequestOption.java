@@ -64,11 +64,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get assignee
+   * The primary assignee username
    *
    * @return assignee
    */
-  @Schema(description = "")
+  @Schema(description = "The primary assignee username")
   public String getAssignee() {
     return assignee;
   }
@@ -91,11 +91,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get assignees
+   * The list of assignee usernames
    *
    * @return assignees
    */
-  @Schema(description = "")
+  @Schema(description = "The list of assignee usernames")
   public List<String> getAssignees() {
     return assignees;
   }
@@ -110,11 +110,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get base
+   * The base branch for the pull request
    *
    * @return base
    */
-  @Schema(description = "")
+  @Schema(description = "The base branch for the pull request")
   public String getBase() {
     return base;
   }
@@ -129,11 +129,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get body
+   * The description body of the pull request
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "The description body of the pull request")
   public String getBody() {
     return body;
   }
@@ -167,11 +167,17 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get head
+   * The head branch for the pull request, it could be a branch name on the base repository or a
+   * form like &#x60;&lt;username&gt;:&lt;branch&gt;&#x60; which refers to the user&#x27;s fork
+   * repository&#x27;s branch.
    *
    * @return head
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "The head branch for the pull request, it could be a branch name on the base repository"
+              + " or a form like `<username>:<branch>` which refers to the user's fork repository's"
+              + " branch.")
   public String getHead() {
     return head;
   }
@@ -194,11 +200,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get labels
+   * The list of label IDs to assign to the pull request
    *
    * @return labels
    */
-  @Schema(description = "")
+  @Schema(description = "The list of label IDs to assign to the pull request")
   public List<Long> getLabels() {
     return labels;
   }
@@ -213,11 +219,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get milestone
+   * The milestone ID to assign to the pull request
    *
    * @return milestone
    */
-  @Schema(description = "")
+  @Schema(description = "The milestone ID to assign to the pull request")
   public Long getMilestone() {
     return milestone;
   }
@@ -240,11 +246,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get reviewers
+   * The list of reviewer usernames
    *
    * @return reviewers
    */
-  @Schema(description = "")
+  @Schema(description = "The list of reviewer usernames")
   public List<String> getReviewers() {
     return reviewers;
   }
@@ -267,11 +273,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get teamReviewers
+   * The list of team reviewer names
    *
    * @return teamReviewers
    */
-  @Schema(description = "")
+  @Schema(description = "The list of team reviewer names")
   public List<String> getTeamReviewers() {
     return teamReviewers;
   }
@@ -286,11 +292,11 @@ public class CreatePullRequestOption implements Serializable {
   }
 
   /**
-   * Get title
+   * The title of the pull request
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "The title of the pull request")
   public String getTitle() {
     return title;
   }

@@ -36,11 +36,11 @@ public class ActionTaskResponse implements Serializable {
   }
 
   /**
-   * Get totalCount
+   * TotalCount is the total number of workflow runs
    *
    * @return totalCount
    */
-  @Schema(description = "")
+  @Schema(description = "TotalCount is the total number of workflow runs")
   public Long getTotalCount() {
     return totalCount;
   }
@@ -63,11 +63,11 @@ public class ActionTaskResponse implements Serializable {
   }
 
   /**
-   * Get workflowRuns
+   * Entries contains the list of workflow runs
    *
    * @return workflowRuns
    */
-  @Schema(description = "")
+  @Schema(description = "Entries contains the list of workflow runs")
   public List<ActionTask> getWorkflowRuns() {
     return workflowRuns;
   }

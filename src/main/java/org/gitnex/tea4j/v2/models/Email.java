@@ -62,11 +62,11 @@ public class Email implements Serializable {
   }
 
   /**
-   * Get primary
+   * Whether this is the primary email address
    *
    * @return primary
    */
-  @Schema(description = "")
+  @Schema(description = "Whether this is the primary email address")
   public Boolean isPrimary() {
     return primary;
   }
@@ -81,11 +81,11 @@ public class Email implements Serializable {
   }
 
   /**
-   * Get userId
+   * The unique identifier of the user who owns this email
    *
    * @return userId
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the user who owns this email")
   public Long getUserId() {
     return userId;
   }
@@ -119,11 +119,11 @@ public class Email implements Serializable {
   }
 
   /**
-   * Get verified
+   * Whether the email address has been verified
    *
    * @return verified
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the email address has been verified")
   public Boolean isVerified() {
     return verified;
   }

@@ -44,11 +44,11 @@ public class SearchResults implements Serializable {
   }
 
   /**
-   * Get data
+   * Data contains the repository search results
    *
    * @return data
    */
-  @Schema(description = "")
+  @Schema(description = "Data contains the repository search results")
   public List<Repository> getData() {
     return data;
   }
@@ -63,11 +63,11 @@ public class SearchResults implements Serializable {
   }
 
   /**
-   * Get ok
+   * OK indicates if the search was successful
    *
    * @return ok
    */
-  @Schema(description = "")
+  @Schema(description = "OK indicates if the search was successful")
   public Boolean isOk() {
     return ok;
   }

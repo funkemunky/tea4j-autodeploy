@@ -50,11 +50,11 @@ public class Attachment implements Serializable {
   }
 
   /**
-   * Get browserDownloadUrl
+   * DownloadURL is the URL to download the attachment
    *
    * @return browserDownloadUrl
    */
-  @Schema(description = "")
+  @Schema(description = "DownloadURL is the URL to download the attachment")
   public String getBrowserDownloadUrl() {
     return browserDownloadUrl;
   }
@@ -88,11 +88,11 @@ public class Attachment implements Serializable {
   }
 
   /**
-   * Get downloadCount
+   * DownloadCount is the number of times the attachment has been downloaded
    *
    * @return downloadCount
    */
-  @Schema(description = "")
+  @Schema(description = "DownloadCount is the number of times the attachment has been downloaded")
   public Long getDownloadCount() {
     return downloadCount;
   }
@@ -107,11 +107,11 @@ public class Attachment implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the attachment
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the attachment")
   public Long getId() {
     return id;
   }
@@ -126,11 +126,11 @@ public class Attachment implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the filename of the attachment
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the filename of the attachment")
   public String getName() {
     return name;
   }
@@ -145,11 +145,11 @@ public class Attachment implements Serializable {
   }
 
   /**
-   * Get size
+   * Size is the file size in bytes
    *
    * @return size
    */
-  @Schema(description = "")
+  @Schema(description = "Size is the file size in bytes")
   public Long getSize() {
     return size;
   }
@@ -164,11 +164,11 @@ public class Attachment implements Serializable {
   }
 
   /**
-   * Get uuid
+   * UUID is the unique identifier for the attachment file
    *
    * @return uuid
    */
-  @Schema(description = "")
+  @Schema(description = "UUID is the unique identifier for the attachment file")
   public String getUuid() {
     return uuid;
   }

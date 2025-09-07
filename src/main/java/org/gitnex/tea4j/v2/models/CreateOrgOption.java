@@ -105,11 +105,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get description
+   * The description of the organization
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "The description of the organization")
   public String getDescription() {
     return description;
   }
@@ -124,11 +124,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get email
+   * The email address of the organization
    *
    * @return email
    */
-  @Schema(description = "")
+  @Schema(description = "The email address of the organization")
   public String getEmail() {
     return email;
   }
@@ -143,11 +143,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get fullName
+   * The full display name of the organization
    *
    * @return fullName
    */
-  @Schema(description = "")
+  @Schema(description = "The full display name of the organization")
   public String getFullName() {
     return fullName;
   }
@@ -162,11 +162,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get location
+   * The location of the organization
    *
    * @return location
    */
-  @Schema(description = "")
+  @Schema(description = "The location of the organization")
   public String getLocation() {
     return location;
   }
@@ -181,11 +181,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get repoAdminChangeTeamAccess
+   * Whether repository administrators can change team access
    *
    * @return repoAdminChangeTeamAccess
    */
-  @Schema(description = "")
+  @Schema(description = "Whether repository administrators can change team access")
   public Boolean isRepoAdminChangeTeamAccess() {
     return repoAdminChangeTeamAccess;
   }
@@ -238,11 +238,11 @@ public class CreateOrgOption implements Serializable {
   }
 
   /**
-   * Get website
+   * The website URL of the organization
    *
    * @return website
    */
-  @Schema(description = "")
+  @Schema(description = "The website URL of the organization")
   public String getWebsite() {
     return website;
   }

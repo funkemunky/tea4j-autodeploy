@@ -37,11 +37,13 @@ public class NodeInfoUsageUsers implements Serializable {
   }
 
   /**
-   * Get activeHalfyear
+   * ActiveHalfyear is the amount of users that signed in at least once in the last 180 days
    *
    * @return activeHalfyear
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "ActiveHalfyear is the amount of users that signed in at least once in the last 180 days")
   public Long getActiveHalfyear() {
     return activeHalfyear;
   }
@@ -56,11 +58,13 @@ public class NodeInfoUsageUsers implements Serializable {
   }
 
   /**
-   * Get activeMonth
+   * ActiveMonth is the amount of users that signed in at least once in the last 30 days
    *
    * @return activeMonth
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "ActiveMonth is the amount of users that signed in at least once in the last 30 days")
   public Long getActiveMonth() {
     return activeMonth;
   }
@@ -75,11 +79,11 @@ public class NodeInfoUsageUsers implements Serializable {
   }
 
   /**
-   * Get total
+   * Total is the total amount of users on this server
    *
    * @return total
    */
-  @Schema(description = "")
+  @Schema(description = "Total is the total amount of users on this server")
   public Long getTotal() {
     return total;
   }

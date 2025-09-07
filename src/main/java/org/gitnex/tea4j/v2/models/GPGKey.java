@@ -70,11 +70,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get canCertify
+   * Whether the key can be used for certification
    *
    * @return canCertify
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the key can be used for certification")
   public Boolean isCanCertify() {
     return canCertify;
   }
@@ -89,11 +89,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get canEncryptComms
+   * Whether the key can be used for encrypting communications
    *
    * @return canEncryptComms
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the key can be used for encrypting communications")
   public Boolean isCanEncryptComms() {
     return canEncryptComms;
   }
@@ -108,11 +108,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get canEncryptStorage
+   * Whether the key can be used for encrypting storage
    *
    * @return canEncryptStorage
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the key can be used for encrypting storage")
   public Boolean isCanEncryptStorage() {
     return canEncryptStorage;
   }
@@ -127,11 +127,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get canSign
+   * Whether the key can be used for signing
    *
    * @return canSign
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the key can be used for signing")
   public Boolean isCanSign() {
     return canSign;
   }
@@ -173,11 +173,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get emails
+   * List of email addresses associated with this GPG key
    *
    * @return emails
    */
-  @Schema(description = "")
+  @Schema(description = "List of email addresses associated with this GPG key")
   public List<GPGKeyEmail> getEmails() {
     return emails;
   }
@@ -211,11 +211,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the GPG key
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the GPG key")
   public Long getId() {
     return id;
   }
@@ -230,11 +230,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get keyId
+   * The key ID of the GPG key
    *
    * @return keyId
    */
-  @Schema(description = "")
+  @Schema(description = "The key ID of the GPG key")
   public String getKeyId() {
     return keyId;
   }
@@ -249,11 +249,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get primaryKeyId
+   * The primary key ID of the GPG key
    *
    * @return primaryKeyId
    */
-  @Schema(description = "")
+  @Schema(description = "The primary key ID of the GPG key")
   public String getPrimaryKeyId() {
     return primaryKeyId;
   }
@@ -268,11 +268,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get publicKey
+   * The public key content in armored format
    *
    * @return publicKey
    */
-  @Schema(description = "")
+  @Schema(description = "The public key content in armored format")
   public String getPublicKey() {
     return publicKey;
   }
@@ -295,11 +295,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get subkeys
+   * List of subkeys of this GPG key
    *
    * @return subkeys
    */
-  @Schema(description = "")
+  @Schema(description = "List of subkeys of this GPG key")
   public List<GPGKey> getSubkeys() {
     return subkeys;
   }
@@ -314,11 +314,11 @@ public class GPGKey implements Serializable {
   }
 
   /**
-   * Get verified
+   * Whether the GPG key has been verified
    *
    * @return verified
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the GPG key has been verified")
   public Boolean isVerified() {
     return verified;
   }

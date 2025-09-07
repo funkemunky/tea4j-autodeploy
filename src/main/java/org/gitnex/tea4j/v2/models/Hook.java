@@ -60,11 +60,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get active
+   * Whether the webhook is active and will be triggered
    *
    * @return active
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the webhook is active and will be triggered")
   public Boolean isActive() {
     return active;
   }
@@ -79,11 +79,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get authorizationHeader
+   * Authorization header to include in webhook requests
    *
    * @return authorizationHeader
    */
-  @Schema(description = "")
+  @Schema(description = "Authorization header to include in webhook requests")
   public String getAuthorizationHeader() {
     return authorizationHeader;
   }
@@ -98,11 +98,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get branchFilter
+   * Branch filter pattern to determine which branches trigger the webhook
    *
    * @return branchFilter
    */
-  @Schema(description = "")
+  @Schema(description = "Branch filter pattern to determine which branches trigger the webhook")
   public String getBranchFilter() {
     return branchFilter;
   }
@@ -125,11 +125,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get config
+   * Configuration settings for the webhook
    *
    * @return config
    */
-  @Schema(description = "")
+  @Schema(description = "Configuration settings for the webhook")
   public Map<String, String> getConfig() {
     return config;
   }
@@ -171,11 +171,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get events
+   * List of events that trigger this webhook
    *
    * @return events
    */
-  @Schema(description = "")
+  @Schema(description = "List of events that trigger this webhook")
   public List<String> getEvents() {
     return events;
   }
@@ -190,11 +190,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the webhook
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the webhook")
   public Long getId() {
     return id;
   }
@@ -209,11 +209,11 @@ public class Hook implements Serializable {
   }
 
   /**
-   * Get type
+   * The type of the webhook (e.g., gitea, slack, discord)
    *
    * @return type
    */
-  @Schema(description = "")
+  @Schema(description = "The type of the webhook (e.g., gitea, slack, discord)")
   public String getType() {
     return type;
   }

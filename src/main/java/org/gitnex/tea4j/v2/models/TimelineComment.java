@@ -156,11 +156,11 @@ public class TimelineComment implements Serializable {
   }
 
   /**
-   * Get body
+   * Body contains the timeline event content
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "Body contains the timeline event content")
   public String getBody() {
     return body;
   }
@@ -213,11 +213,11 @@ public class TimelineComment implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for viewing the comment
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for viewing the comment")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -232,11 +232,11 @@ public class TimelineComment implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the timeline comment
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the timeline comment")
   public Long getId() {
     return id;
   }
@@ -251,11 +251,11 @@ public class TimelineComment implements Serializable {
   }
 
   /**
-   * Get issueUrl
+   * IssueURL is the API URL for the issue
    *
    * @return issueUrl
    */
-  @Schema(description = "")
+  @Schema(description = "IssueURL is the API URL for the issue")
   public String getIssueUrl() {
     return issueUrl;
   }
@@ -441,11 +441,11 @@ public class TimelineComment implements Serializable {
   }
 
   /**
-   * Get pullRequestUrl
+   * PRURL is the API URL for the pull request (if applicable)
    *
    * @return pullRequestUrl
    */
-  @Schema(description = "")
+  @Schema(description = "PRURL is the API URL for the pull request (if applicable)")
   public String getPullRequestUrl() {
     return pullRequestUrl;
   }
@@ -612,11 +612,11 @@ public class TimelineComment implements Serializable {
   }
 
   /**
-   * Get type
+   * Type indicates the type of timeline event
    *
    * @return type
    */
-  @Schema(description = "")
+  @Schema(description = "Type indicates the type of timeline event")
   public String getType() {
     return type;
   }

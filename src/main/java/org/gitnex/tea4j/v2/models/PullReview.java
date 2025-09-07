@@ -147,11 +147,11 @@ public class PullReview implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for viewing the review
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for viewing the review")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -204,11 +204,11 @@ public class PullReview implements Serializable {
   }
 
   /**
-   * Get pullRequestUrl
+   * HTMLPullURL is the web URL for the pull request
    *
    * @return pullRequestUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLPullURL is the web URL for the pull request")
   public String getPullRequestUrl() {
     return pullRequestUrl;
   }

@@ -75,11 +75,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get fingerprint
+   * Fingerprint is the key&#x27;s fingerprint
    *
    * @return fingerprint
    */
-  @Schema(description = "")
+  @Schema(description = "Fingerprint is the key's fingerprint")
   public String getFingerprint() {
     return fingerprint;
   }
@@ -94,11 +94,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the deploy key
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the deploy key")
   public Long getId() {
     return id;
   }
@@ -113,11 +113,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get key
+   * Key contains the actual SSH key content
    *
    * @return key
    */
-  @Schema(description = "")
+  @Schema(description = "Key contains the actual SSH key content")
   public String getKey() {
     return key;
   }
@@ -132,11 +132,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get keyId
+   * KeyID is the associated public key ID
    *
    * @return keyId
    */
-  @Schema(description = "")
+  @Schema(description = "KeyID is the associated public key ID")
   public Long getKeyId() {
     return keyId;
   }
@@ -151,11 +151,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get readOnly
+   * ReadOnly indicates if the key has read-only access
    *
    * @return readOnly
    */
-  @Schema(description = "")
+  @Schema(description = "ReadOnly indicates if the key has read-only access")
   public Boolean isReadOnly() {
     return readOnly;
   }
@@ -189,11 +189,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get title
+   * Title is the human-readable name for the key
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "Title is the human-readable name for the key")
   public String getTitle() {
     return title;
   }
@@ -208,11 +208,11 @@ public class DeployKey implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this deploy key
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this deploy key")
   public String getUrl() {
     return url;
   }

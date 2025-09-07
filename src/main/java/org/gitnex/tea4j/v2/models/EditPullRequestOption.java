@@ -64,11 +64,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get allowMaintainerEdit
+   * Whether to allow maintainer edits
    *
    * @return allowMaintainerEdit
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to allow maintainer edits")
   public Boolean isAllowMaintainerEdit() {
     return allowMaintainerEdit;
   }
@@ -83,11 +83,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get assignee
+   * The new primary assignee username
    *
    * @return assignee
    */
-  @Schema(description = "")
+  @Schema(description = "The new primary assignee username")
   public String getAssignee() {
     return assignee;
   }
@@ -110,11 +110,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get assignees
+   * The new list of assignee usernames
    *
    * @return assignees
    */
-  @Schema(description = "")
+  @Schema(description = "The new list of assignee usernames")
   public List<String> getAssignees() {
     return assignees;
   }
@@ -129,11 +129,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get base
+   * The new base branch for the pull request
    *
    * @return base
    */
-  @Schema(description = "")
+  @Schema(description = "The new base branch for the pull request")
   public String getBase() {
     return base;
   }
@@ -148,11 +148,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get body
+   * The new description body for the pull request
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "The new description body for the pull request")
   public String getBody() {
     return body;
   }
@@ -194,11 +194,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get labels
+   * The new list of label IDs for the pull request
    *
    * @return labels
    */
-  @Schema(description = "")
+  @Schema(description = "The new list of label IDs for the pull request")
   public List<Long> getLabels() {
     return labels;
   }
@@ -213,11 +213,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get milestone
+   * The new milestone ID for the pull request
    *
    * @return milestone
    */
-  @Schema(description = "")
+  @Schema(description = "The new milestone ID for the pull request")
   public Long getMilestone() {
     return milestone;
   }
@@ -232,11 +232,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get state
+   * The new state for the pull request
    *
    * @return state
    */
-  @Schema(description = "")
+  @Schema(description = "The new state for the pull request")
   public String getState() {
     return state;
   }
@@ -251,11 +251,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get title
+   * The new title for the pull request
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "The new title for the pull request")
   public String getTitle() {
     return title;
   }
@@ -270,11 +270,11 @@ public class EditPullRequestOption implements Serializable {
   }
 
   /**
-   * Get unsetDueDate
+   * Whether to remove the current deadline
    *
    * @return unsetDueDate
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to remove the current deadline")
   public Boolean isUnsetDueDate() {
     return unsetDueDate;
   }

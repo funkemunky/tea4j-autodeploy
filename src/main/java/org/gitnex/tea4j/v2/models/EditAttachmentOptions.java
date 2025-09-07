@@ -31,11 +31,11 @@ public class EditAttachmentOptions implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the new filename for the attachment
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the new filename for the attachment")
   public String getName() {
     return name;
   }

@@ -50,11 +50,11 @@ public class NodeInfoServices implements Serializable {
   }
 
   /**
-   * Get inbound
+   * Inbound lists services that can deliver content to this server
    *
    * @return inbound
    */
-  @Schema(description = "")
+  @Schema(description = "Inbound lists services that can deliver content to this server")
   public List<String> getInbound() {
     return inbound;
   }
@@ -77,11 +77,11 @@ public class NodeInfoServices implements Serializable {
   }
 
   /**
-   * Get outbound
+   * Outbound lists services this server can deliver content to
    *
    * @return outbound
    */
-  @Schema(description = "")
+  @Schema(description = "Outbound lists services this server can deliver content to")
   public List<String> getOutbound() {
     return outbound;
   }

@@ -40,11 +40,11 @@ public class NodeInfoSoftware implements Serializable {
   }
 
   /**
-   * Get homepage
+   * Homepage is the URL to the homepage of this server software
    *
    * @return homepage
    */
-  @Schema(description = "")
+  @Schema(description = "Homepage is the URL to the homepage of this server software")
   public String getHomepage() {
     return homepage;
   }
@@ -59,11 +59,11 @@ public class NodeInfoSoftware implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the canonical name of this server software
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the canonical name of this server software")
   public String getName() {
     return name;
   }
@@ -78,11 +78,11 @@ public class NodeInfoSoftware implements Serializable {
   }
 
   /**
-   * Get repository
+   * Repository is the URL to the source code repository
    *
    * @return repository
    */
-  @Schema(description = "")
+  @Schema(description = "Repository is the URL to the source code repository")
   public String getRepository() {
     return repository;
   }
@@ -97,11 +97,11 @@ public class NodeInfoSoftware implements Serializable {
   }
 
   /**
-   * Get version
+   * Version is the version of this server software
    *
    * @return version
    */
-  @Schema(description = "")
+  @Schema(description = "Version is the version of this server software")
   public String getVersion() {
     return version;
   }

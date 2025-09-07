@@ -125,11 +125,11 @@ public class CreateHookOption implements Serializable {
   }
 
   /**
-   * Get authorizationHeader
+   * Authorization header to include in webhook requests
    *
    * @return authorizationHeader
    */
-  @Schema(description = "")
+  @Schema(description = "Authorization header to include in webhook requests")
   public String getAuthorizationHeader() {
     return authorizationHeader;
   }
@@ -144,11 +144,11 @@ public class CreateHookOption implements Serializable {
   }
 
   /**
-   * Get branchFilter
+   * Branch filter pattern to determine which branches trigger the webhook
    *
    * @return branchFilter
    */
-  @Schema(description = "")
+  @Schema(description = "Branch filter pattern to determine which branches trigger the webhook")
   public String getBranchFilter() {
     return branchFilter;
   }
@@ -190,11 +190,11 @@ public class CreateHookOption implements Serializable {
   }
 
   /**
-   * Get events
+   * List of events that will trigger this webhook
    *
    * @return events
    */
-  @Schema(description = "")
+  @Schema(description = "List of events that will trigger this webhook")
   public List<String> getEvents() {
     return events;
   }

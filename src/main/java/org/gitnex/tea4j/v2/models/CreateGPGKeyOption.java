@@ -53,11 +53,11 @@ public class CreateGPGKeyOption implements Serializable {
   }
 
   /**
-   * Get armoredSignature
+   * An optional armored signature for the GPG key
    *
    * @return armoredSignature
    */
-  @Schema(description = "")
+  @Schema(description = "An optional armored signature for the GPG key")
   public String getArmoredSignature() {
     return armoredSignature;
   }

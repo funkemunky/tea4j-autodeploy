@@ -49,11 +49,11 @@ public class AnnotatedTag implements Serializable {
   }
 
   /**
-   * Get message
+   * The message associated with the annotated tag
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "The message associated with the annotated tag")
   public String getMessage() {
     return message;
   }
@@ -87,11 +87,11 @@ public class AnnotatedTag implements Serializable {
   }
 
   /**
-   * Get sha
+   * The SHA hash of the annotated tag
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA hash of the annotated tag")
   public String getSha() {
     return sha;
   }
@@ -106,11 +106,11 @@ public class AnnotatedTag implements Serializable {
   }
 
   /**
-   * Get tag
+   * The name of the annotated tag
    *
    * @return tag
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the annotated tag")
   public String getTag() {
     return tag;
   }
@@ -144,11 +144,11 @@ public class AnnotatedTag implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL to access the annotated tag
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to access the annotated tag")
   public String getUrl() {
     return url;
   }

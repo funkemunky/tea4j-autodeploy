@@ -42,11 +42,11 @@ public class CreatePushMirrorOption implements Serializable {
   }
 
   /**
-   * Get interval
+   * The sync interval for automatic updates
    *
    * @return interval
    */
-  @Schema(description = "")
+  @Schema(description = "The sync interval for automatic updates")
   public String getInterval() {
     return interval;
   }
@@ -61,11 +61,11 @@ public class CreatePushMirrorOption implements Serializable {
   }
 
   /**
-   * Get remoteAddress
+   * The remote repository URL to push to
    *
    * @return remoteAddress
    */
-  @Schema(description = "")
+  @Schema(description = "The remote repository URL to push to")
   public String getRemoteAddress() {
     return remoteAddress;
   }
@@ -80,11 +80,11 @@ public class CreatePushMirrorOption implements Serializable {
   }
 
   /**
-   * Get remotePassword
+   * The password for authentication with the remote repository
    *
    * @return remotePassword
    */
-  @Schema(description = "")
+  @Schema(description = "The password for authentication with the remote repository")
   public String getRemotePassword() {
     return remotePassword;
   }
@@ -99,11 +99,11 @@ public class CreatePushMirrorOption implements Serializable {
   }
 
   /**
-   * Get remoteUsername
+   * The username for authentication with the remote repository
    *
    * @return remoteUsername
    */
-  @Schema(description = "")
+  @Schema(description = "The username for authentication with the remote repository")
   public String getRemoteUsername() {
     return remoteUsername;
   }
@@ -118,11 +118,11 @@ public class CreatePushMirrorOption implements Serializable {
   }
 
   /**
-   * Get syncOnCommit
+   * Whether to sync on every commit
    *
    * @return syncOnCommit
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to sync on every commit")
   public Boolean isSyncOnCommit() {
     return syncOnCommit;
   }

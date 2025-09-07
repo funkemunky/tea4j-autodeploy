@@ -68,11 +68,11 @@ public class Label implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides additional context about the label&#x27;s purpose
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides additional context about the label's purpose")
   public String getDescription() {
     return description;
   }
@@ -106,11 +106,11 @@ public class Label implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the label
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the label")
   public Long getId() {
     return id;
   }
@@ -144,11 +144,11 @@ public class Label implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the display name of the label
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the display name of the label")
   public String getName() {
     return name;
   }
@@ -163,11 +163,11 @@ public class Label implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API endpoint for accessing this label
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API endpoint for accessing this label")
   public String getUrl() {
     return url;
   }

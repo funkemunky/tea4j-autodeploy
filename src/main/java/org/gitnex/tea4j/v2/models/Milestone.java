@@ -78,11 +78,11 @@ public class Milestone implements Serializable {
   }
 
   /**
-   * Get closedIssues
+   * ClosedIssues is the number of closed issues in this milestone
    *
    * @return closedIssues
    */
-  @Schema(description = "")
+  @Schema(description = "ClosedIssues is the number of closed issues in this milestone")
   public Long getClosedIssues() {
     return closedIssues;
   }
@@ -116,11 +116,11 @@ public class Milestone implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides details about the milestone
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides details about the milestone")
   public String getDescription() {
     return description;
   }
@@ -154,11 +154,11 @@ public class Milestone implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the milestone
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the milestone")
   public Long getId() {
     return id;
   }
@@ -173,11 +173,11 @@ public class Milestone implements Serializable {
   }
 
   /**
-   * Get openIssues
+   * OpenIssues is the number of open issues in this milestone
    *
    * @return openIssues
    */
-  @Schema(description = "")
+  @Schema(description = "OpenIssues is the number of open issues in this milestone")
   public Long getOpenIssues() {
     return openIssues;
   }
@@ -211,11 +211,11 @@ public class Milestone implements Serializable {
   }
 
   /**
-   * Get title
+   * Title is the title of the milestone
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "Title is the title of the milestone")
   public String getTitle() {
     return title;
   }

@@ -49,11 +49,11 @@ public class NotificationSubject implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for the notification subject
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for the notification subject")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -68,11 +68,11 @@ public class NotificationSubject implements Serializable {
   }
 
   /**
-   * Get latestCommentHtmlUrl
+   * LatestCommentHTMLURL is the web URL for the latest comment
    *
    * @return latestCommentHtmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "LatestCommentHTMLURL is the web URL for the latest comment")
   public String getLatestCommentHtmlUrl() {
     return latestCommentHtmlUrl;
   }
@@ -87,11 +87,11 @@ public class NotificationSubject implements Serializable {
   }
 
   /**
-   * Get latestCommentUrl
+   * LatestCommentURL is the API URL for the latest comment
    *
    * @return latestCommentUrl
    */
-  @Schema(description = "")
+  @Schema(description = "LatestCommentURL is the API URL for the latest comment")
   public String getLatestCommentUrl() {
     return latestCommentUrl;
   }
@@ -125,11 +125,11 @@ public class NotificationSubject implements Serializable {
   }
 
   /**
-   * Get title
+   * Title is the title of the notification subject
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "Title is the title of the notification subject")
   public String getTitle() {
     return title;
   }
@@ -163,11 +163,11 @@ public class NotificationSubject implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for the notification subject
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for the notification subject")
   public String getUrl() {
     return url;
   }

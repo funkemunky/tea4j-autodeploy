@@ -114,11 +114,11 @@ public class FileCommitResponse implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for viewing this commit
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for viewing this commit")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -133,11 +133,11 @@ public class FileCommitResponse implements Serializable {
   }
 
   /**
-   * Get message
+   * Message is the commit message
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "Message is the commit message")
   public String getMessage() {
     return message;
   }
@@ -160,11 +160,11 @@ public class FileCommitResponse implements Serializable {
   }
 
   /**
-   * Get parents
+   * Parents contains parent commit metadata
    *
    * @return parents
    */
-  @Schema(description = "")
+  @Schema(description = "Parents contains parent commit metadata")
   public List<CommitMeta> getParents() {
     return parents;
   }
@@ -179,11 +179,11 @@ public class FileCommitResponse implements Serializable {
   }
 
   /**
-   * Get sha
+   * SHA is the commit SHA hash
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "SHA is the commit SHA hash")
   public String getSha() {
     return sha;
   }
@@ -217,11 +217,11 @@ public class FileCommitResponse implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for the commit
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for the commit")
   public String getUrl() {
     return url;
   }

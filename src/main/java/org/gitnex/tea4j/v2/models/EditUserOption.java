@@ -82,11 +82,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get active
+   * Whether the user account is active
    *
    * @return active
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user account is active")
   public Boolean isActive() {
     return active;
   }
@@ -101,11 +101,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get admin
+   * Whether the user has administrator privileges
    *
    * @return admin
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user has administrator privileges")
   public Boolean isAdmin() {
     return admin;
   }
@@ -120,11 +120,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get allowCreateOrganization
+   * Whether the user can create organizations
    *
    * @return allowCreateOrganization
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user can create organizations")
   public Boolean isAllowCreateOrganization() {
     return allowCreateOrganization;
   }
@@ -139,11 +139,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get allowGitHook
+   * Whether the user can use Git hooks
    *
    * @return allowGitHook
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user can use Git hooks")
   public Boolean isAllowGitHook() {
     return allowGitHook;
   }
@@ -158,11 +158,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get allowImportLocal
+   * Whether the user can import local repositories
    *
    * @return allowImportLocal
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user can import local repositories")
   public Boolean isAllowImportLocal() {
     return allowImportLocal;
   }
@@ -177,11 +177,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get description
+   * The user&#x27;s personal description or bio
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "The user's personal description or bio")
   public String getDescription() {
     return description;
   }
@@ -215,11 +215,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get fullName
+   * The full display name of the user
    *
    * @return fullName
    */
-  @Schema(description = "")
+  @Schema(description = "The full display name of the user")
   public String getFullName() {
     return fullName;
   }
@@ -234,11 +234,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get location
+   * The user&#x27;s location or address
    *
    * @return location
    */
-  @Schema(description = "")
+  @Schema(description = "The user's location or address")
   public String getLocation() {
     return location;
   }
@@ -275,11 +275,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get maxRepoCreation
+   * Maximum number of repositories the user can create
    *
    * @return maxRepoCreation
    */
-  @Schema(description = "")
+  @Schema(description = "Maximum number of repositories the user can create")
   public Long getMaxRepoCreation() {
     return maxRepoCreation;
   }
@@ -294,11 +294,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get mustChangePassword
+   * Whether the user must change password on next login
    *
    * @return mustChangePassword
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user must change password on next login")
   public Boolean isMustChangePassword() {
     return mustChangePassword;
   }
@@ -313,11 +313,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get password
+   * The plain text password for the user
    *
    * @return password
    */
-  @Schema(description = "")
+  @Schema(description = "The plain text password for the user")
   public String getPassword() {
     return password;
   }
@@ -332,11 +332,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get prohibitLogin
+   * Whether the user is prohibited from logging in
    *
    * @return prohibitLogin
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user is prohibited from logging in")
   public Boolean isProhibitLogin() {
     return prohibitLogin;
   }
@@ -351,11 +351,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get restricted
+   * Whether the user has restricted access privileges
    *
    * @return restricted
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the user has restricted access privileges")
   public Boolean isRestricted() {
     return restricted;
   }
@@ -389,11 +389,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get visibility
+   * User visibility level: public, limited, or private
    *
    * @return visibility
    */
-  @Schema(description = "")
+  @Schema(description = "User visibility level: public, limited, or private")
   public String getVisibility() {
     return visibility;
   }
@@ -408,11 +408,11 @@ public class EditUserOption implements Serializable {
   }
 
   /**
-   * Get website
+   * The user&#x27;s personal website URL
    *
    * @return website
    */
-  @Schema(description = "")
+  @Schema(description = "The user's personal website URL")
   public String getWebsite() {
     return website;
   }

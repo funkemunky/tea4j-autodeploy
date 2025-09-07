@@ -49,11 +49,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get content
+   * The content of the git blob (may be base64 encoded)
    *
    * @return content
    */
-  @Schema(description = "")
+  @Schema(description = "The content of the git blob (may be base64 encoded)")
   public String getContent() {
     return content;
   }
@@ -68,11 +68,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get encoding
+   * The encoding used for the content (e.g., \&quot;base64\&quot;)
    *
    * @return encoding
    */
-  @Schema(description = "")
+  @Schema(description = "The encoding used for the content (e.g., \"base64\")")
   public String getEncoding() {
     return encoding;
   }
@@ -87,11 +87,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get lfsOid
+   * The LFS object ID if this blob is stored in LFS
    *
    * @return lfsOid
    */
-  @Schema(description = "")
+  @Schema(description = "The LFS object ID if this blob is stored in LFS")
   public String getLfsOid() {
     return lfsOid;
   }
@@ -106,11 +106,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get lfsSize
+   * The size of the LFS object if this blob is stored in LFS
    *
    * @return lfsSize
    */
-  @Schema(description = "")
+  @Schema(description = "The size of the LFS object if this blob is stored in LFS")
   public Long getLfsSize() {
     return lfsSize;
   }
@@ -125,11 +125,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get sha
+   * The SHA hash of the git blob
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA hash of the git blob")
   public String getSha() {
     return sha;
   }
@@ -144,11 +144,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get size
+   * The size of the git blob in bytes
    *
    * @return size
    */
-  @Schema(description = "")
+  @Schema(description = "The size of the git blob in bytes")
   public Long getSize() {
     return size;
   }
@@ -163,11 +163,11 @@ public class GitBlobResponse implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL to access this git blob
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to access this git blob")
   public String getUrl() {
     return url;
   }

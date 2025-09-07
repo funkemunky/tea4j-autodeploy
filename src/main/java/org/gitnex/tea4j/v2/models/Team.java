@@ -112,11 +112,11 @@ public class Team implements Serializable {
   }
 
   /**
-   * Get canCreateOrgRepo
+   * Whether the team can create repositories in the organization
    *
    * @return canCreateOrgRepo
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the team can create repositories in the organization")
   public Boolean isCanCreateOrgRepo() {
     return canCreateOrgRepo;
   }
@@ -131,11 +131,11 @@ public class Team implements Serializable {
   }
 
   /**
-   * Get description
+   * The description of the team
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "The description of the team")
   public String getDescription() {
     return description;
   }
@@ -150,11 +150,11 @@ public class Team implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the team
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the team")
   public Long getId() {
     return id;
   }
@@ -169,11 +169,11 @@ public class Team implements Serializable {
   }
 
   /**
-   * Get includesAllRepositories
+   * Whether the team has access to all repositories in the organization
    *
    * @return includesAllRepositories
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the team has access to all repositories in the organization")
   public Boolean isIncludesAllRepositories() {
     return includesAllRepositories;
   }
@@ -188,11 +188,11 @@ public class Team implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the team
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the team")
   public String getName() {
     return name;
   }

@@ -44,11 +44,11 @@ public class Cron implements Serializable {
   }
 
   /**
-   * Get execTimes
+   * The total number of times this cron task has been executed
    *
    * @return execTimes
    */
-  @Schema(description = "")
+  @Schema(description = "The total number of times this cron task has been executed")
   public Long getExecTimes() {
     return execTimes;
   }
@@ -63,11 +63,11 @@ public class Cron implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the cron task
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the cron task")
   public String getName() {
     return name;
   }
@@ -82,11 +82,11 @@ public class Cron implements Serializable {
   }
 
   /**
-   * Get next
+   * The next scheduled execution time
    *
    * @return next
    */
-  @Schema(description = "")
+  @Schema(description = "The next scheduled execution time")
   public Date getNext() {
     return next;
   }
@@ -101,11 +101,11 @@ public class Cron implements Serializable {
   }
 
   /**
-   * Get prev
+   * The previous execution time
    *
    * @return prev
    */
-  @Schema(description = "")
+  @Schema(description = "The previous execution time")
   public Date getPrev() {
     return prev;
   }
@@ -120,11 +120,11 @@ public class Cron implements Serializable {
   }
 
   /**
-   * Get schedule
+   * The cron schedule expression (e.g., \&quot;0 0 * * *\&quot;)
    *
    * @return schedule
    */
-  @Schema(description = "")
+  @Schema(description = "The cron schedule expression (e.g., \"0 0 * * *\")")
   public String getSchedule() {
     return schedule;
   }

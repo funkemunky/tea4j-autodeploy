@@ -43,11 +43,12 @@ public class ContentsExtResponse implements Serializable {
   }
 
   /**
-   * Get dirContents
+   * DirContents contains directory listing when the path represents a directory
    *
    * @return dirContents
    */
-  @Schema(description = "")
+  @Schema(
+      description = "DirContents contains directory listing when the path represents a directory")
   public List<ContentsResponse> getDirContents() {
     return dirContents;
   }

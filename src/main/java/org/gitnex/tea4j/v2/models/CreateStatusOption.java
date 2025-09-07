@@ -35,7 +35,15 @@ public class CreateStatusOption implements Serializable {
   @SerializedName("description")
   private String description = null;
 
-  /** Gets or Sets state */
+  /**
+   * State represents the status state to set (pending, success, error, failure) pending
+   * CommitStatusPending CommitStatusPending is for when the CommitStatus is Pending success
+   * CommitStatusSuccess CommitStatusSuccess is for when the CommitStatus is Success error
+   * CommitStatusError CommitStatusError is for when the CommitStatus is Error failure
+   * CommitStatusFailure CommitStatusFailure is for when the CommitStatus is Failure warning
+   * CommitStatusWarning CommitStatusWarning is for when the CommitStatus is Warning skipped
+   * CommitStatusSkipped CommitStatusSkipped is for when CommitStatus is Skipped
+   */
   @JsonAdapter(StateEnum.Adapter.class)
   public enum StateEnum {
     PENDING("pending"),
@@ -96,11 +104,11 @@ public class CreateStatusOption implements Serializable {
   }
 
   /**
-   * Get context
+   * Context is the unique context identifier for the status
    *
    * @return context
    */
-  @Schema(description = "")
+  @Schema(description = "Context is the unique context identifier for the status")
   public String getContext() {
     return context;
   }
@@ -115,11 +123,11 @@ public class CreateStatusOption implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides a brief description of the status
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides a brief description of the status")
   public String getDescription() {
     return description;
   }
@@ -134,11 +142,26 @@ public class CreateStatusOption implements Serializable {
   }
 
   /**
-   * Get state
+   * State represents the status state to set (pending, success, error, failure) pending
+   * CommitStatusPending CommitStatusPending is for when the CommitStatus is Pending success
+   * CommitStatusSuccess CommitStatusSuccess is for when the CommitStatus is Success error
+   * CommitStatusError CommitStatusError is for when the CommitStatus is Error failure
+   * CommitStatusFailure CommitStatusFailure is for when the CommitStatus is Failure warning
+   * CommitStatusWarning CommitStatusWarning is for when the CommitStatus is Warning skipped
+   * CommitStatusSkipped CommitStatusSkipped is for when CommitStatus is Skipped
    *
    * @return state
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "State represents the status state to set (pending, success, error, failure) pending"
+              + " CommitStatusPending  CommitStatusPending is for when the CommitStatus is Pending"
+              + " success CommitStatusSuccess  CommitStatusSuccess is for when the CommitStatus is"
+              + " Success error CommitStatusError  CommitStatusError is for when the CommitStatus"
+              + " is Error failure CommitStatusFailure  CommitStatusFailure is for when the"
+              + " CommitStatus is Failure warning CommitStatusWarning  CommitStatusWarning is for"
+              + " when the CommitStatus is Warning skipped CommitStatusSkipped  CommitStatusSkipped"
+              + " is for when CommitStatus is Skipped")
   public StateEnum getState() {
     return state;
   }
@@ -153,11 +176,11 @@ public class CreateStatusOption implements Serializable {
   }
 
   /**
-   * Get targetUrl
+   * TargetURL is the URL to link to for more details
    *
    * @return targetUrl
    */
-  @Schema(description = "")
+  @Schema(description = "TargetURL is the URL to link to for more details")
   public String getTargetUrl() {
     return targetUrl;
   }

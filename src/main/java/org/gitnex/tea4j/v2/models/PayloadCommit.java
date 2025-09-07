@@ -69,11 +69,11 @@ public class PayloadCommit implements Serializable {
   }
 
   /**
-   * Get added
+   * List of files added in this commit
    *
    * @return added
    */
-  @Schema(description = "")
+  @Schema(description = "List of files added in this commit")
   public List<String> getAdded() {
     return added;
   }
@@ -145,11 +145,11 @@ public class PayloadCommit implements Serializable {
   }
 
   /**
-   * Get message
+   * The commit message
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "The commit message")
   public String getMessage() {
     return message;
   }
@@ -172,11 +172,11 @@ public class PayloadCommit implements Serializable {
   }
 
   /**
-   * Get modified
+   * List of files modified in this commit
    *
    * @return modified
    */
-  @Schema(description = "")
+  @Schema(description = "List of files modified in this commit")
   public List<String> getModified() {
     return modified;
   }
@@ -199,11 +199,11 @@ public class PayloadCommit implements Serializable {
   }
 
   /**
-   * Get removed
+   * List of files removed in this commit
    *
    * @return removed
    */
-  @Schema(description = "")
+  @Schema(description = "List of files removed in this commit")
   public List<String> getRemoved() {
     return removed;
   }
@@ -237,11 +237,11 @@ public class PayloadCommit implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL to view this commit
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to view this commit")
   public String getUrl() {
     return url;
   }

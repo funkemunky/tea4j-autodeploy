@@ -55,11 +55,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get additions
+   * The number of lines added to the file
    *
    * @return additions
    */
-  @Schema(description = "")
+  @Schema(description = "The number of lines added to the file")
   public Long getAdditions() {
     return additions;
   }
@@ -74,11 +74,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get changes
+   * The total number of changes to the file
    *
    * @return changes
    */
-  @Schema(description = "")
+  @Schema(description = "The total number of changes to the file")
   public Long getChanges() {
     return changes;
   }
@@ -93,11 +93,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get contentsUrl
+   * The API URL to get the file contents
    *
    * @return contentsUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The API URL to get the file contents")
   public String getContentsUrl() {
     return contentsUrl;
   }
@@ -112,11 +112,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get deletions
+   * The number of lines deleted from the file
    *
    * @return deletions
    */
-  @Schema(description = "")
+  @Schema(description = "The number of lines deleted from the file")
   public Long getDeletions() {
     return deletions;
   }
@@ -131,11 +131,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get filename
+   * The name of the changed file
    *
    * @return filename
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the changed file")
   public String getFilename() {
     return filename;
   }
@@ -150,11 +150,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * The HTML URL to view the file changes
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The HTML URL to view the file changes")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -169,11 +169,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get previousFilename
+   * The previous filename if the file was renamed
    *
    * @return previousFilename
    */
-  @Schema(description = "")
+  @Schema(description = "The previous filename if the file was renamed")
   public String getPreviousFilename() {
     return previousFilename;
   }
@@ -188,11 +188,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get rawUrl
+   * The raw URL to download the file
    *
    * @return rawUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The raw URL to download the file")
   public String getRawUrl() {
     return rawUrl;
   }
@@ -207,11 +207,11 @@ public class ChangedFile implements Serializable {
   }
 
   /**
-   * Get status
+   * The status of the file change (added, modified, deleted, etc.)
    *
    * @return status
    */
-  @Schema(description = "")
+  @Schema(description = "The status of the file change (added, modified, deleted, etc.)")
   public String getStatus() {
     return status;
   }

@@ -69,11 +69,11 @@ public class TrackedTime implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the tracked time entry
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the tracked time entry")
   public Long getId() {
     return id;
   }

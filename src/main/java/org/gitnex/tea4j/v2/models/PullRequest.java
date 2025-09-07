@@ -142,11 +142,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get additions
+   * The number of lines added in the pull request
    *
    * @return additions
    */
-  @Schema(description = "")
+  @Schema(description = "The number of lines added in the pull request")
   public Long getAdditions() {
     return additions;
   }
@@ -161,11 +161,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get allowMaintainerEdit
+   * Whether maintainers can edit the pull request
    *
    * @return allowMaintainerEdit
    */
-  @Schema(description = "")
+  @Schema(description = "Whether maintainers can edit the pull request")
   public Boolean isAllowMaintainerEdit() {
     return allowMaintainerEdit;
   }
@@ -207,11 +207,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get assignees
+   * The list of users assigned to the pull request
    *
    * @return assignees
    */
-  @Schema(description = "")
+  @Schema(description = "The list of users assigned to the pull request")
   public List<User> getAssignees() {
     return assignees;
   }
@@ -245,11 +245,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get body
+   * The description body of the pull request
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "The description body of the pull request")
   public String getBody() {
     return body;
   }
@@ -264,11 +264,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get changedFiles
+   * The number of files changed in the pull request
    *
    * @return changedFiles
    */
-  @Schema(description = "")
+  @Schema(description = "The number of files changed in the pull request")
   public Long getChangedFiles() {
     return changedFiles;
   }
@@ -302,11 +302,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get comments
+   * The number of comments on the pull request
    *
    * @return comments
    */
-  @Schema(description = "")
+  @Schema(description = "The number of comments on the pull request")
   public Long getComments() {
     return comments;
   }
@@ -340,11 +340,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get deletions
+   * The number of lines deleted in the pull request
    *
    * @return deletions
    */
-  @Schema(description = "")
+  @Schema(description = "The number of lines deleted in the pull request")
   public Long getDeletions() {
     return deletions;
   }
@@ -359,11 +359,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get diffUrl
+   * The URL to download the diff patch
    *
    * @return diffUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to download the diff patch")
   public String getDiffUrl() {
     return diffUrl;
   }
@@ -378,11 +378,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get draft
+   * Whether the pull request is a draft
    *
    * @return draft
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the pull request is a draft")
   public Boolean isDraft() {
     return draft;
   }
@@ -435,11 +435,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * The HTML URL to view the pull request
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The HTML URL to view the pull request")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -454,11 +454,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the pull request
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the pull request")
   public Long getId() {
     return id;
   }
@@ -473,11 +473,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get isLocked
+   * Whether the pull request conversation is locked
    *
    * @return isLocked
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the pull request conversation is locked")
   public Boolean isIsLocked() {
     return isLocked;
   }
@@ -500,11 +500,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get labels
+   * The labels attached to the pull request
    *
    * @return labels
    */
-  @Schema(description = "")
+  @Schema(description = "The labels attached to the pull request")
   public List<Label> getLabels() {
     return labels;
   }
@@ -519,11 +519,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get mergeBase
+   * The merge base commit SHA
    *
    * @return mergeBase
    */
-  @Schema(description = "")
+  @Schema(description = "The merge base commit SHA")
   public String getMergeBase() {
     return mergeBase;
   }
@@ -538,11 +538,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get mergeCommitSha
+   * The SHA of the merge commit
    *
    * @return mergeCommitSha
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA of the merge commit")
   public String getMergeCommitSha() {
     return mergeCommitSha;
   }
@@ -557,11 +557,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get mergeable
+   * Whether the pull request can be merged
    *
    * @return mergeable
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the pull request can be merged")
   public Boolean isMergeable() {
     return mergeable;
   }
@@ -576,11 +576,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get merged
+   * Whether the pull request has been merged
    *
    * @return merged
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the pull request has been merged")
   public Boolean isMerged() {
     return merged;
   }
@@ -652,11 +652,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get number
+   * The pull request number
    *
    * @return number
    */
-  @Schema(description = "")
+  @Schema(description = "The pull request number")
   public Long getNumber() {
     return number;
   }
@@ -671,11 +671,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get patchUrl
+   * The URL to download the patch file
    *
    * @return patchUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to download the patch file")
   public String getPatchUrl() {
     return patchUrl;
   }
@@ -690,11 +690,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get pinOrder
+   * The pin order for the pull request
    *
    * @return pinOrder
    */
-  @Schema(description = "")
+  @Schema(description = "The pin order for the pull request")
   public Long getPinOrder() {
     return pinOrder;
   }
@@ -717,11 +717,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get requestedReviewers
+   * The users requested to review the pull request
    *
    * @return requestedReviewers
    */
-  @Schema(description = "")
+  @Schema(description = "The users requested to review the pull request")
   public List<User> getRequestedReviewers() {
     return requestedReviewers;
   }
@@ -744,11 +744,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get requestedReviewersTeams
+   * The teams requested to review the pull request
    *
    * @return requestedReviewersTeams
    */
-  @Schema(description = "")
+  @Schema(description = "The teams requested to review the pull request")
   public List<Team> getRequestedReviewersTeams() {
     return requestedReviewersTeams;
   }
@@ -805,11 +805,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get title
+   * The title of the pull request
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "The title of the pull request")
   public String getTitle() {
     return title;
   }
@@ -843,11 +843,11 @@ public class PullRequest implements Serializable {
   }
 
   /**
-   * Get url
+   * The API URL of the pull request
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The API URL of the pull request")
   public String getUrl() {
     return url;
   }

@@ -62,11 +62,11 @@ public class CreateLabelOption implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides additional context about the label&#x27;s purpose
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides additional context about the label's purpose")
   public String getDescription() {
     return description;
   }

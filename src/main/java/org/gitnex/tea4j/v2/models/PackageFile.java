@@ -49,11 +49,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the package file
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the package file")
   public Long getId() {
     return id;
   }
@@ -68,11 +68,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get md5
+   * The MD5 hash of the package file
    *
    * @return md5
    */
-  @Schema(description = "")
+  @Schema(description = "The MD5 hash of the package file")
   public String getMd5() {
     return md5;
   }
@@ -87,11 +87,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the package file
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the package file")
   public String getName() {
     return name;
   }
@@ -106,11 +106,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get sha1
+   * The SHA1 hash of the package file
    *
    * @return sha1
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA1 hash of the package file")
   public String getSha1() {
     return sha1;
   }
@@ -125,11 +125,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get sha256
+   * The SHA256 hash of the package file
    *
    * @return sha256
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA256 hash of the package file")
   public String getSha256() {
     return sha256;
   }
@@ -144,11 +144,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get sha512
+   * The SHA512 hash of the package file
    *
    * @return sha512
    */
-  @Schema(description = "")
+  @Schema(description = "The SHA512 hash of the package file")
   public String getSha512() {
     return sha512;
   }
@@ -163,11 +163,11 @@ public class PackageFile implements Serializable {
   }
 
   /**
-   * Get size
+   * The size of the package file in bytes
    *
    * @return size
    */
-  @Schema(description = "")
+  @Schema(description = "The size of the package file in bytes")
   public Long getSize() {
     return size;
   }

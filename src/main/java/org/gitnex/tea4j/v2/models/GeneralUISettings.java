@@ -47,11 +47,11 @@ public class GeneralUISettings implements Serializable {
   }
 
   /**
-   * Get allowedReactions
+   * AllowedReactions contains the list of allowed emoji reactions
    *
    * @return allowedReactions
    */
-  @Schema(description = "")
+  @Schema(description = "AllowedReactions contains the list of allowed emoji reactions")
   public List<String> getAllowedReactions() {
     return allowedReactions;
   }
@@ -74,11 +74,11 @@ public class GeneralUISettings implements Serializable {
   }
 
   /**
-   * Get customEmojis
+   * CustomEmojis contains the list of custom emojis
    *
    * @return customEmojis
    */
-  @Schema(description = "")
+  @Schema(description = "CustomEmojis contains the list of custom emojis")
   public List<String> getCustomEmojis() {
     return customEmojis;
   }
@@ -93,11 +93,11 @@ public class GeneralUISettings implements Serializable {
   }
 
   /**
-   * Get defaultTheme
+   * DefaultTheme is the default UI theme
    *
    * @return defaultTheme
    */
-  @Schema(description = "")
+  @Schema(description = "DefaultTheme is the default UI theme")
   public String getDefaultTheme() {
     return defaultTheme;
   }

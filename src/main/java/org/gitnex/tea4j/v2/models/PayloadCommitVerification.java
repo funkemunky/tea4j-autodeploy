@@ -43,11 +43,11 @@ public class PayloadCommitVerification implements Serializable {
   }
 
   /**
-   * Get payload
+   * The signed payload content
    *
    * @return payload
    */
-  @Schema(description = "")
+  @Schema(description = "The signed payload content")
   public String getPayload() {
     return payload;
   }
@@ -62,11 +62,11 @@ public class PayloadCommitVerification implements Serializable {
   }
 
   /**
-   * Get reason
+   * The reason for the verification status
    *
    * @return reason
    */
-  @Schema(description = "")
+  @Schema(description = "The reason for the verification status")
   public String getReason() {
     return reason;
   }
@@ -81,11 +81,11 @@ public class PayloadCommitVerification implements Serializable {
   }
 
   /**
-   * Get signature
+   * The GPG signature of the commit
    *
    * @return signature
    */
-  @Schema(description = "")
+  @Schema(description = "The GPG signature of the commit")
   public String getSignature() {
     return signature;
   }
@@ -119,11 +119,11 @@ public class PayloadCommitVerification implements Serializable {
   }
 
   /**
-   * Get verified
+   * Whether the commit signature is verified
    *
    * @return verified
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the commit signature is verified")
   public Boolean isVerified() {
     return verified;
   }

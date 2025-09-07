@@ -40,11 +40,11 @@ public class WikiPageMetaData implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * The HTML URL to view the wiki page
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The HTML URL to view the wiki page")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -78,11 +78,11 @@ public class WikiPageMetaData implements Serializable {
   }
 
   /**
-   * Get subUrl
+   * The sub URL path for the wiki page
    *
    * @return subUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The sub URL path for the wiki page")
   public String getSubUrl() {
     return subUrl;
   }
@@ -97,11 +97,11 @@ public class WikiPageMetaData implements Serializable {
   }
 
   /**
-   * Get title
+   * The title of the wiki page
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "The title of the wiki page")
   public String getTitle() {
     return title;
   }

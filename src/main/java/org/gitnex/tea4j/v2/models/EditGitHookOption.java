@@ -31,11 +31,11 @@ public class EditGitHookOption implements Serializable {
   }
 
   /**
-   * Get content
+   * Content is the new script content for the hook
    *
    * @return content
    */
-  @Schema(description = "")
+  @Schema(description = "Content is the new script content for the hook")
   public String getContent() {
     return content;
   }

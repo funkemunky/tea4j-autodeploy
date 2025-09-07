@@ -37,11 +37,11 @@ public class LicensesTemplateListEntry implements Serializable {
   }
 
   /**
-   * Get key
+   * Key is the unique identifier for the license template
    *
    * @return key
    */
-  @Schema(description = "")
+  @Schema(description = "Key is the unique identifier for the license template")
   public String getKey() {
     return key;
   }
@@ -56,11 +56,11 @@ public class LicensesTemplateListEntry implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the display name of the license
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the display name of the license")
   public String getName() {
     return name;
   }
@@ -75,11 +75,11 @@ public class LicensesTemplateListEntry implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the reference URL for the license
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the reference URL for the license")
   public String getUrl() {
     return url;
   }

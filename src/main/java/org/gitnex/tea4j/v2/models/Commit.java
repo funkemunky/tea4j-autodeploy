@@ -144,11 +144,11 @@ public class Commit implements Serializable {
   }
 
   /**
-   * Get files
+   * Files contains information about files affected by the commit
    *
    * @return files
    */
-  @Schema(description = "")
+  @Schema(description = "Files contains information about files affected by the commit")
   public List<CommitAffectedFiles> getFiles() {
     return files;
   }
@@ -163,11 +163,11 @@ public class Commit implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for viewing the commit
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for viewing the commit")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -190,11 +190,11 @@ public class Commit implements Serializable {
   }
 
   /**
-   * Get parents
+   * Parents contains the parent commit information
    *
    * @return parents
    */
-  @Schema(description = "")
+  @Schema(description = "Parents contains the parent commit information")
   public List<CommitMeta> getParents() {
     return parents;
   }
@@ -209,11 +209,11 @@ public class Commit implements Serializable {
   }
 
   /**
-   * Get sha
+   * SHA is the commit SHA hash
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "SHA is the commit SHA hash")
   public String getSha() {
     return sha;
   }
@@ -247,11 +247,11 @@ public class Commit implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for the commit
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for the commit")
   public String getUrl() {
     return url;
   }

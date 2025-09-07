@@ -37,11 +37,13 @@ public class NodeInfoUsage implements Serializable {
   }
 
   /**
-   * Get localComments
+   * LocalComments is the total amount of comments made by users local to this server
    *
    * @return localComments
    */
-  @Schema(description = "")
+  @Schema(
+      description =
+          "LocalComments is the total amount of comments made by users local to this server")
   public Long getLocalComments() {
     return localComments;
   }
@@ -56,11 +58,12 @@ public class NodeInfoUsage implements Serializable {
   }
 
   /**
-   * Get localPosts
+   * LocalPosts is the total amount of posts made by users local to this server
    *
    * @return localPosts
    */
-  @Schema(description = "")
+  @Schema(
+      description = "LocalPosts is the total amount of posts made by users local to this server")
   public Long getLocalPosts() {
     return localPosts;
   }

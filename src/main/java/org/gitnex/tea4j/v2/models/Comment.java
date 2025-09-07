@@ -72,11 +72,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get assets
+   * Attachments contains files attached to the comment
    *
    * @return assets
    */
-  @Schema(description = "")
+  @Schema(description = "Attachments contains files attached to the comment")
   public List<Attachment> getAssets() {
     return assets;
   }
@@ -91,11 +91,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get body
+   * Body contains the comment text content
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "Body contains the comment text content")
   public String getBody() {
     return body;
   }
@@ -129,11 +129,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get htmlUrl
+   * HTMLURL is the web URL for viewing the comment
    *
    * @return htmlUrl
    */
-  @Schema(description = "")
+  @Schema(description = "HTMLURL is the web URL for viewing the comment")
   public String getHtmlUrl() {
     return htmlUrl;
   }
@@ -148,11 +148,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the comment
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the comment")
   public Long getId() {
     return id;
   }
@@ -167,11 +167,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get issueUrl
+   * IssueURL is the API URL for the issue
    *
    * @return issueUrl
    */
-  @Schema(description = "")
+  @Schema(description = "IssueURL is the API URL for the issue")
   public String getIssueUrl() {
     return issueUrl;
   }
@@ -186,11 +186,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get originalAuthor
+   * OriginalAuthor is the original author name (for imported comments)
    *
    * @return originalAuthor
    */
-  @Schema(description = "")
+  @Schema(description = "OriginalAuthor is the original author name (for imported comments)")
   public String getOriginalAuthor() {
     return originalAuthor;
   }
@@ -205,11 +205,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get originalAuthorId
+   * OriginalAuthorID is the original author ID (for imported comments)
    *
    * @return originalAuthorId
    */
-  @Schema(description = "")
+  @Schema(description = "OriginalAuthorID is the original author ID (for imported comments)")
   public Long getOriginalAuthorId() {
     return originalAuthorId;
   }
@@ -224,11 +224,11 @@ public class Comment implements Serializable {
   }
 
   /**
-   * Get pullRequestUrl
+   * PRURL is the API URL for the pull request (if applicable)
    *
    * @return pullRequestUrl
    */
-  @Schema(description = "")
+  @Schema(description = "PRURL is the API URL for the pull request (if applicable)")
   public String getPullRequestUrl() {
     return pullRequestUrl;
   }

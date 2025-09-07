@@ -41,11 +41,11 @@ public class GeneralAttachmentSettings implements Serializable {
   }
 
   /**
-   * Get allowedTypes
+   * AllowedTypes contains the allowed file types for attachments
    *
    * @return allowedTypes
    */
-  @Schema(description = "")
+  @Schema(description = "AllowedTypes contains the allowed file types for attachments")
   public String getAllowedTypes() {
     return allowedTypes;
   }
@@ -60,11 +60,11 @@ public class GeneralAttachmentSettings implements Serializable {
   }
 
   /**
-   * Get enabled
+   * Enabled indicates if file attachments are enabled
    *
    * @return enabled
    */
-  @Schema(description = "")
+  @Schema(description = "Enabled indicates if file attachments are enabled")
   public Boolean isEnabled() {
     return enabled;
   }
@@ -79,11 +79,11 @@ public class GeneralAttachmentSettings implements Serializable {
   }
 
   /**
-   * Get maxFiles
+   * MaxFiles is the maximum number of files per attachment
    *
    * @return maxFiles
    */
-  @Schema(description = "")
+  @Schema(description = "MaxFiles is the maximum number of files per attachment")
   public Long getMaxFiles() {
     return maxFiles;
   }
@@ -98,11 +98,11 @@ public class GeneralAttachmentSettings implements Serializable {
   }
 
   /**
-   * Get maxSize
+   * MaxSize is the maximum size for individual attachments
    *
    * @return maxSize
    */
-  @Schema(description = "")
+  @Schema(description = "MaxSize is the maximum size for individual attachments")
   public Long getMaxSize() {
     return maxSize;
   }

@@ -3,13 +3,13 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**description** | **String** |  |  [optional]
-**email** | **String** |  |  [optional]
-**fullName** | **String** |  |  [optional]
-**location** | **String** |  |  [optional]
-**repoAdminChangeTeamAccess** | **Boolean** |  |  [optional]
+**description** | **String** | The description of the organization |  [optional]
+**email** | **String** | The email address of the organization |  [optional]
+**fullName** | **String** | The full display name of the organization |  [optional]
+**location** | **String** | The location of the organization |  [optional]
+**repoAdminChangeTeamAccess** | **Boolean** | Whether repository administrators can change team access |  [optional]
 **visibility** | [**VisibilityEnum**](#VisibilityEnum) | possible values are &#x60;public&#x60;, &#x60;limited&#x60; or &#x60;private&#x60; |  [optional]
-**website** | **String** |  |  [optional]
+**website** | **String** | The website URL of the organization |  [optional]
 
 <a name="VisibilityEnum"></a>
 ## Enum: VisibilityEnum

@@ -161,11 +161,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get actUserId
+   * The ID of the user who performed the action
    *
    * @return actUserId
    */
-  @Schema(description = "")
+  @Schema(description = "The ID of the user who performed the action")
   public Long getActUserId() {
     return actUserId;
   }
@@ -199,11 +199,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get commentId
+   * The ID of the comment associated with the activity (if applicable)
    *
    * @return commentId
    */
-  @Schema(description = "")
+  @Schema(description = "The ID of the comment associated with the activity (if applicable)")
   public Long getCommentId() {
     return commentId;
   }
@@ -218,11 +218,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get content
+   * Additional content or details about the activity
    *
    * @return content
    */
-  @Schema(description = "")
+  @Schema(description = "Additional content or details about the activity")
   public String getContent() {
     return content;
   }
@@ -237,11 +237,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get created
+   * The date and time when the activity occurred
    *
    * @return created
    */
-  @Schema(description = "")
+  @Schema(description = "The date and time when the activity occurred")
   public Date getCreated() {
     return created;
   }
@@ -256,11 +256,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the activity
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the activity")
   public Long getId() {
     return id;
   }
@@ -275,11 +275,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get isPrivate
+   * Whether this activity is from a private repository
    *
    * @return isPrivate
    */
-  @Schema(description = "")
+  @Schema(description = "Whether this activity is from a private repository")
   public Boolean isIsPrivate() {
     return isPrivate;
   }
@@ -313,11 +313,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get refName
+   * The name of the git reference (branch/tag) associated with the activity
    *
    * @return refName
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the git reference (branch/tag) associated with the activity")
   public String getRefName() {
     return refName;
   }
@@ -351,11 +351,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get repoId
+   * The ID of the repository associated with the activity
    *
    * @return repoId
    */
-  @Schema(description = "")
+  @Schema(description = "The ID of the repository associated with the activity")
   public Long getRepoId() {
     return repoId;
   }
@@ -370,11 +370,11 @@ public class Activity implements Serializable {
   }
 
   /**
-   * Get userId
+   * The ID of the user who receives/sees this activity
    *
    * @return userId
    */
-  @Schema(description = "")
+  @Schema(description = "The ID of the user who receives/sees this activity")
   public Long getUserId() {
     return userId;
   }

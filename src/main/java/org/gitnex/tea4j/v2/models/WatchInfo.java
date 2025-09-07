@@ -47,11 +47,11 @@ public class WatchInfo implements Serializable {
   }
 
   /**
-   * Get createdAt
+   * The timestamp when the watch status was created
    *
    * @return createdAt
    */
-  @Schema(description = "")
+  @Schema(description = "The timestamp when the watch status was created")
   public Date getCreatedAt() {
     return createdAt;
   }
@@ -66,11 +66,11 @@ public class WatchInfo implements Serializable {
   }
 
   /**
-   * Get ignored
+   * Whether notifications for the repository are ignored
    *
    * @return ignored
    */
-  @Schema(description = "")
+  @Schema(description = "Whether notifications for the repository are ignored")
   public Boolean isIgnored() {
     return ignored;
   }
@@ -85,11 +85,11 @@ public class WatchInfo implements Serializable {
   }
 
   /**
-   * Get reason
+   * The reason for the current watch status
    *
    * @return reason
    */
-  @Schema(description = "")
+  @Schema(description = "The reason for the current watch status")
   public Object getReason() {
     return reason;
   }
@@ -104,11 +104,11 @@ public class WatchInfo implements Serializable {
   }
 
   /**
-   * Get repositoryUrl
+   * The URL of the repository being watched
    *
    * @return repositoryUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL of the repository being watched")
   public String getRepositoryUrl() {
     return repositoryUrl;
   }
@@ -123,11 +123,11 @@ public class WatchInfo implements Serializable {
   }
 
   /**
-   * Get subscribed
+   * Whether the repository is being watched for notifications
    *
    * @return subscribed
    */
-  @Schema(description = "")
+  @Schema(description = "Whether the repository is being watched for notifications")
   public Boolean isSubscribed() {
     return subscribed;
   }
@@ -142,11 +142,11 @@ public class WatchInfo implements Serializable {
   }
 
   /**
-   * Get url
+   * The URL for managing the watch status
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "The URL for managing the watch status")
   public String getUrl() {
     return url;
   }

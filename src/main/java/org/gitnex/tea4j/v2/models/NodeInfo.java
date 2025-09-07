@@ -57,11 +57,11 @@ public class NodeInfo implements Serializable {
   }
 
   /**
-   * Get metadata
+   * Metadata contains free form key value pairs for software specific values
    *
    * @return metadata
    */
-  @Schema(description = "")
+  @Schema(description = "Metadata contains free form key value pairs for software specific values")
   public Object getMetadata() {
     return metadata;
   }
@@ -76,11 +76,11 @@ public class NodeInfo implements Serializable {
   }
 
   /**
-   * Get openRegistrations
+   * OpenRegistrations indicates if new user registrations are accepted
    *
    * @return openRegistrations
    */
-  @Schema(description = "")
+  @Schema(description = "OpenRegistrations indicates if new user registrations are accepted")
   public Boolean isOpenRegistrations() {
     return openRegistrations;
   }
@@ -103,11 +103,11 @@ public class NodeInfo implements Serializable {
   }
 
   /**
-   * Get protocols
+   * Protocols lists the protocols supported by this server
    *
    * @return protocols
    */
-  @Schema(description = "")
+  @Schema(description = "Protocols lists the protocols supported by this server")
   public List<String> getProtocols() {
     return protocols;
   }
@@ -179,11 +179,11 @@ public class NodeInfo implements Serializable {
   }
 
   /**
-   * Get version
+   * Version specifies the schema version
    *
    * @return version
    */
-  @Schema(description = "")
+  @Schema(description = "Version specifies the schema version")
   public String getVersion() {
     return version;
   }

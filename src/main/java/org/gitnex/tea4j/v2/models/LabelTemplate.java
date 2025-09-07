@@ -59,11 +59,12 @@ public class LabelTemplate implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides additional context about the label template&#x27;s purpose
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(
+      description = "Description provides additional context about the label template's purpose")
   public String getDescription() {
     return description;
   }
@@ -97,11 +98,11 @@ public class LabelTemplate implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the display name of the label template
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the display name of the label template")
   public String getName() {
     return name;
   }

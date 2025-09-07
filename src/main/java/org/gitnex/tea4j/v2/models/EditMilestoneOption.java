@@ -41,11 +41,11 @@ public class EditMilestoneOption implements Serializable {
   }
 
   /**
-   * Get description
+   * Description provides updated details about the milestone
    *
    * @return description
    */
-  @Schema(description = "")
+  @Schema(description = "Description provides updated details about the milestone")
   public String getDescription() {
     return description;
   }
@@ -60,11 +60,11 @@ public class EditMilestoneOption implements Serializable {
   }
 
   /**
-   * Get dueOn
+   * Deadline is the updated due date for the milestone
    *
    * @return dueOn
    */
-  @Schema(description = "")
+  @Schema(description = "Deadline is the updated due date for the milestone")
   public Date getDueOn() {
     return dueOn;
   }
@@ -79,11 +79,11 @@ public class EditMilestoneOption implements Serializable {
   }
 
   /**
-   * Get state
+   * State indicates the updated state of the milestone
    *
    * @return state
    */
-  @Schema(description = "")
+  @Schema(description = "State indicates the updated state of the milestone")
   public String getState() {
     return state;
   }
@@ -98,11 +98,11 @@ public class EditMilestoneOption implements Serializable {
   }
 
   /**
-   * Get title
+   * Title is the updated title of the milestone
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "Title is the updated title of the milestone")
   public String getTitle() {
     return title;
   }

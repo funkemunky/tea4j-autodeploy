@@ -78,11 +78,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get fingerprint
+   * Fingerprint is the key&#x27;s fingerprint
    *
    * @return fingerprint
    */
-  @Schema(description = "")
+  @Schema(description = "Fingerprint is the key's fingerprint")
   public String getFingerprint() {
     return fingerprint;
   }
@@ -97,11 +97,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get id
+   * ID is the unique identifier for the public key
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "ID is the unique identifier for the public key")
   public Long getId() {
     return id;
   }
@@ -116,11 +116,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get key
+   * Key contains the actual SSH public key content
    *
    * @return key
    */
-  @Schema(description = "")
+  @Schema(description = "Key contains the actual SSH public key content")
   public String getKey() {
     return key;
   }
@@ -135,11 +135,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get keyType
+   * KeyType indicates the type of the SSH key
    *
    * @return keyType
    */
-  @Schema(description = "")
+  @Schema(description = "KeyType indicates the type of the SSH key")
   public String getKeyType() {
     return keyType;
   }
@@ -154,11 +154,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get lastUsedAt
+   * Updated is the time when the key was last used
    *
    * @return lastUsedAt
    */
-  @Schema(description = "")
+  @Schema(description = "Updated is the time when the key was last used")
   public Date getLastUsedAt() {
     return lastUsedAt;
   }
@@ -173,11 +173,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get readOnly
+   * ReadOnly indicates if the key has read-only access
    *
    * @return readOnly
    */
-  @Schema(description = "")
+  @Schema(description = "ReadOnly indicates if the key has read-only access")
   public Boolean isReadOnly() {
     return readOnly;
   }
@@ -192,11 +192,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get title
+   * Title is the human-readable name for the key
    *
    * @return title
    */
-  @Schema(description = "")
+  @Schema(description = "Title is the human-readable name for the key")
   public String getTitle() {
     return title;
   }
@@ -211,11 +211,11 @@ public class PublicKey implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this key
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this key")
   public String getUrl() {
     return url;
   }

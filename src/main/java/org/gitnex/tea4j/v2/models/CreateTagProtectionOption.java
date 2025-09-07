@@ -39,11 +39,11 @@ public class CreateTagProtectionOption implements Serializable {
   }
 
   /**
-   * Get namePattern
+   * The pattern to match tag names for protection
    *
    * @return namePattern
    */
-  @Schema(description = "")
+  @Schema(description = "The pattern to match tag names for protection")
   public String getNamePattern() {
     return namePattern;
   }
@@ -66,11 +66,11 @@ public class CreateTagProtectionOption implements Serializable {
   }
 
   /**
-   * Get whitelistTeams
+   * List of team names allowed to create/delete protected tags
    *
    * @return whitelistTeams
    */
-  @Schema(description = "")
+  @Schema(description = "List of team names allowed to create/delete protected tags")
   public List<String> getWhitelistTeams() {
     return whitelistTeams;
   }
@@ -93,11 +93,11 @@ public class CreateTagProtectionOption implements Serializable {
   }
 
   /**
-   * Get whitelistUsernames
+   * List of usernames allowed to create/delete protected tags
    *
    * @return whitelistUsernames
    */
-  @Schema(description = "")
+  @Schema(description = "List of usernames allowed to create/delete protected tags")
   public List<String> getWhitelistUsernames() {
     return whitelistUsernames;
   }

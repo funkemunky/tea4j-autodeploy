@@ -34,11 +34,11 @@ public class APIError implements Serializable {
   }
 
   /**
-   * Get message
+   * Message contains the error description
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "Message contains the error description")
   public String getMessage() {
     return message;
   }
@@ -53,11 +53,11 @@ public class APIError implements Serializable {
   }
 
   /**
-   * Get url
+   * URL contains the documentation URL for this error
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL contains the documentation URL for this error")
   public String getUrl() {
     return url;
   }

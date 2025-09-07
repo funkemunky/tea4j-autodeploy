@@ -44,11 +44,11 @@ public class TopicResponse implements Serializable {
   }
 
   /**
-   * Get created
+   * The date and time when the topic was created
    *
    * @return created
    */
-  @Schema(description = "")
+  @Schema(description = "The date and time when the topic was created")
   public Date getCreated() {
     return created;
   }
@@ -63,11 +63,11 @@ public class TopicResponse implements Serializable {
   }
 
   /**
-   * Get id
+   * The unique identifier of the topic
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The unique identifier of the topic")
   public Long getId() {
     return id;
   }
@@ -82,11 +82,11 @@ public class TopicResponse implements Serializable {
   }
 
   /**
-   * Get repoCount
+   * The number of repositories using this topic
    *
    * @return repoCount
    */
-  @Schema(description = "")
+  @Schema(description = "The number of repositories using this topic")
   public Long getRepoCount() {
     return repoCount;
   }
@@ -101,11 +101,11 @@ public class TopicResponse implements Serializable {
   }
 
   /**
-   * Get topicName
+   * The name of the topic
    *
    * @return topicName
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the topic")
   public String getTopicName() {
     return topicName;
   }
@@ -120,11 +120,11 @@ public class TopicResponse implements Serializable {
   }
 
   /**
-   * Get updated
+   * The date and time when the topic was last updated
    *
    * @return updated
    */
-  @Schema(description = "")
+  @Schema(description = "The date and time when the topic was last updated")
   public Date getUpdated() {
     return updated;
   }

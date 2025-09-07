@@ -31,11 +31,11 @@ public class NotificationCount implements Serializable {
   }
 
   /**
-   * Get _new
+   * New is the number of unread notifications
    *
    * @return _new
    */
-  @Schema(description = "")
+  @Schema(description = "New is the number of unread notifications")
   public Long getNew() {
     return _new;
   }

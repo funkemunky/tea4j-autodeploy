@@ -44,11 +44,11 @@ public class WikiCommitList implements Serializable {
   }
 
   /**
-   * Get commits
+   * The list of wiki commits
    *
    * @return commits
    */
-  @Schema(description = "")
+  @Schema(description = "The list of wiki commits")
   public List<WikiCommit> getCommits() {
     return commits;
   }
@@ -63,11 +63,11 @@ public class WikiCommitList implements Serializable {
   }
 
   /**
-   * Get count
+   * The total count of commits
    *
    * @return count
    */
-  @Schema(description = "")
+  @Schema(description = "The total count of commits")
   public Long getCount() {
     return count;
   }

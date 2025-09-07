@@ -66,11 +66,11 @@ public class FilesResponse implements Serializable {
   }
 
   /**
-   * Get files
+   * Files contains the list of file contents and metadata
    *
    * @return files
    */
-  @Schema(description = "")
+  @Schema(description = "Files contains the list of file contents and metadata")
   public List<ContentsResponse> getFiles() {
     return files;
   }

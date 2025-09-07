@@ -78,11 +78,11 @@ public class WikiCommit implements Serializable {
   }
 
   /**
-   * Get message
+   * The commit message
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "The commit message")
   public String getMessage() {
     return message;
   }
@@ -97,11 +97,11 @@ public class WikiCommit implements Serializable {
   }
 
   /**
-   * Get sha
+   * The commit SHA hash
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "The commit SHA hash")
   public String getSha() {
     return sha;
   }

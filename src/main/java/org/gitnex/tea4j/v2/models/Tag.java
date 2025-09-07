@@ -65,11 +65,11 @@ public class Tag implements Serializable {
   }
 
   /**
-   * Get id
+   * The ID (SHA) of the tag
    *
    * @return id
    */
-  @Schema(description = "")
+  @Schema(description = "The ID (SHA) of the tag")
   public String getId() {
     return id;
   }
@@ -84,11 +84,11 @@ public class Tag implements Serializable {
   }
 
   /**
-   * Get message
+   * The message associated with the tag
    *
    * @return message
    */
-  @Schema(description = "")
+  @Schema(description = "The message associated with the tag")
   public String getMessage() {
     return message;
   }
@@ -103,11 +103,11 @@ public class Tag implements Serializable {
   }
 
   /**
-   * Get name
+   * The name of the tag
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The name of the tag")
   public String getName() {
     return name;
   }
@@ -122,11 +122,11 @@ public class Tag implements Serializable {
   }
 
   /**
-   * Get tarballUrl
+   * The URL to download the tarball archive
    *
    * @return tarballUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to download the tarball archive")
   public String getTarballUrl() {
     return tarballUrl;
   }
@@ -141,11 +141,11 @@ public class Tag implements Serializable {
   }
 
   /**
-   * Get zipballUrl
+   * The URL to download the zipball archive
    *
    * @return zipballUrl
    */
-  @Schema(description = "")
+  @Schema(description = "The URL to download the zipball archive")
   public String getZipballUrl() {
     return zipballUrl;
   }

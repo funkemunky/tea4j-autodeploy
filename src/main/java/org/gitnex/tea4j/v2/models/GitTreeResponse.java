@@ -48,11 +48,11 @@ public class GitTreeResponse implements Serializable {
   }
 
   /**
-   * Get page
+   * Page is the current page number for pagination
    *
    * @return page
    */
-  @Schema(description = "")
+  @Schema(description = "Page is the current page number for pagination")
   public Long getPage() {
     return page;
   }
@@ -67,11 +67,11 @@ public class GitTreeResponse implements Serializable {
   }
 
   /**
-   * Get sha
+   * SHA is the tree object SHA
    *
    * @return sha
    */
-  @Schema(description = "")
+  @Schema(description = "SHA is the tree object SHA")
   public String getSha() {
     return sha;
   }
@@ -86,11 +86,11 @@ public class GitTreeResponse implements Serializable {
   }
 
   /**
-   * Get totalCount
+   * TotalCount is the total number of entries in the tree
    *
    * @return totalCount
    */
-  @Schema(description = "")
+  @Schema(description = "TotalCount is the total number of entries in the tree")
   public Long getTotalCount() {
     return totalCount;
   }
@@ -113,11 +113,11 @@ public class GitTreeResponse implements Serializable {
   }
 
   /**
-   * Get tree
+   * Entries contains the tree entries (files and directories)
    *
    * @return tree
    */
-  @Schema(description = "")
+  @Schema(description = "Entries contains the tree entries (files and directories)")
   public List<GitEntry> getTree() {
     return tree;
   }
@@ -132,11 +132,11 @@ public class GitTreeResponse implements Serializable {
   }
 
   /**
-   * Get truncated
+   * Truncated indicates if the response was truncated due to size
    *
    * @return truncated
    */
-  @Schema(description = "")
+  @Schema(description = "Truncated indicates if the response was truncated due to size")
   public Boolean isTruncated() {
     return truncated;
   }
@@ -151,11 +151,11 @@ public class GitTreeResponse implements Serializable {
   }
 
   /**
-   * Get url
+   * URL is the API URL for this tree
    *
    * @return url
    */
-  @Schema(description = "")
+  @Schema(description = "URL is the API URL for this tree")
   public String getUrl() {
     return url;
   }

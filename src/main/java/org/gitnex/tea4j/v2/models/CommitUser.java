@@ -36,11 +36,11 @@ public class CommitUser implements Serializable {
   }
 
   /**
-   * Get date
+   * Date is the commit date in string format
    *
    * @return date
    */
-  @Schema(description = "")
+  @Schema(description = "Date is the commit date in string format")
   public String getDate() {
     return date;
   }
@@ -74,11 +74,11 @@ public class CommitUser implements Serializable {
   }
 
   /**
-   * Get name
+   * Name is the person&#x27;s name
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "Name is the person's name")
   public String getName() {
     return name;
   }

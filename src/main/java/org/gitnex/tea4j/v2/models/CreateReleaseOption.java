@@ -49,11 +49,11 @@ public class CreateReleaseOption implements Serializable {
   }
 
   /**
-   * Get body
+   * The release notes or description
    *
    * @return body
    */
-  @Schema(description = "")
+  @Schema(description = "The release notes or description")
   public String getBody() {
     return body;
   }
@@ -68,11 +68,11 @@ public class CreateReleaseOption implements Serializable {
   }
 
   /**
-   * Get draft
+   * Whether to create the release as a draft
    *
    * @return draft
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to create the release as a draft")
   public Boolean isDraft() {
     return draft;
   }
@@ -87,11 +87,11 @@ public class CreateReleaseOption implements Serializable {
   }
 
   /**
-   * Get name
+   * The display title of the release
    *
    * @return name
    */
-  @Schema(description = "")
+  @Schema(description = "The display title of the release")
   public String getName() {
     return name;
   }
@@ -106,11 +106,11 @@ public class CreateReleaseOption implements Serializable {
   }
 
   /**
-   * Get prerelease
+   * Whether to mark the release as a prerelease
    *
    * @return prerelease
    */
-  @Schema(description = "")
+  @Schema(description = "Whether to mark the release as a prerelease")
   public Boolean isPrerelease() {
     return prerelease;
   }
@@ -125,11 +125,11 @@ public class CreateReleaseOption implements Serializable {
   }
 
   /**
-   * Get tagMessage
+   * The message for the git tag
    *
    * @return tagMessage
    */
-  @Schema(description = "")
+  @Schema(description = "The message for the git tag")
   public String getTagMessage() {
     return tagMessage;
   }
@@ -163,11 +163,11 @@ public class CreateReleaseOption implements Serializable {
   }
 
   /**
-   * Get targetCommitish
+   * The target commitish for the release
    *
    * @return targetCommitish
    */
-  @Schema(description = "")
+  @Schema(description = "The target commitish for the release")
   public String getTargetCommitish() {
     return targetCommitish;
   }

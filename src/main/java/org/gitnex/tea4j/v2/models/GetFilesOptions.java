@@ -42,11 +42,11 @@ public class GetFilesOptions implements Serializable {
   }
 
   /**
-   * Get files
+   * Files is the list of file paths to retrieve
    *
    * @return files
    */
-  @Schema(description = "")
+  @Schema(description = "Files is the list of file paths to retrieve")
   public List<String> getFiles() {
     return files;
   }

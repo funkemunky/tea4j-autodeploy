@@ -42,6 +42,9 @@ public class DeleteFileOptions implements Serializable {
   @SerializedName("dates")
   private CommitDateOptions dates = null;
 
+  @SerializedName("force_push")
+  private Boolean forcePush = null;
+
   @SerializedName("message")
   private String message = null;
 
@@ -79,13 +82,15 @@ public class DeleteFileOptions implements Serializable {
   }
 
   /**
-   * branch (optional) to base this file from. if not given, the default branch is used
+   * branch (optional) is the base branch for the changes. If not supplied, the default branch is
+   * used
    *
    * @return branch
    */
   @Schema(
       description =
-          "branch (optional) to base this file from. if not given, the default branch is used")
+          "branch (optional) is the base branch for the changes. If not supplied, the default"
+              + " branch is used")
   public String getBranch() {
     return branch;
   }
@@ -132,20 +137,41 @@ public class DeleteFileOptions implements Serializable {
     this.dates = dates;
   }
 
+  public DeleteFileOptions forcePush(Boolean forcePush) {
+    this.forcePush = forcePush;
+    return this;
+  }
+
+  /**
+   * force_push (optional) will do a force-push if the new branch already exists
+   *
+   * @return forcePush
+   */
+  @Schema(
+      description = "force_push (optional) will do a force-push if the new branch already exists")
+  public Boolean isForcePush() {
+    return forcePush;
+  }
+
+  public void setForcePush(Boolean forcePush) {
+    this.forcePush = forcePush;
+  }
+
   public DeleteFileOptions message(String message) {
     this.message = message;
     return this;
   }
 
   /**
-   * message (optional) for the commit of this file. if not supplied, a default message will be used
+   * message (optional) is the commit message of the changes. If not supplied, a default message
+   * will be used
    *
    * @return message
    */
   @Schema(
       description =
-          "message (optional) for the commit of this file. if not supplied, a default message will"
-              + " be used")
+          "message (optional) is the commit message of the changes. If not supplied, a default"
+              + " message will be used")
   public String getMessage() {
     return message;
   }
@@ -160,13 +186,15 @@ public class DeleteFileOptions implements Serializable {
   }
 
   /**
-   * new_branch (optional) will make a new branch from &#x60;branch&#x60; before creating the file
+   * new_branch (optional) will make a new branch from base branch for the changes. If not supplied,
+   * the changes will be committed to the base branch
    *
    * @return newBranch
    */
   @Schema(
       description =
-          "new_branch (optional) will make a new branch from `branch` before creating the file")
+          "new_branch (optional) will make a new branch from base branch for the changes. If not"
+              + " supplied, the changes will be committed to the base branch")
   public String getNewBranch() {
     return newBranch;
   }
@@ -232,6 +260,7 @@ public class DeleteFileOptions implements Serializable {
         && Objects.equals(this.branch, deleteFileOptions.branch)
         && Objects.equals(this.committer, deleteFileOptions.committer)
         && Objects.equals(this.dates, deleteFileOptions.dates)
+        && Objects.equals(this.forcePush, deleteFileOptions.forcePush)
         && Objects.equals(this.message, deleteFileOptions.message)
         && Objects.equals(this.newBranch, deleteFileOptions.newBranch)
         && Objects.equals(this.sha, deleteFileOptions.sha)
@@ -240,7 +269,8 @@ public class DeleteFileOptions implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(author, branch, committer, dates, message, newBranch, sha, signoff);
+    return Objects.hash(
+        author, branch, committer, dates, forcePush, message, newBranch, sha, signoff);
   }
 
   @Override
@@ -252,6 +282,7 @@ public class DeleteFileOptions implements Serializable {
     sb.append("    branch: ").append(toIndentedString(branch)).append("\n");
     sb.append("    committer: ").append(toIndentedString(committer)).append("\n");
     sb.append("    dates: ").append(toIndentedString(dates)).append("\n");
+    sb.append("    forcePush: ").append(toIndentedString(forcePush)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    newBranch: ").append(toIndentedString(newBranch)).append("\n");
     sb.append("    sha: ").append(toIndentedString(sha)).append("\n");

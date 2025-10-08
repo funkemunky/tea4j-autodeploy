@@ -45,6 +45,9 @@ public class UpdateFileOptions implements Serializable {
   @SerializedName("dates")
   private CommitDateOptions dates = null;
 
+  @SerializedName("force_push")
+  private Boolean forcePush = null;
+
   @SerializedName("from_path")
   private String fromPath = null;
 
@@ -85,13 +88,15 @@ public class UpdateFileOptions implements Serializable {
   }
 
   /**
-   * branch (optional) to base this file from. if not given, the default branch is used
+   * branch (optional) is the base branch for the changes. If not supplied, the default branch is
+   * used
    *
    * @return branch
    */
   @Schema(
       description =
-          "branch (optional) to base this file from. if not given, the default branch is used")
+          "branch (optional) is the base branch for the changes. If not supplied, the default"
+              + " branch is used")
   public String getBranch() {
     return branch;
   }
@@ -157,6 +162,26 @@ public class UpdateFileOptions implements Serializable {
     this.dates = dates;
   }
 
+  public UpdateFileOptions forcePush(Boolean forcePush) {
+    this.forcePush = forcePush;
+    return this;
+  }
+
+  /**
+   * force_push (optional) will do a force-push if the new branch already exists
+   *
+   * @return forcePush
+   */
+  @Schema(
+      description = "force_push (optional) will do a force-push if the new branch already exists")
+  public Boolean isForcePush() {
+    return forcePush;
+  }
+
+  public void setForcePush(Boolean forcePush) {
+    this.forcePush = forcePush;
+  }
+
   public UpdateFileOptions fromPath(String fromPath) {
     this.fromPath = fromPath;
     return this;
@@ -186,14 +211,15 @@ public class UpdateFileOptions implements Serializable {
   }
 
   /**
-   * message (optional) for the commit of this file. if not supplied, a default message will be used
+   * message (optional) is the commit message of the changes. If not supplied, a default message
+   * will be used
    *
    * @return message
    */
   @Schema(
       description =
-          "message (optional) for the commit of this file. if not supplied, a default message will"
-              + " be used")
+          "message (optional) is the commit message of the changes. If not supplied, a default"
+              + " message will be used")
   public String getMessage() {
     return message;
   }
@@ -208,13 +234,15 @@ public class UpdateFileOptions implements Serializable {
   }
 
   /**
-   * new_branch (optional) will make a new branch from &#x60;branch&#x60; before creating the file
+   * new_branch (optional) will make a new branch from base branch for the changes. If not supplied,
+   * the changes will be committed to the base branch
    *
    * @return newBranch
    */
   @Schema(
       description =
-          "new_branch (optional) will make a new branch from `branch` before creating the file")
+          "new_branch (optional) will make a new branch from base branch for the changes. If not"
+              + " supplied, the changes will be committed to the base branch")
   public String getNewBranch() {
     return newBranch;
   }
@@ -281,6 +309,7 @@ public class UpdateFileOptions implements Serializable {
         && Objects.equals(this.committer, updateFileOptions.committer)
         && Objects.equals(this.content, updateFileOptions.content)
         && Objects.equals(this.dates, updateFileOptions.dates)
+        && Objects.equals(this.forcePush, updateFileOptions.forcePush)
         && Objects.equals(this.fromPath, updateFileOptions.fromPath)
         && Objects.equals(this.message, updateFileOptions.message)
         && Objects.equals(this.newBranch, updateFileOptions.newBranch)
@@ -291,7 +320,8 @@ public class UpdateFileOptions implements Serializable {
   @Override
   public int hashCode() {
     return Objects.hash(
-        author, branch, committer, content, dates, fromPath, message, newBranch, sha, signoff);
+        author, branch, committer, content, dates, forcePush, fromPath, message, newBranch, sha,
+        signoff);
   }
 
   @Override
@@ -304,6 +334,7 @@ public class UpdateFileOptions implements Serializable {
     sb.append("    committer: ").append(toIndentedString(committer)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    dates: ").append(toIndentedString(dates)).append("\n");
+    sb.append("    forcePush: ").append(toIndentedString(forcePush)).append("\n");
     sb.append("    fromPath: ").append(toIndentedString(fromPath)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    newBranch: ").append(toIndentedString(newBranch)).append("\n");

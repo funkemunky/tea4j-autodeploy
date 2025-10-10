@@ -3833,7 +3833,7 @@ Token.setApiKey("YOUR API KEY");
 //Token.setApiKeyPrefix("Token");
 
 RepositoryApi apiInstance = new RepositoryApi();
-UpdateFileOptions body = new UpdateFileOptions(); // UpdateFileOptions | 
+ApplyDiffPatchFileOptions body = new ApplyDiffPatchFileOptions(); // ApplyDiffPatchFileOptions | 
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 try {
@@ -3849,7 +3849,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**UpdateFileOptions**](UpdateFileOptions.md)|  |
+ **body** | [**ApplyDiffPatchFileOptions**](ApplyDiffPatchFileOptions.md)|  |
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
 

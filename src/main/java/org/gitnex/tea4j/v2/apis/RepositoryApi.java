@@ -19,6 +19,7 @@ import org.gitnex.tea4j.v2.models.ActionWorkflowRunsResponse;
 import org.gitnex.tea4j.v2.models.Activity;
 import org.gitnex.tea4j.v2.models.AddCollaboratorOption;
 import org.gitnex.tea4j.v2.models.AnnotatedTag;
+import org.gitnex.tea4j.v2.models.ApplyDiffPatchFileOptions;
 import org.gitnex.tea4j.v2.models.Attachment;
 import org.gitnex.tea4j.v2.models.Branch;
 import org.gitnex.tea4j.v2.models.BranchProtection;
@@ -707,7 +708,7 @@ public interface RepositoryApi {
   @Headers({"Content-Type:application/json"})
   @POST("repos/{owner}/{repo}/diffpatch")
   Call<FileResponse> repoApplyDiffPatch(
-      @retrofit2.http.Body UpdateFileOptions body,
+      @retrofit2.http.Body ApplyDiffPatchFileOptions body,
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo);
 

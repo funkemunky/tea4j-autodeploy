@@ -18,15 +18,15 @@ import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * UpdateFileOptions options for updating files Note: &#x60;author&#x60; and &#x60;committer&#x60;
- * are optional (if only one is given, it will be used for the other, otherwise the authenticated
- * user will be used)
+ * UpdateFileOptions options for updating or creating a file Note: &#x60;author&#x60; and
+ * &#x60;committer&#x60; are optional (if only one is given, it will be used for the other,
+ * otherwise the authenticated user will be used)
  */
 @Schema(
     description =
-        "UpdateFileOptions options for updating files Note: `author` and `committer` are optional"
-            + " (if only one is given, it will be used for the other, otherwise the authenticated"
-            + " user will be used)")
+        "UpdateFileOptions options for updating or creating a file Note: `author` and `committer`"
+            + " are optional (if only one is given, it will be used for the other, otherwise the"
+            + " authenticated user will be used)")
 public class UpdateFileOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -257,15 +257,15 @@ public class UpdateFileOptions implements Serializable {
   }
 
   /**
-   * the blob ID (SHA) for the file that already exists, it is required for changing existing files
+   * the blob ID (SHA) for the file that already exists to update, or leave it empty to create a new
+   * file
    *
    * @return sha
    */
   @Schema(
-      required = true,
       description =
-          "the blob ID (SHA) for the file that already exists, it is required for changing existing"
-              + " files")
+          "the blob ID (SHA) for the file that already exists to update, or leave it empty to"
+              + " create a new file")
   public String getSha() {
     return sha;
   }

@@ -18,13 +18,13 @@ import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * CreateFileOptions options for creating files Note: &#x60;author&#x60; and &#x60;committer&#x60;
+ * CreateFileOptions options for creating a file Note: &#x60;author&#x60; and &#x60;committer&#x60;
  * are optional (if only one is given, it will be used for the other, otherwise the authenticated
  * user will be used)
  */
 @Schema(
     description =
-        "CreateFileOptions options for creating files Note: `author` and `committer` are optional"
+        "CreateFileOptions options for creating a file Note: `author` and `committer` are optional"
             + " (if only one is given, it will be used for the other, otherwise the authenticated"
             + " user will be used)")
 public class CreateFileOptions implements Serializable {

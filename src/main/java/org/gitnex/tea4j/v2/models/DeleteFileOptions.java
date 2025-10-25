@@ -18,15 +18,15 @@ import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * DeleteFileOptions options for deleting files (used for other File structs below) Note:
- * &#x60;author&#x60; and &#x60;committer&#x60; are optional (if only one is given, it will be used
- * for the other, otherwise the authenticated user will be used)
+ * DeleteFileOptions options for deleting a file Note: &#x60;author&#x60; and &#x60;committer&#x60;
+ * are optional (if only one is given, it will be used for the other, otherwise the authenticated
+ * user will be used)
  */
 @Schema(
     description =
-        "DeleteFileOptions options for deleting files (used for other File structs below) Note:"
-            + " `author` and `committer` are optional (if only one is given, it will be used for"
-            + " the other, otherwise the authenticated user will be used)")
+        "DeleteFileOptions options for deleting a file Note: `author` and `committer` are optional"
+            + " (if only one is given, it will be used for the other, otherwise the authenticated"
+            + " user will be used)")
 public class DeleteFileOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -209,15 +209,11 @@ public class DeleteFileOptions implements Serializable {
   }
 
   /**
-   * the blob ID (SHA) for the file that already exists, it is required for changing existing files
+   * the blob ID (SHA) for the file to delete
    *
    * @return sha
    */
-  @Schema(
-      required = true,
-      description =
-          "the blob ID (SHA) for the file that already exists, it is required for changing existing"
-              + " files")
+  @Schema(required = true, description = "the blob ID (SHA) for the file to delete")
   public String getSha() {
     return sha;
   }

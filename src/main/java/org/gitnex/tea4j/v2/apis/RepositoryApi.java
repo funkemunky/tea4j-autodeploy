@@ -2946,7 +2946,7 @@ public interface RepositoryApi {
       @retrofit2.http.Body UpdateBranchProtectionPriories body);
 
   /**
-   * Update a file in a repository
+   * Update a file in a repository if SHA is set, or create the file if SHA is not set
    *
    * @param body (required)
    * @param owner owner of the repo (required)

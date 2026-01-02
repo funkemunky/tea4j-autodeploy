@@ -1058,7 +1058,6 @@ public interface IssueApi {
    * @param milestones Comma-separated list of milestone names. Fetch only issues that have any of
    *     these milestones. Non existent milestones are discarded. (optional)
    * @param q Search string (optional)
-   * @param priorityRepoId Repository ID to prioritize in the results (optional)
    * @param type Filter by issue type (optional)
    * @param since Only show issues updated after the given time (RFC 3339 format) (optional)
    * @param before Only show issues updated before the given time (RFC 3339 format) (optional)
@@ -1084,7 +1083,6 @@ public interface IssueApi {
       @retrofit2.http.Query("labels") String labels,
       @retrofit2.http.Query("milestones") String milestones,
       @retrofit2.http.Query("q") String q,
-      @retrofit2.http.Query("priority_repo_id") Long priorityRepoId,
       @retrofit2.http.Query("type") String type,
       @retrofit2.http.Query("since") Date since,
       @retrofit2.http.Query("before") Date before,

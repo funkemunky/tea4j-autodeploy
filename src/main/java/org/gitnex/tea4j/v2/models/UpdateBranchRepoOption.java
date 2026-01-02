@@ -17,31 +17,78 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 import java.util.Objects;
 
-/** UpdateBranchRepoOption options when updating a branch in a repository */
-@Schema(description = "UpdateBranchRepoOption options when updating a branch in a repository")
+/** UpdateBranchRepoOption options when updating a branch reference in a repository */
+@Schema(
+    description = "UpdateBranchRepoOption options when updating a branch reference in a repository")
 public class UpdateBranchRepoOption implements Serializable {
   private static final long serialVersionUID = 1L;
 
-  @SerializedName("name")
-  private String name = null;
+  @SerializedName("force")
+  private Boolean force = null;
 
-  public UpdateBranchRepoOption name(String name) {
-    this.name = name;
+  @SerializedName("new_commit_id")
+  private String newCommitId = null;
+
+  @SerializedName("old_commit_id")
+  private String oldCommitId = null;
+
+  public UpdateBranchRepoOption force(Boolean force) {
+    this.force = force;
     return this;
   }
 
   /**
-   * New branch name
+   * Force update even if the change is not a fast-forward
    *
-   * @return name
+   * @return force
    */
-  @Schema(required = true, description = "New branch name")
-  public String getName() {
-    return name;
+  @Schema(description = "Force update even if the change is not a fast-forward")
+  public Boolean isForce() {
+    return force;
   }
 
-  public void setName(String name) {
-    this.name = name;
+  public void setForce(Boolean force) {
+    this.force = force;
+  }
+
+  public UpdateBranchRepoOption newCommitId(String newCommitId) {
+    this.newCommitId = newCommitId;
+    return this;
+  }
+
+  /**
+   * New commit SHA (or any ref) the branch should point to
+   *
+   * @return newCommitId
+   */
+  @Schema(required = true, description = "New commit SHA (or any ref) the branch should point to")
+  public String getNewCommitId() {
+    return newCommitId;
+  }
+
+  public void setNewCommitId(String newCommitId) {
+    this.newCommitId = newCommitId;
+  }
+
+  public UpdateBranchRepoOption oldCommitId(String oldCommitId) {
+    this.oldCommitId = oldCommitId;
+    return this;
+  }
+
+  /**
+   * Expected old commit SHA of the branch; if provided it must match the current tip
+   *
+   * @return oldCommitId
+   */
+  @Schema(
+      description =
+          "Expected old commit SHA of the branch; if provided it must match the current tip")
+  public String getOldCommitId() {
+    return oldCommitId;
+  }
+
+  public void setOldCommitId(String oldCommitId) {
+    this.oldCommitId = oldCommitId;
   }
 
   @Override
@@ -53,12 +100,14 @@ public class UpdateBranchRepoOption implements Serializable {
       return false;
     }
     UpdateBranchRepoOption updateBranchRepoOption = (UpdateBranchRepoOption) o;
-    return Objects.equals(this.name, updateBranchRepoOption.name);
+    return Objects.equals(this.force, updateBranchRepoOption.force)
+        && Objects.equals(this.newCommitId, updateBranchRepoOption.newCommitId)
+        && Objects.equals(this.oldCommitId, updateBranchRepoOption.oldCommitId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    return Objects.hash(force, newCommitId, oldCommitId);
   }
 
   @Override
@@ -66,7 +115,9 @@ public class UpdateBranchRepoOption implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateBranchRepoOption {\n");
 
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    force: ").append(toIndentedString(force)).append("\n");
+    sb.append("    newCommitId: ").append(toIndentedString(newCommitId)).append("\n");
+    sb.append("    oldCommitId: ").append(toIndentedString(oldCommitId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

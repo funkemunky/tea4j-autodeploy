@@ -2244,7 +2244,7 @@ Name | Type | Description  | Notes
 
 <a name="adminSearchUsers"></a>
 # **adminSearchUsers**
-> List&lt;User&gt; adminSearchUsers(sourceId, loginName, page, limit)
+> List&lt;User&gt; adminSearchUsers(sourceId, loginName, page, limit, sort, order, q, visibility, isActive, isAdmin, isRestricted, is2faEnabled, isProhibitLogin)
 
 Search users according filter conditions
 
@@ -2304,8 +2304,17 @@ Long sourceId = 789L; // Long | ID of the user's login source to search for
 String loginName = "loginName_example"; // String | identifier of the user, provided by the external authenticator
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
+String sort = "sort_example"; // String | sort users by attribute. Supported values are \"name\", \"created\", \"updated\" and \"id\". Default is \"name\"
+String order = "order_example"; // String | sort order, either \"asc\" (ascending) or \"desc\" (descending). Default is \"asc\", ignored if \"sort\" is not specified.
+String q = "q_example"; // String | search term (username, full name, email)
+String visibility = "visibility_example"; // String | visibility filter. Supported values are \"public\", \"limited\" and \"private\".
+Boolean isActive = true; // Boolean | filter active users
+Boolean isAdmin = true; // Boolean | filter admin users
+Boolean isRestricted = true; // Boolean | filter restricted users
+Boolean is2faEnabled = true; // Boolean | filter 2FA enabled users
+Boolean isProhibitLogin = true; // Boolean | filter login prohibited users
 try {
-    List<User> result = apiInstance.adminSearchUsers(sourceId, loginName, page, limit);
+    List<User> result = apiInstance.adminSearchUsers(sourceId, loginName, page, limit, sort, order, q, visibility, isActive, isAdmin, isRestricted, is2faEnabled, isProhibitLogin);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling AdminApi#adminSearchUsers");
@@ -2321,6 +2330,15 @@ Name | Type | Description  | Notes
  **loginName** | **String**| identifier of the user, provided by the external authenticator | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]
+ **sort** | **String**| sort users by attribute. Supported values are \&quot;name\&quot;, \&quot;created\&quot;, \&quot;updated\&quot; and \&quot;id\&quot;. Default is \&quot;name\&quot; | [optional]
+ **order** | **String**| sort order, either \&quot;asc\&quot; (ascending) or \&quot;desc\&quot; (descending). Default is \&quot;asc\&quot;, ignored if \&quot;sort\&quot; is not specified. | [optional]
+ **q** | **String**| search term (username, full name, email) | [optional]
+ **visibility** | **String**| visibility filter. Supported values are \&quot;public\&quot;, \&quot;limited\&quot; and \&quot;private\&quot;. | [optional]
+ **isActive** | **Boolean**| filter active users | [optional]
+ **isAdmin** | **Boolean**| filter admin users | [optional]
+ **isRestricted** | **Boolean**| filter restricted users | [optional]
+ **is2faEnabled** | **Boolean**| filter 2FA enabled users | [optional]
+ **isProhibitLogin** | **Boolean**| filter login prohibited users | [optional]
 
 ### Return type
 

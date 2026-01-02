@@ -5670,7 +5670,7 @@ Name | Type | Description  | Notes
 
 <a name="issueSearchIssues"></a>
 # **issueSearchIssues**
-> List&lt;Issue&gt; issueSearchIssues(state, labels, milestones, q, priorityRepoId, type, since, before, assigned, created, mentioned, reviewRequested, reviewed, owner, team, page, limit)
+> List&lt;Issue&gt; issueSearchIssues(state, labels, milestones, q, type, since, before, assigned, created, mentioned, reviewRequested, reviewed, owner, team, page, limit)
 
 Search for issues across the repositories that the user has access to
 
@@ -5730,7 +5730,6 @@ String state = "open"; // String | State of the issue
 String labels = "labels_example"; // String | Comma-separated list of label names. Fetch only issues that have any of these labels. Non existent labels are discarded.
 String milestones = "milestones_example"; // String | Comma-separated list of milestone names. Fetch only issues that have any of these milestones. Non existent milestones are discarded.
 String q = "q_example"; // String | Search string
-Long priorityRepoId = 789L; // Long | Repository ID to prioritize in the results
 String type = "type_example"; // String | Filter by issue type
 Date since = new Date(); // Date | Only show issues updated after the given time (RFC 3339 format)
 Date before = new Date(); // Date | Only show issues updated before the given time (RFC 3339 format)
@@ -5744,7 +5743,7 @@ String team = "team_example"; // String | Filter by team (requires organization 
 Integer page = 1; // Integer | Page number of results to return (1-based)
 Integer limit = 56; // Integer | Number of items per page
 try {
-    List<Issue> result = apiInstance.issueSearchIssues(state, labels, milestones, q, priorityRepoId, type, since, before, assigned, created, mentioned, reviewRequested, reviewed, owner, team, page, limit);
+    List<Issue> result = apiInstance.issueSearchIssues(state, labels, milestones, q, type, since, before, assigned, created, mentioned, reviewRequested, reviewed, owner, team, page, limit);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling IssueApi#issueSearchIssues");
@@ -5760,7 +5759,6 @@ Name | Type | Description  | Notes
  **labels** | **String**| Comma-separated list of label names. Fetch only issues that have any of these labels. Non existent labels are discarded. | [optional]
  **milestones** | **String**| Comma-separated list of milestone names. Fetch only issues that have any of these milestones. Non existent milestones are discarded. | [optional]
  **q** | **String**| Search string | [optional]
- **priorityRepoId** | **Long**| Repository ID to prioritize in the results | [optional]
  **type** | **String**| Filter by issue type | [optional] [enum: issues, pulls]
  **since** | **Date**| Only show issues updated after the given time (RFC 3339 format) | [optional]
  **before** | **Date**| Only show issues updated before the given time (RFC 3339 format) | [optional]

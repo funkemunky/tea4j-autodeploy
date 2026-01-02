@@ -306,6 +306,20 @@ public interface AdminApi {
    * @param loginName identifier of the user, provided by the external authenticator (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)
+   * @param sort sort users by attribute. Supported values are \&quot;name\&quot;,
+   *     \&quot;created\&quot;, \&quot;updated\&quot; and \&quot;id\&quot;. Default is
+   *     \&quot;name\&quot; (optional)
+   * @param order sort order, either \&quot;asc\&quot; (ascending) or \&quot;desc\&quot;
+   *     (descending). Default is \&quot;asc\&quot;, ignored if \&quot;sort\&quot; is not specified.
+   *     (optional)
+   * @param q search term (username, full name, email) (optional)
+   * @param visibility visibility filter. Supported values are \&quot;public\&quot;,
+   *     \&quot;limited\&quot; and \&quot;private\&quot;. (optional)
+   * @param isActive filter active users (optional)
+   * @param isAdmin filter admin users (optional)
+   * @param isRestricted filter restricted users (optional)
+   * @param is2faEnabled filter 2FA enabled users (optional)
+   * @param isProhibitLogin filter login prohibited users (optional)
    * @return Call&lt;List&lt;User&gt;&gt;
    */
   @GET("admin/users")
@@ -313,7 +327,16 @@ public interface AdminApi {
       @retrofit2.http.Query("source_id") Long sourceId,
       @retrofit2.http.Query("login_name") String loginName,
       @retrofit2.http.Query("page") Integer page,
-      @retrofit2.http.Query("limit") Integer limit);
+      @retrofit2.http.Query("limit") Integer limit,
+      @retrofit2.http.Query("sort") String sort,
+      @retrofit2.http.Query("order") String order,
+      @retrofit2.http.Query("q") String q,
+      @retrofit2.http.Query("visibility") String visibility,
+      @retrofit2.http.Query("is_active") Boolean isActive,
+      @retrofit2.http.Query("is_admin") Boolean isAdmin,
+      @retrofit2.http.Query("is_restricted") Boolean isRestricted,
+      @retrofit2.http.Query("is_2fa_enabled") Boolean is2faEnabled,
+      @retrofit2.http.Query("is_prohibit_login") Boolean isProhibitLogin);
 
   /**
    * List unadopted repositories

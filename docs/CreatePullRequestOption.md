@@ -3,6 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**allowMaintainerEdit** | **Boolean** | Whether maintainers can edit the pull request |  [optional]
 **assignee** | **String** | The primary assignee username |  [optional]
 **assignees** | **List&lt;String&gt;** | The list of assignee usernames |  [optional]
 **base** | **String** | The base branch for the pull request |  [optional]

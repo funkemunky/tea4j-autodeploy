@@ -8936,7 +8936,7 @@ Name | Type | Description  | Notes
 
 <a name="repoGetArchive"></a>
 # **repoGetArchive**
-> Void repoGetArchive(owner, repo, archive)
+> Void repoGetArchive(owner, repo, archive, path)
 
 Get an archive of a repository
 
@@ -8995,8 +8995,9 @@ RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
 String archive = "archive_example"; // String | the git reference for download with attached archive format (e.g. master.zip)
+List<String> path = Arrays.asList("path_example"); // List<String> | subpath of the repository to download
 try {
-    Void result = apiInstance.repoGetArchive(owner, repo, archive);
+    Void result = apiInstance.repoGetArchive(owner, repo, archive, path);
     System.out.println(result);
 } catch (ApiException e) {
     System.err.println("Exception when calling RepositoryApi#repoGetArchive");
@@ -9011,6 +9012,7 @@ Name | Type | Description  | Notes
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
  **archive** | **String**| the git reference for download with attached archive format (e.g. master.zip) |
+ **path** | [**List&lt;String&gt;**](String.md)| subpath of the repository to download | [optional]
 
 ### Return type
 

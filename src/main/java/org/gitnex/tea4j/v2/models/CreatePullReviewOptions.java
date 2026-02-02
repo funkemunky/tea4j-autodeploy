@@ -19,8 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** CreatePullReviewOptions are options to create a pull review */
-@Schema(description = "CreatePullReviewOptions are options to create a pull review")
+/** CreatePullReviewOptions are options to create a pull request review */
+@Schema(description = "CreatePullReviewOptions are options to create a pull request review")
 public class CreatePullReviewOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 

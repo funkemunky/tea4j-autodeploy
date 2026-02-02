@@ -17,8 +17,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 import java.util.Objects;
 
-/** SubmitPullReviewOptions are options to submit a pending pull review */
-@Schema(description = "SubmitPullReviewOptions are options to submit a pending pull review")
+/** SubmitPullReviewOptions are options to submit a pending pull request review */
+@Schema(description = "SubmitPullReviewOptions are options to submit a pending pull request review")
 public class SubmitPullReviewOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 

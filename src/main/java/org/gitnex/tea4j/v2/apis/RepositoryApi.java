@@ -2753,6 +2753,20 @@ public interface RepositoryApi {
       @retrofit2.http.Body RenameBranchRepoOption body);
 
   /**
+   * Resolve a pull request review comment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the review comment (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("repos/{owner}/{repo}/pulls/comments/{id}/resolve")
+  Call<Void> repoResolvePullReviewComment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("id") Long id);
+
+  /**
    * Search for repositories
    *
    * @param q keyword (optional)
@@ -2916,6 +2930,20 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("index") Long index,
+      @retrofit2.http.Path("id") Long id);
+
+  /**
+   * Unresolve a pull request review comment
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param id id of the review comment (required)
+   * @return Call&lt;Void&gt;
+   */
+  @POST("repos/{owner}/{repo}/pulls/comments/{id}/unresolve")
+  Call<Void> repoUnresolvePullReviewComment(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("id") Long id);
 
   /**

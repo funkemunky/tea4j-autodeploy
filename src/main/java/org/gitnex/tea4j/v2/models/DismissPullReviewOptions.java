@@ -17,8 +17,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 import java.util.Objects;
 
-/** DismissPullReviewOptions are options to dismiss a pull review */
-@Schema(description = "DismissPullReviewOptions are options to dismiss a pull review")
+/** DismissPullReviewOptions are options to dismiss a pull request review */
+@Schema(description = "DismissPullReviewOptions are options to dismiss a pull request review")
 public class DismissPullReviewOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 

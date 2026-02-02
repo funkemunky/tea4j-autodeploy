@@ -19,8 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** PullReviewRequestOptions are options to add or remove pull review requests */
-@Schema(description = "PullReviewRequestOptions are options to add or remove pull review requests")
+/** PullReviewRequestOptions are options to add or remove pull request review requests */
+@Schema(
+    description =
+        "PullReviewRequestOptions are options to add or remove pull request review requests")
 public class PullReviewRequestOptions implements Serializable {
   private static final long serialVersionUID = 1L;
 

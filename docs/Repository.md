@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **defaultBranch** | **String** |  |  [optional]
 **defaultDeleteBranchAfterMerge** | **Boolean** |  |  [optional]
 **defaultMergeStyle** | **String** |  |  [optional]
+**defaultTargetBranch** | **String** |  |  [optional]
 **description** | **String** |  |  [optional]
 **empty** | **Boolean** |  |  [optional]
 **externalTracker** | [**ExternalTracker**](ExternalTracker.md) |  |  [optional]

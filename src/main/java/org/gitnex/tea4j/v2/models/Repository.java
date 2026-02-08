@@ -81,6 +81,9 @@ public class Repository implements Serializable {
   @SerializedName("default_merge_style")
   private String defaultMergeStyle = null;
 
+  @SerializedName("default_target_branch")
+  private String defaultTargetBranch = null;
+
   @SerializedName("description")
   private String description = null;
 
@@ -591,6 +594,25 @@ public class Repository implements Serializable {
 
   public void setDefaultMergeStyle(String defaultMergeStyle) {
     this.defaultMergeStyle = defaultMergeStyle;
+  }
+
+  public Repository defaultTargetBranch(String defaultTargetBranch) {
+    this.defaultTargetBranch = defaultTargetBranch;
+    return this;
+  }
+
+  /**
+   * Get defaultTargetBranch
+   *
+   * @return defaultTargetBranch
+   */
+  @Schema(description = "")
+  public String getDefaultTargetBranch() {
+    return defaultTargetBranch;
+  }
+
+  public void setDefaultTargetBranch(String defaultTargetBranch) {
+    this.defaultTargetBranch = defaultTargetBranch;
   }
 
   public Repository description(String description) {
@@ -1548,6 +1570,7 @@ public class Repository implements Serializable {
         && Objects.equals(
             this.defaultDeleteBranchAfterMerge, repository.defaultDeleteBranchAfterMerge)
         && Objects.equals(this.defaultMergeStyle, repository.defaultMergeStyle)
+        && Objects.equals(this.defaultTargetBranch, repository.defaultTargetBranch)
         && Objects.equals(this.description, repository.description)
         && Objects.equals(this.empty, repository.empty)
         && Objects.equals(this.externalTracker, repository.externalTracker)
@@ -1618,6 +1641,7 @@ public class Repository implements Serializable {
         defaultBranch,
         defaultDeleteBranchAfterMerge,
         defaultMergeStyle,
+        defaultTargetBranch,
         description,
         empty,
         externalTracker,
@@ -1700,6 +1724,9 @@ public class Repository implements Serializable {
         .append(toIndentedString(defaultDeleteBranchAfterMerge))
         .append("\n");
     sb.append("    defaultMergeStyle: ").append(toIndentedString(defaultMergeStyle)).append("\n");
+    sb.append("    defaultTargetBranch: ")
+        .append(toIndentedString(defaultTargetBranch))
+        .append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    empty: ").append(toIndentedString(empty)).append("\n");
     sb.append("    externalTracker: ").append(toIndentedString(externalTracker)).append("\n");

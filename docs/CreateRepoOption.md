@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **issueLabels** | **String** | Label-Set to use |  [optional]
 **license** | **String** | License to use |  [optional]
 **name** | **String** | Name of the repository to create | 
-**objectFormatName** | [**ObjectFormatNameEnum**](#ObjectFormatNameEnum) | ObjectFormatName of the underlying git repository |  [optional]
+**objectFormatName** | [**ObjectFormatNameEnum**](#ObjectFormatNameEnum) | ObjectFormatName of the underlying git repository, empty string for default (sha1) |  [optional]
 **_private** | **Boolean** | Whether the repository is private |  [optional]
 **readme** | **String** | Readme of the repository to create |  [optional]
 **template** | **Boolean** | Whether the repository is template |  [optional]

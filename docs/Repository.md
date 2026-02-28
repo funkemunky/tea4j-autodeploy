@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **archivedAt** | [**Date**](Date.md) |  |  [optional]
 **autodetectManualMerge** | **Boolean** |  |  [optional]
 **avatarUrl** | **String** |  |  [optional]
+**branchCount** | **Long** |  |  [optional]
 **cloneUrl** | **String** |  |  [optional]
 **createdAt** | [**Date**](Date.md) |  |  [optional]
 **defaultAllowMaintainerEdit** | **Boolean** |  |  [optional]

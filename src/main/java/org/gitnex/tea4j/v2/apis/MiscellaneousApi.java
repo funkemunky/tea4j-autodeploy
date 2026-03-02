@@ -8,7 +8,6 @@ import org.gitnex.tea4j.v2.models.LicenseTemplateInfo;
 import org.gitnex.tea4j.v2.models.LicensesTemplateListEntry;
 import org.gitnex.tea4j.v2.models.MarkdownOption;
 import org.gitnex.tea4j.v2.models.MarkupOption;
-import org.gitnex.tea4j.v2.models.NodeInfo;
 import org.gitnex.tea4j.v2.models.ServerVersion;
 import retrofit2.Call;
 import retrofit2.http.*;
@@ -40,14 +39,6 @@ public interface MiscellaneousApi {
    */
   @GET("licenses/{name}")
   Call<LicenseTemplateInfo> getLicenseTemplateInfo(@retrofit2.http.Path("name") String name);
-
-  /**
-   * Returns the nodeinfo of the Gitea application
-   *
-   * @return Call&lt;NodeInfo&gt;
-   */
-  @GET("nodeinfo")
-  Call<NodeInfo> getNodeInfo();
 
   /**
    * Get default signing-key.gpg

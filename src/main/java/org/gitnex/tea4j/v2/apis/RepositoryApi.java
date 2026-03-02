@@ -91,6 +91,7 @@ import org.gitnex.tea4j.v2.models.RenameBranchRepoOption;
 import org.gitnex.tea4j.v2.models.RepoCollaboratorPermission;
 import org.gitnex.tea4j.v2.models.RepoTopicOptions;
 import org.gitnex.tea4j.v2.models.Repository;
+import org.gitnex.tea4j.v2.models.RunDetails;
 import org.gitnex.tea4j.v2.models.SearchResults;
 import org.gitnex.tea4j.v2.models.Secret;
 import org.gitnex.tea4j.v2.models.SubmitPullReviewOptions;
@@ -147,15 +148,18 @@ public interface RepositoryApi {
    * @param repo name of the repo (required)
    * @param workflowId id of the workflow (required)
    * @param body (optional)
-   * @return Call&lt;Void&gt;
+   * @param returnRunDetails Whether the response should include the workflow run ID and URLs.
+   *     (optional)
+   * @return Call&lt;RunDetails&gt;
    */
   @Headers({"Content-Type:application/json"})
   @POST("repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches")
-  Call<Void> actionsDispatchWorkflow(
+  Call<RunDetails> actionsDispatchWorkflow(
       @retrofit2.http.Path("owner") String owner,
       @retrofit2.http.Path("repo") String repo,
       @retrofit2.http.Path("workflow_id") String workflowId,
-      @retrofit2.http.Body CreateActionWorkflowDispatch body);
+      @retrofit2.http.Body CreateActionWorkflowDispatch body,
+      @retrofit2.http.Query("return_run_details") Boolean returnRunDetails);
 
   /**
    * Enable a workflow

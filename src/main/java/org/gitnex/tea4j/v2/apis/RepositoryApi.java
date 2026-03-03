@@ -2145,17 +2145,6 @@ public interface RepositoryApi {
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
 
   /**
-   * Get a repository&#x27;s actions runner registration token
-   *
-   * @param owner owner of the repo (required)
-   * @param repo name of the repo (required)
-   * @return Call&lt;Void&gt;
-   */
-  @GET("repos/{owner}/{repo}/actions/runners/registration-token")
-  Call<Void> repoGetRunnerRegistrationToken(
-      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
-
-  /**
    * Get a single commit from a repository
    *
    * @param owner owner of the repo (required)
@@ -3055,6 +3044,36 @@ public interface RepositoryApi {
   @GET("repos/{owner}/{repo}/issue_config/validate")
   Call<IssueConfigValidation> repoValidateIssueConfig(
       @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+
+  /**
+   * Reruns a specific workflow job in a run
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repository (required)
+   * @param run id of the run (required)
+   * @param jobId id of the job (required)
+   * @return Call&lt;ActionWorkflowJob&gt;
+   */
+  @POST("repos/{owner}/{repo}/actions/runs/{run}/jobs/{job_id}/rerun")
+  Call<ActionWorkflowJob> rerunWorkflowJob(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("run") Integer run,
+      @retrofit2.http.Path("job_id") Integer jobId);
+
+  /**
+   * Reruns an entire workflow run
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repository (required)
+   * @param run id of the run (required)
+   * @return Call&lt;ActionWorkflowRun&gt;
+   */
+  @POST("repos/{owner}/{repo}/actions/runs/{run}/rerun")
+  Call<ActionWorkflowRun> rerunWorkflowRun(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("run") Integer run);
 
   /**
    * search topics via keyword

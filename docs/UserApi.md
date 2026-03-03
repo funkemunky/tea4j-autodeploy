@@ -60,7 +60,6 @@ Method | HTTP request | Description
 [**userGetHook**](UserApi.md#userGetHook) | **GET** user/hooks/{id} | Get a hook
 [**userGetOAuth2Application**](UserApi.md#userGetOAuth2Application) | **GET** user/applications/oauth2/{id} | get an OAuth2 Application
 [**userGetOauth2Application**](UserApi.md#userGetOauth2Application) | **GET** user/applications/oauth2 | List the authenticated user&#x27;s oauth2 applications
-[**userGetRunnerRegistrationToken**](UserApi.md#userGetRunnerRegistrationToken) | **GET** user/actions/runners/registration-token | Get an user&#x27;s actions runner registration token
 [**userGetStopWatches**](UserApi.md#userGetStopWatches) | **GET** user/stopwatches | Get list of all existing stopwatches
 [**userGetTokens**](UserApi.md#userGetTokens) | **GET** users/{username}/tokens | List the authenticated user&#x27;s access tokens
 [**userListActivityFeeds**](UserApi.md#userListActivityFeeds) | **GET** users/{username}/activities/feeds | List a user&#x27;s activity feeds
@@ -4992,89 +4991,6 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-
-<a name="userGetRunnerRegistrationToken"></a>
-# **userGetRunnerRegistrationToken**
-> Void userGetRunnerRegistrationToken()
-
-Get an user&#x27;s actions runner registration token
-
-### Example
-```java
-// Import classes:
-//import org.gitnex.tea4j.v2.ApiClient;
-//import org.gitnex.tea4j.v2.ApiException;
-//import org.gitnex.tea4j.v2.Configuration;
-//import org.gitnex.tea4j.v2.auth.*;
-//import org.gitnex.tea4j.v2.apis.UserApi;
-
-ApiClient defaultClient = Configuration.getDefaultApiClient();
-
-// Configure API key authorization: AccessToken
-ApiKeyAuth AccessToken = (ApiKeyAuth) defaultClient.getAuthentication("AccessToken");
-AccessToken.setApiKey("YOUR API KEY");
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//AccessToken.setApiKeyPrefix("Token");
-
-// Configure API key authorization: AuthorizationHeaderToken
-ApiKeyAuth AuthorizationHeaderToken = (ApiKeyAuth) defaultClient.getAuthentication("AuthorizationHeaderToken");
-AuthorizationHeaderToken.setApiKey("YOUR API KEY");
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//AuthorizationHeaderToken.setApiKeyPrefix("Token");
-// Configure HTTP basic authorization: BasicAuth
-HttpBasicAuth BasicAuth = (HttpBasicAuth) defaultClient.getAuthentication("BasicAuth");
-BasicAuth.setUsername("YOUR USERNAME");
-BasicAuth.setPassword("YOUR PASSWORD");
-
-// Configure API key authorization: SudoHeader
-ApiKeyAuth SudoHeader = (ApiKeyAuth) defaultClient.getAuthentication("SudoHeader");
-SudoHeader.setApiKey("YOUR API KEY");
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//SudoHeader.setApiKeyPrefix("Token");
-
-// Configure API key authorization: SudoParam
-ApiKeyAuth SudoParam = (ApiKeyAuth) defaultClient.getAuthentication("SudoParam");
-SudoParam.setApiKey("YOUR API KEY");
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//SudoParam.setApiKeyPrefix("Token");
-
-// Configure API key authorization: TOTPHeader
-ApiKeyAuth TOTPHeader = (ApiKeyAuth) defaultClient.getAuthentication("TOTPHeader");
-TOTPHeader.setApiKey("YOUR API KEY");
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//TOTPHeader.setApiKeyPrefix("Token");
-
-// Configure API key authorization: Token
-ApiKeyAuth Token = (ApiKeyAuth) defaultClient.getAuthentication("Token");
-Token.setApiKey("YOUR API KEY");
-// Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-//Token.setApiKeyPrefix("Token");
-
-UserApi apiInstance = new UserApi();
-try {
-    Void result = apiInstance.userGetRunnerRegistrationToken();
-    System.out.println(result);
-} catch (ApiException e) {
-    System.err.println("Exception when calling UserApi#userGetRunnerRegistrationToken");
-    e.printStackTrace();
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-[**Void**](.md)
-
-### Authorization
-
-[AccessToken](../README.md#AccessToken)[AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken)[BasicAuth](../README.md#BasicAuth)[SudoHeader](../README.md#SudoHeader)[SudoParam](../README.md#SudoParam)[TOTPHeader](../README.md#TOTPHeader)[Token](../README.md#Token)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
 
 <a name="userGetStopWatches"></a>
 # **userGetStopWatches**

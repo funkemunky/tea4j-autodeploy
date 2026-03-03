@@ -243,14 +243,6 @@ public interface AdminApi {
   Call<Hook> adminGetHook(@retrofit2.http.Path("id") Long id);
 
   /**
-   * Get a global actions runner registration token
-   *
-   * @return Call&lt;Void&gt;
-   */
-  @GET("admin/runners/registration-token")
-  Call<Void> adminGetRunnerRegistrationToken();
-
-  /**
    * List system&#x27;s webhooks
    *
    * @param page page number of results to return (1-based) (optional)

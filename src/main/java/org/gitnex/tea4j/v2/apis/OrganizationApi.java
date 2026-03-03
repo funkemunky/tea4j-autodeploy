@@ -442,15 +442,6 @@ public interface OrganizationApi {
       @retrofit2.http.Path("org") String org, @retrofit2.http.Path("id") Long id);
 
   /**
-   * Get an organization&#x27;s actions runner registration token
-   *
-   * @param org name of the organization (required)
-   * @return Call&lt;Void&gt;
-   */
-  @GET("orgs/{org}/actions/runners/registration-token")
-  Call<Void> orgGetRunnerRegistrationToken(@retrofit2.http.Path("org") String org);
-
-  /**
    * Get a team
    *
    * @param id id of the team to get (required)

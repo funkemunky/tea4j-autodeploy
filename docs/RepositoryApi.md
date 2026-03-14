@@ -14357,7 +14357,7 @@ Token.setApiKey("YOUR API KEY");
 RepositoryApi apiInstance = new RepositoryApi();
 String owner = "owner_example"; // String | owner of the repo
 String repo = "repo_example"; // String | name of the repo
-Boolean draft = true; // Boolean | filter (exclude / include) drafts, if you dont have repo write access none will show
+Boolean draft = true; // Boolean | filter (exclude / include) drafts, if you don't have repo write access none will show
 Boolean preRelease = true; // Boolean | filter (exclude / include) pre-releases
 Integer page = 56; // Integer | page number of results to return (1-based)
 Integer limit = 56; // Integer | page size of results
@@ -14376,7 +14376,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **String**| owner of the repo |
  **repo** | **String**| name of the repo |
- **draft** | **Boolean**| filter (exclude / include) drafts, if you dont have repo write access none will show | [optional]
+ **draft** | **Boolean**| filter (exclude / include) drafts, if you don&#x27;t have repo write access none will show | [optional]
  **preRelease** | **Boolean**| filter (exclude / include) pre-releases | [optional]
  **page** | **Integer**| page number of results to return (1-based) | [optional]
  **limit** | **Integer**| page size of results | [optional]

@@ -2493,8 +2493,8 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
-   * @param draft filter (exclude / include) drafts, if you dont have repo write access none will
-   *     show (optional)
+   * @param draft filter (exclude / include) drafts, if you don&#x27;t have repo write access none
+   *     will show (optional)
    * @param preRelease filter (exclude / include) pre-releases (optional)
    * @param page page number of results to return (1-based) (optional)
    * @param limit page size of results (optional)

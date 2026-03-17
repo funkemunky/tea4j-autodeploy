@@ -11,6 +11,7 @@ import org.gitnex.tea4j.v2.models.CreateOrgOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateUserOption;
 import org.gitnex.tea4j.v2.models.Cron;
+import org.gitnex.tea4j.v2.models.EditActionRunnerOption;
 import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.EditUserOption;
 import org.gitnex.tea4j.v2.models.Email;
@@ -365,10 +366,11 @@ public interface AdminApi {
   /**
    * Get all runners
    *
+   * @param disabled filter by disabled status (true or false) (optional)
    * @return Call&lt;Void&gt;
    */
   @GET("admin/actions/runners")
-  Call<Void> getAdminRunners();
+  Call<Void> getAdminRunners(@retrofit2.http.Query("disabled") Boolean disabled);
 
   /**
    * Lists all jobs
@@ -407,4 +409,17 @@ public interface AdminApi {
       @retrofit2.http.Query("head_sha") String headSha,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Update a global runner
+   *
+   * @param runnerId id of the runner (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("admin/actions/runners/{runner_id}")
+  Call<Void> updateAdminRunner(
+      @retrofit2.http.Path("runner_id") String runnerId,
+      @retrofit2.http.Body EditActionRunnerOption body);
 }

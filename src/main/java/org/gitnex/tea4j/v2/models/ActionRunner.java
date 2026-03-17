@@ -27,6 +27,9 @@ public class ActionRunner implements Serializable {
   @SerializedName("busy")
   private Boolean busy = null;
 
+  @SerializedName("disabled")
+  private Boolean disabled = null;
+
   @SerializedName("ephemeral")
   private Boolean ephemeral = null;
 
@@ -59,6 +62,25 @@ public class ActionRunner implements Serializable {
 
   public void setBusy(Boolean busy) {
     this.busy = busy;
+  }
+
+  public ActionRunner disabled(Boolean disabled) {
+    this.disabled = disabled;
+    return this;
+  }
+
+  /**
+   * Get disabled
+   *
+   * @return disabled
+   */
+  @Schema(description = "")
+  public Boolean isDisabled() {
+    return disabled;
+  }
+
+  public void setDisabled(Boolean disabled) {
+    this.disabled = disabled;
   }
 
   public ActionRunner ephemeral(Boolean ephemeral) {
@@ -174,6 +196,7 @@ public class ActionRunner implements Serializable {
     }
     ActionRunner actionRunner = (ActionRunner) o;
     return Objects.equals(this.busy, actionRunner.busy)
+        && Objects.equals(this.disabled, actionRunner.disabled)
         && Objects.equals(this.ephemeral, actionRunner.ephemeral)
         && Objects.equals(this.id, actionRunner.id)
         && Objects.equals(this.labels, actionRunner.labels)
@@ -183,7 +206,7 @@ public class ActionRunner implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(busy, ephemeral, id, labels, name, status);
+    return Objects.hash(busy, disabled, ephemeral, id, labels, name, status);
   }
 
   @Override
@@ -192,6 +215,7 @@ public class ActionRunner implements Serializable {
     sb.append("class ActionRunner {\n");
 
     sb.append("    busy: ").append(toIndentedString(busy)).append("\n");
+    sb.append("    disabled: ").append(toIndentedString(disabled)).append("\n");
     sb.append("    ephemeral: ").append(toIndentedString(ephemeral)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    labels: ").append(toIndentedString(labels)).append("\n");

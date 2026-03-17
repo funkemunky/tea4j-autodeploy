@@ -18,6 +18,7 @@ import org.gitnex.tea4j.v2.models.CreateOrUpdateSecretOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateVariableOption;
 import org.gitnex.tea4j.v2.models.DeleteEmailOption;
+import org.gitnex.tea4j.v2.models.EditActionRunnerOption;
 import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.Email;
 import org.gitnex.tea4j.v2.models.GPGKey;
@@ -63,7 +64,7 @@ public interface UserApi {
       @retrofit2.http.Body CreateVariableOption body);
 
   /**
-   * Delete an user-level runner
+   * Delete a user-level runner
    *
    * @param runnerId id of the runner (required)
    * @return Call&lt;Void&gt;
@@ -90,7 +91,7 @@ public interface UserApi {
   Call<Void> deleteUserVariable(@retrofit2.http.Path("variablename") String variablename);
 
   /**
-   * Get an user-level runner
+   * Get a user-level runner
    *
    * @param runnerId id of the runner (required)
    * @return Call&lt;Void&gt;
@@ -101,10 +102,11 @@ public interface UserApi {
   /**
    * Get user-level runners
    *
+   * @param disabled filter by disabled status (true or false) (optional)
    * @return Call&lt;Void&gt;
    */
   @GET("user/actions/runners")
-  Call<Void> getUserRunners();
+  Call<Void> getUserRunners(@retrofit2.http.Query("disabled") Boolean disabled);
 
   /**
    * Get user settings
@@ -179,6 +181,19 @@ public interface UserApi {
    */
   @GET("user/gpg_key_token")
   Call<String> getVerificationToken();
+
+  /**
+   * Update a user-level runner
+   *
+   * @param runnerId id of the runner (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("user/actions/runners/{runner_id}")
+  Call<Void> updateUserRunner(
+      @retrofit2.http.Path("runner_id") String runnerId,
+      @retrofit2.http.Body EditActionRunnerOption body);
 
   /**
    * Create or Update a secret value in a user scope

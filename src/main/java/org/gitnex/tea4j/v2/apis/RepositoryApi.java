@@ -52,6 +52,7 @@ import org.gitnex.tea4j.v2.models.CreateWikiPageOptions;
 import org.gitnex.tea4j.v2.models.DeleteFileOptions;
 import org.gitnex.tea4j.v2.models.DeployKey;
 import org.gitnex.tea4j.v2.models.DismissPullReviewOptions;
+import org.gitnex.tea4j.v2.models.EditActionRunnerOption;
 import org.gitnex.tea4j.v2.models.EditAttachmentOptions;
 import org.gitnex.tea4j.v2.models.EditBranchProtectionOption;
 import org.gitnex.tea4j.v2.models.EditGitHookOption;
@@ -271,7 +272,7 @@ public interface RepositoryApi {
       @retrofit2.http.Path("artifact_id") String artifactId);
 
   /**
-   * Delete an repo-level runner
+   * Delete a repo-level runner
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
@@ -429,7 +430,7 @@ public interface RepositoryApi {
       @retrofit2.http.Path("sha") String sha);
 
   /**
-   * Get an repo-level runner
+   * Get a repo-level runner
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
@@ -447,11 +448,14 @@ public interface RepositoryApi {
    *
    * @param owner owner of the repo (required)
    * @param repo name of the repo (required)
+   * @param disabled filter by disabled status (true or false) (optional)
    * @return Call&lt;Void&gt;
    */
   @GET("repos/{owner}/{repo}/actions/runners")
   Call<Void> getRepoRunners(
-      @retrofit2.http.Path("owner") String owner, @retrofit2.http.Path("repo") String repo);
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Query("disabled") Boolean disabled);
 
   /**
    * Get a repo-level variable
@@ -3088,6 +3092,23 @@ public interface RepositoryApi {
       @retrofit2.http.Query("q") String q,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Update a repo-level runner
+   *
+   * @param owner owner of the repo (required)
+   * @param repo name of the repo (required)
+   * @param runnerId id of the runner (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("repos/{owner}/{repo}/actions/runners/{runner_id}")
+  Call<Void> updateRepoRunner(
+      @retrofit2.http.Path("owner") String owner,
+      @retrofit2.http.Path("repo") String repo,
+      @retrofit2.http.Path("runner_id") String runnerId,
+      @retrofit2.http.Body EditActionRunnerOption body);
 
   /**
    * Create or Update a secret value in a repository

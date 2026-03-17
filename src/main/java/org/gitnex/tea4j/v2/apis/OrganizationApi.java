@@ -14,6 +14,7 @@ import org.gitnex.tea4j.v2.models.CreateOrgOption;
 import org.gitnex.tea4j.v2.models.CreateRepoOption;
 import org.gitnex.tea4j.v2.models.CreateTeamOption;
 import org.gitnex.tea4j.v2.models.CreateVariableOption;
+import org.gitnex.tea4j.v2.models.EditActionRunnerOption;
 import org.gitnex.tea4j.v2.models.EditHookOption;
 import org.gitnex.tea4j.v2.models.EditLabelOption;
 import org.gitnex.tea4j.v2.models.EditOrgOption;
@@ -122,10 +123,12 @@ public interface OrganizationApi {
    * Get org-level runners
    *
    * @param org name of the organization (required)
+   * @param disabled filter by disabled status (true or false) (optional)
    * @return Call&lt;Void&gt;
    */
   @GET("orgs/{org}/actions/runners")
-  Call<Void> getOrgRunners(@retrofit2.http.Path("org") String org);
+  Call<Void> getOrgRunners(
+      @retrofit2.http.Path("org") String org, @retrofit2.http.Query("disabled") Boolean disabled);
 
   /**
    * Get an org-level variable
@@ -819,6 +822,21 @@ public interface OrganizationApi {
       @retrofit2.http.Query("include_desc") Boolean includeDesc,
       @retrofit2.http.Query("page") Integer page,
       @retrofit2.http.Query("limit") Integer limit);
+
+  /**
+   * Update an org-level runner
+   *
+   * @param org name of the organization (required)
+   * @param runnerId id of the runner (required)
+   * @param body (optional)
+   * @return Call&lt;Void&gt;
+   */
+  @Headers({"Content-Type:application/json"})
+  @PATCH("orgs/{org}/actions/runners/{runner_id}")
+  Call<Void> updateOrgRunner(
+      @retrofit2.http.Path("org") String org,
+      @retrofit2.http.Path("runner_id") String runnerId,
+      @retrofit2.http.Body EditActionRunnerOption body);
 
   /**
    * Create or Update a secret value in an organization
